@@ -74,6 +74,8 @@
   function send() {
     const url = `https://wa.me/${PHONE}?text=${encodeURIComponent(message())}`;
     window.open(url, '_blank', 'noopener');
+    // Trackik: o briefing foi concluído e o WhatsApp abriu com a mensagem pronta.
+    window.trackik?.evento?.('enviou_briefing');
     doneLink.href = url;
     error.textContent = '';
     steps.forEach((step) => { step.hidden = true; });
