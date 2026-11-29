@@ -10,6 +10,8 @@ export default {
     'Produto digital': 'Digital product',
   },
   dict: {
+    'Outras peças que criei para iGaming, como banners, pop-ups, anúncios e e-mails, estão em': 'Other pieces I made for iGaming, such as banners, pop-ups, ads and emails, are in',
+    'criativos para iGaming': 'iGaming creatives',
     'Sobre o projeto': 'About the project',
     'O jogador não precisa se inscrever: toda atividade elegível gera pontos. Os Pontos de XP levam pelos dez níveis, cada um com o seu mini-game e novas vantagens, e os Pontos de Leaderboard disputam premiações diárias, semanais e mensais.': "Players don't need to sign up: every eligible activity earns points. XP Points take them through the ten levels, each with its own mini-game and new perks, and Leaderboard Points compete for daily, weekly and monthly prizes.",
     'Apresentação do site Clube de Ouro': 'Clube de Ouro website presentation',
