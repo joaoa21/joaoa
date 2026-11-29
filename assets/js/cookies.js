@@ -44,6 +44,23 @@
     else window.addEventListener('load', run, { once: true });
   }
 
+  // Eventos de contato no Trackik: "de onde vieram as pessoas que me chamaram?".
+  // Qualquer link de WhatsApp do site (inclusive os que forem criados depois) avisa o
+  // Trackik no clique. Só o nome do evento é enviado, nada da pessoa nem da mensagem.
+  // Os botões "Começar meu projeto" também são links de WhatsApp, mas onde o briefing existe
+  // eles abrem o formulário em vez do WhatsApp (o clique é cancelado): esses não contam aqui.
+  // O briefing avisa por conta própria quando é concluído (brief.js).
+  // Guia: trackik/docs/instalar-em-um-site.md, "Eventos personalizados".
+  document.addEventListener(
+    'click',
+    (event) => {
+      const link = event.target instanceof Element ? event.target.closest('a[href*="wa.me/"], a[href*="api.whatsapp.com"]') : null;
+      if (link && !event.defaultPrevented) window.trackik?.evento?.('chamou_no_whatsapp');
+    },
+    // Sem "captura": roda depois dos outros cliques da página, para saber se foi cancelado.
+    false,
+  );
+
   const CSS = `
 .cookie-banner{position:fixed;left:50%;bottom:1rem;z-index:2147483000;display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 1.5rem;width:min(52rem,calc(100vw - 2rem));padding:1.15rem 1.2rem 1.2rem;border:1px solid rgba(242,240,235,.14);border-radius:18px;background:rgba(15,15,15,.97);box-shadow:0 24px 60px rgba(0,0,0,.35);color:#f2f0eb;font-size:.92rem;line-height:1.5;opacity:0;transform:translate(-50%,12px);transition:opacity .35s ease,transform .45s cubic-bezier(.22,1,.36,1)}
 .cookie-banner.is-in{opacity:1;transform:translate(-50%,0)}
