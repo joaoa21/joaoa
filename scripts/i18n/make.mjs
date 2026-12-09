@@ -1,18 +1,16 @@
-// Gera as páginas em inglês (pasta /en/) a partir das páginas em português.
-//   node scripts/i18n/make.mjs              → todas
-//   node scripts/i18n/make.mjs home cv      → só algumas (nomes em scripts/i18n/pages/)
-// Os textos traduzidos ficam em scripts/i18n/pages/<página>.mjs; os repetidos, em common.mjs.
-// Também acrescenta o seletor PT/EN e as marcações hreflang na página em português.
-// Ao mudar um texto em português, acrescente a tradução no dicionário e rode de novo:
-// o script lista o que ficou sem tradução.
+// Gera as páginas em inglês (/en/) a partir das páginas em português já renderizadas pelo Astro.
+// Roda sozinho no fim do `astro build` (integrations/english.mjs) e, no `astro dev`, a cada
+// endereço /en/... aberto. Os textos traduzidos ficam em scripts/i18n/pages/<página>.mjs;
+// os repetidos, em common.mjs. Ao mudar um texto em português, acrescente a tradução no
+// dicionário: o build lista o que ficou sem tradução.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { translate, absolutize, relink } from './lib.mjs';
 import { URLS, COMMON, KEEP } from './common.mjs';
+import { switchMarkup } from './switch.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-const ROOT = path.resolve(HERE, '../..');
 const SITE = 'https://joaoa.com.br';
 
 function hreflangTags(ptUrl, enUrl) {
@@ -44,20 +42,6 @@ function removeSwitch(html) {
     .replace(/<a class="lang-switch[^"]*"[\s\S]*?<\/a>/, '<!--LANG-SWITCH-->');
 }
 
-function switchMarkup(current, ptUrl, enUrl, extraClass) {
-  const langs = {
-    pt: { code: 'PT', name: 'Português', flag: 'br', href: ptUrl, hreflang: 'pt-BR' },
-    en: { code: 'EN', name: 'English', flag: 'us', href: enUrl, hreflang: 'en' },
-  };
-  const cur = langs[current];
-  const label = current === 'pt' ? 'Idioma: Português' : 'Language: English';
-  const items = ['pt', 'en'].map((key) => {
-    const l = langs[key];
-    const currentAttr = key === current ? ' aria-current="true"' : '';
-    return `<li><a href="${l.href}" hreflang="${l.hreflang}" lang="${l.hreflang}"${currentAttr}><span aria-hidden="true" class="flag flag-${l.flag}"></span>${l.name}</a></li>`;
-  }).join('');
-  return `<details class="lang-menu${extraClass}"><summary aria-label="${label}"><span aria-hidden="true" class="flag flag-${cur.flag}"></span>${cur.code}</summary><ul class="lang-list">${items}</ul></details>`;
-}
 
 /* Coloca o seletor: último item do menu, primeiro botão da barra do currículo
    ou no marcador <!--LANG-SWITCH--> (página de links e página em obras). */
@@ -93,23 +77,16 @@ function jsonLd(html, dict) {
   });
 }
 
-export function build(cfg) {
-  const ptFile = path.join(ROOT, cfg.pt);
-  const enFile = path.join(ROOT, cfg.en);
-  let pt = fs.readFileSync(ptFile, 'utf8');
-
-  // português: marcações de idioma e seletor "EN"
-  const ptNext = cfg.noHreflang ? pt : addSwitch(addHreflang(pt, cfg.ptUrl, cfg.enUrl), 'pt', cfg.ptUrl, cfg.enUrl);
-  if (ptNext !== pt) { fs.writeFileSync(ptFile, ptNext); pt = ptNext; }
-
-  // inglês
+/* Página em português (HTML pronto) → página em inglês.
+   `assets` é a pasta onde estão os arquivos estáticos (public/ ou dist/), para achar og-nome-en.jpg. */
+export function toEnglish(pt, cfg, assets) {
   let en = pt.replace(/<html lang="pt-BR"/, '<html lang="en"');
   for (const [a, b] of cfg.raw || []) {
     if (!en.includes(a)) throw new Error(`[${cfg.pt}] trecho bruto não encontrado: ${a.slice(0, 80)}`);
     en = en.split(a).join(b);
   }
   // imagens de compartilhamento em inglês, quando existem (og-nome-en.jpg)
-  en = en.replace(/\/assets\/img\/(og-[a-z0-9-]+?)\.jpg/g, (m, n) => (!n.endsWith('-en') && fs.existsSync(path.join(ROOT, 'assets/img', n + '-en.jpg')) ? '/assets/img/' + n + '-en.jpg' : m));
+  en = en.replace(/\/assets\/img\/(og-[a-z0-9-]+?)\.jpg/g, (m, n) => (!n.endsWith('-en') && fs.existsSync(path.join(assets, 'assets/img', n + '-en.jpg')) ? '/assets/img/' + n + '-en.jpg' : m));
   // mensagem pronta do WhatsApp
   en = en.split('?text=Oi%20Jo%C3%A3o!').join('?text=Hi%20Jo%C3%A3o!');
   en = removeSwitch(en);
@@ -118,23 +95,31 @@ export function build(cfg) {
   // o relink também troca os endereços das marcações hreflang: regrava o bloco certo
   en = en.replace(/<link rel="alternate" hreflang="pt-BR"[^>]*\/><link rel="alternate" hreflang="en"[^>]*\/><link rel="alternate" hreflang="x-default"[^>]*\/>/, hreflangTags(cfg.ptUrl, cfg.enUrl));
   en = en.replace(new RegExp(`content="${SITE}${cfg.ptUrl.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"`, 'g'), `content="${SITE}${cfg.enUrl}"`);
-  en = en.replace('<meta property="og:locale" content="pt_BR"/>', '<meta property="og:locale" content="en_US"/><meta property="og:locale:alternate" content="pt_BR"/>');
+  en = en.replace(/<meta property="og:locale" content="pt_BR"\s*\/?>/, '<meta property="og:locale" content="en_US"/><meta property="og:locale:alternate" content="pt_BR"/>');
   en = jsonLd(en, { ...CRUMBS, ...(cfg.jsonDict || {}) });
   const { html, missing } = translate(en, { ...COMMON, ...cfg.dict });
   en = addSwitch(html, 'en', cfg.ptUrl, cfg.enUrl);
-
-  fs.mkdirSync(path.dirname(enFile), { recursive: true });
-  fs.writeFileSync(enFile, en);
   const ignore = new Set([...KEEP, ...(cfg.keep || [])]);
   const left = missing.filter((t) => !ignore.has(t) && /[ãõçáéíóúâêôà]|\b(de|do|da|para|com|em|e|o|os|as|seu|sua|que|um|uma|não|ver|mais)\b/i.test(t));
-  console.log(`${cfg.en}: ${left.length ? left.length + ' sem tradução' : 'ok'}`);
-  left.forEach((t) => console.log('   · ' + t));
+  return { html: en, left };
 }
 
-const names = process.argv.slice(2).length
-  ? process.argv.slice(2)
-  : fs.readdirSync(path.join(HERE, 'pages')).map((file) => file.replace(/\.mjs$/, ''));
-for (const name of names) {
-  const { default: cfg } = await import(`./pages/${name}.mjs?${Date.now()}`);
-  build(cfg);
+/* Configuração de cada página (scripts/i18n/pages/*.mjs). */
+export async function loadPages() {
+  const files = fs.readdirSync(path.join(HERE, 'pages')).filter((f) => f.endsWith('.mjs'));
+  return Promise.all(files.map(async (f) => (await import(`./pages/${f}?${fs.statSync(path.join(HERE, 'pages', f)).mtimeMs}`)).default));
+}
+
+/* Grava todas as páginas em inglês dentro de `root` (a pasta dist/ do build). */
+export async function buildAll(root) {
+  const report = [];
+  for (const cfg of await loadPages()) {
+    const pt = fs.readFileSync(path.join(root, cfg.pt), 'utf8');
+    const { html, left } = toEnglish(pt, cfg, root);
+    const enFile = path.join(root, cfg.en);
+    fs.mkdirSync(path.dirname(enFile), { recursive: true });
+    fs.writeFileSync(enFile, html);
+    report.push({ en: cfg.en, left });
+  }
+  return report;
 }
