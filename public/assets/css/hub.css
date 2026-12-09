@@ -1054,3 +1054,21 @@ footer {
 .hub-grid--compact .pcard-desc {
   font-size: var(--fs-small);
 }
+
+/* linha de link para a página de serviço relacionada, no fim dos hubs de portfólio */
+.hub-related {
+  position: relative;
+  z-index: 3;
+  margin: 0;
+  padding: 0 var(--pad) clamp(2rem, 4vw, 3rem);
+  color: var(--soft);
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  text-align: center;
+}
+
+.hub-related a {
+  color: var(--fg);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}

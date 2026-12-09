@@ -1,0 +1,253 @@
+---
+// Página única de artes para shows e festas. Fica fora do menu: quem chega vem da busca,
+// de respostas de IA ou do link na página de Social Media.
+import Base from '../../layouts/Base.astro';
+import Hud from '../../components/Hud.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import SiteNav from '../../components/SiteNav.astro';
+import Socials from '../../components/Socials.astro';
+import { SITE } from '../../data/site.mjs';
+
+export const page = {
+  updated: "2026-12-09",
+  title: "Artes para Shows e Festas: Divulgação de Eventos | João Alberto",
+  description: "Artes para divulgar shows, festas e camarotes nas redes sociais: anúncio do evento, atrações, virada de lote, contagem regressiva e pontos de venda.",
+  ogImage: "/assets/img/og-social-media.jpg",
+  ogImageAlt: "Artes para redes sociais criadas por João Alberto",
+  bodyClass: "svc-page",
+};
+
+const img = (n) => `/assets/projetos/eventos/${n}.webp`;
+const whatsapp = `https://wa.me/5581988780144?text=${encodeURIComponent('Oi João! Quero um orçamento de artes para um evento.')}`;
+
+const events = [
+  {
+    kind: 'Shows · Recife',
+    name: 'Shows no Mirante do Paço',
+    text: 'Três shows, cada um com a sua cara: José Augusto, Alcione e Diogo Nogueira. As peças acompanham a venda do começo ao fim, com anúncio do show, lote promocional, últimas mesas, pontos de venda e contagem regressiva.',
+    pieces: [
+      ['64', 'Arte do show de José Augusto e Rubens Mendes no Mirante do Paço, em Recife'],
+      ['04', 'Arte de segundo lote e últimas mesas do show de José Augusto'],
+      ['29', 'Arte de contagem regressiva: faltam 25 dias para o show de José Augusto'],
+      ['51', 'Arte de contagem regressiva: faltam 7 dias para o show de José Augusto'],
+      ['08', 'Arte do show Alcione 50 anos no Mirante do Paço'],
+      ['32', 'Arte do show Alcione 50 anos com a cantora no palco'],
+      ['54', 'Arte de contagem regressiva: faltam 5 dias para o show de Alcione'],
+      ['65', 'Arte com enquete para os seguidores sobre o show de Alcione'],
+      ['56', 'Arte do show de Diogo Nogueira no Mirante do Paço'],
+      ['66', 'Arte de lote promocional do show de Diogo Nogueira'],
+      ['36', 'Arte com os pontos de venda online e físicos do show de Diogo Nogueira'],
+    ],
+  },
+  {
+    kind: 'Festa · Clube Atlântico',
+    name: 'Encontro de Brotos',
+    text: 'Uma festa com cara de anos 70: cores quentes, letras arredondadas e retratos em meio-tom. A mesma linguagem segue do primeiro lote ao “é hoje”.',
+    pieces: [
+      ['48', 'Arte de primeiro lote da festa Encontro de Brotos, com retratos ilustrados'],
+      ['01', 'Arte de segundo lote e últimos ingressos da festa Encontro de Brotos'],
+      ['63', 'Arte de contagem regressiva: faltam 5 dias para o Encontro de Brotos'],
+      ['25', 'Arte do dia da festa Encontro de Brotos: é hoje'],
+    ],
+  },
+  {
+    kind: 'Festival · Praia dos Carneiros',
+    name: 'Tamandaré Sunset',
+    text: 'Festival de verão na Arena Praia dos Carneiros, em Tamandaré. Além da programação, as peças resolvem o lado prático do evento: como chegar, horário de abertura dos portões, gazebos e área VIP.',
+    pieces: [
+      ['42', 'Arte com a marca do festival Tamandaré Sunset'],
+      ['18', 'Arte com as atrações de cada dia do Tamandaré Sunset'],
+      ['61', 'Arte com o mapa de como chegar ao Tamandaré Sunset'],
+      ['68', 'Arte de pré-venda de gazebos e área VIP do Tamandaré Sunset'],
+    ],
+  },
+  {
+    kind: 'Camarote · Galo da Madrugada',
+    name: 'Camarote Majestic',
+    text: 'Camarote do Galo da Madrugada, no Carnaval do Recife. O galo ilustrado em formas geométricas aparece em todas as peças, da virada de lote ao open bar e à cerveja oficial.',
+    pieces: [
+      ['39', 'Arte ilustrada do Camarote Majestic, com o galo e um trio elétrico'],
+      ['67', 'Arte de virada de lote do Camarote Majestic'],
+      ['59', 'Arte do open bar do Camarote Majestic'],
+      ['15', 'Arte da cerveja oficial do Camarote Majestic'],
+    ],
+  },
+  {
+    kind: 'Camarote · Galo da Madrugada',
+    name: 'Camarote Maluco Beleza',
+    text: 'Outro camarote do Galo da Madrugada, com linguagem própria: rosa, roxo e amarelo, estandarte e confete. As peças vendem o que o camarote oferece, como open bar, localização, shows e a barraca do beijo.',
+    pieces: [
+      ['22', 'Arte de início das vendas do Camarote Maluco Beleza'],
+      ['45', 'Arte da barraca do beijo do Camarote Maluco Beleza'],
+      ['62', 'Arte do Camarote Maluco Beleza com open bar, localização e shows'],
+      ['69', 'Arte do whisky oficial e dos últimos ingressos do Camarote Maluco Beleza'],
+    ],
+  },
+];
+
+const pieces = [
+  ['Anúncio do evento', 'Data, local e atração principal, na peça que abre a divulgação.'],
+  ['Atrações', 'A programação completa, organizada por dia e por horário.'],
+  ['Lotes e ingressos', 'Abertura de vendas, virada de lote e últimos ingressos.'],
+  ['Contagem regressiva', 'Faltam 25 dias, faltam 7 dias, é hoje.'],
+  ['Pontos de venda', 'Onde comprar, online e em lojas físicas, com QR Code quando faz sentido.'],
+  ['Como chegar', 'Mapa, horário de abertura dos portões e orientações para o dia.'],
+  ['Camarote e open bar', 'O que está incluso, as marcas servidas e as áreas especiais.'],
+  ['Patrocinadores', 'As marcas parceiras aplicadas do jeito certo em cada peça.'],
+];
+
+const faq = [
+  ['Que tipo de evento você atende?', 'Shows, festas, festivais e camarotes. As peças desta página são de eventos em Recife e no litoral de Pernambuco.'],
+  ['Que peças entram na divulgação de um evento?', 'Depende do evento, mas o caminho costuma ser o mesmo: anúncio, atrações, lotes de ingresso, contagem regressiva, pontos de venda e informações para o dia, em formato de feed e de stories.'],
+  ['Você cria a identidade visual do evento?', 'Sim. Dá para criar a linguagem do evento do zero ou seguir uma identidade que já existe, mantendo tudo com a mesma cara do primeiro post ao último.'],
+  ['Você atende eventos de fora de Recife?', 'Sim. Trabalho de Recife e todo o processo pode acontecer online.'],
+  ['Quanto custa?', 'Depende de quantas peças são e do prazo. Depois de uma conversa rápida, envio uma proposta com escopo, prazo e valor definidos antes de começar.'],
+];
+
+const url = `${SITE}/artes-para-shows-e-festas/`;
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Service',
+      '@id': `${url}#servico`,
+      name: 'Artes para shows e festas',
+      serviceType: 'Design para divulgação de eventos',
+      description: 'Criação de artes para divulgar shows, festas, festivais e camarotes nas redes sociais.',
+      url,
+      provider: { '@id': `${SITE}/#negocio` },
+      areaServed: [
+        { '@type': 'City', name: 'Recife' },
+        { '@type': 'AdministrativeArea', name: 'Pernambuco' },
+        { '@type': 'Country', name: 'Brasil' },
+      ],
+    },
+    {
+      '@type': 'CollectionPage',
+      '@id': `${url}#webpage`,
+      url,
+      name: page.title,
+      description: page.description,
+      inLanguage: 'pt-BR',
+      isPartOf: { '@id': `${SITE}/#website` },
+      about: { '@id': `${url}#servico` },
+      breadcrumb: { '@id': `${url}#breadcrumb` },
+      dateModified: page.updated,
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${url}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Início', item: `${SITE}/` },
+        { '@type': 'ListItem', position: 2, name: 'Social Media', item: `${SITE}/projetos/social-media/` },
+        { '@type': 'ListItem', position: 3, name: 'Artes para shows e festas', item: url },
+      ],
+    },
+  ],
+};
+---
+<Base {...page}>
+<Fragment slot="boot">
+<script is:inline>
+  (() => {
+    const root = document.documentElement;
+    root.classList.add('js');
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      root.classList.add('reduce-motion');
+    }
+    window.__hubMotionFallback = window.setTimeout(() => {
+      root.classList.add('motion-fallback');
+    }, 1800);
+  })();
+</script>
+</Fragment>
+<Fragment slot="head">
+<link href="/assets/css/icons.css" rel="stylesheet"/>
+<link href="/assets/css/hub.css" rel="stylesheet"/>
+<link href="/assets/css/sites.css" rel="stylesheet"/>
+<link href="/assets/css/servicos.css?v=2026120901" rel="stylesheet"/>
+<link href="/assets/css/eventos.css" rel="stylesheet"/>
+<script is:inline type="application/ld+json" set:html={JSON.stringify(schema)}></script>
+<link rel="stylesheet" href="/assets/css/contact-socials.css"/>
+<link href="/assets/css/nav-projects.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<noscript><link href="/assets/css/nav-projects.css" rel="stylesheet"/></noscript>
+</Fragment>
+<a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+<div aria-hidden="true" class="nuvem"></div>
+<Hud />
+<SiteNav cta="#contato" />
+<main id="conteudo">
+<header class="hub-head">
+<div class="hub-label mono"><span></span>SOCIAL MEDIA</div>
+<h1 class="hub-title">Artes para shows e festas<span class="dot">.</span></h1>
+<p class="hub-desc">Peças para divulgar shows, festas, festivais e camarotes nas redes sociais, do anúncio do evento ao “é hoje”. Abaixo, artes que criei para eventos em Recife e no litoral de Pernambuco.</p>
+<div class="svc-actions">
+<a class="btn" href={whatsapp} rel="noopener" target="_blank">
+<span>Pedir orçamento</span>
+<i aria-hidden="true" class="fa-solid fa-arrow-right"></i>
+</a>
+<a class="svc-link svc-link--down mono" href="#eventos">Ver as artes <i aria-hidden="true" class="fa-solid fa-arrow-right"></i></a>
+</div>
+</header>
+
+<section aria-labelledby="titulo-eventos" class="svc-section" id="eventos">
+<div class="svc-head">
+<p class="svc-label mono"><span></span>Na prática</p>
+<h2 class="svc-title" id="titulo-eventos">Cada evento com a sua cara<span class="dot">.</span></h2>
+<p class="svc-lead">Um show romântico, uma festa retrô e um camarote de Carnaval pedem linguagens diferentes. O que se repete é o cuidado para a informação aparecer antes de tudo: quem, quando, onde e como comprar.</p>
+</div>
+{events.map((event) => (
+<article class="ev-event">
+<p class="ev-kind mono">{event.kind}</p>
+<h3>{event.name}</h3>
+<p class="ev-text">{event.text}</p>
+<ul class="ev-grid">
+{event.pieces.map(([n, alt]) => <li><img alt={alt} decoding="async" height={n === '62' ? 600 : 750} loading="lazy" src={img(n)} width="600"/></li>)}
+</ul>
+</article>
+))}
+</section>
+
+<section aria-labelledby="titulo-pecas" class="svc-section svc-includes">
+<div class="svc-head">
+<p class="svc-label mono"><span></span>Da abertura das vendas ao dia do evento</p>
+<h2 class="svc-title" id="titulo-pecas">As peças de uma divulgação<span class="dot">.</span></h2>
+<p class="svc-lead">Divulgar um evento é uma sequência: cada peça tem uma função e um momento certo para sair.</p>
+</div>
+<ul class="svc-list">
+{pieces.map(([title, text]) => <li><strong class="mono">{title}</strong><span>{text}</span></li>)}
+</ul>
+</section>
+
+<section aria-labelledby="titulo-faq" class="svc-section svc-faq">
+<div class="svc-head">
+<p class="svc-label mono"><span></span>Dúvidas</p>
+<h2 class="svc-title" id="titulo-faq">Perguntas frequentes<span class="dot">.</span></h2>
+</div>
+<div class="svc-faq-list">
+{faq.map(([q, a]) => (
+<details>
+<summary><h3>{q}</h3><i aria-hidden="true"></i></summary>
+<p>{a}</p>
+</details>
+))}
+</div>
+<p class="svc-more"><a class="svc-link mono" href="/projetos/social-media/">Ver mais artes para redes sociais <i aria-hidden="true" class="fa-solid fa-arrow-right"></i></a><a class="svc-link mono" href="/identidade-visual/">Identidade visual <i aria-hidden="true" class="fa-solid fa-arrow-right"></i></a></p>
+</section>
+
+<section aria-labelledby="titulo-contato" class="hub-cta" id="contato">
+<h2 id="titulo-contato">Vamos divulgar o seu evento<span class="dot">?</span></h2>
+<a class="btn" href={whatsapp} rel="noopener" target="_blank">
+<span>Pedir orçamento</span>
+<i aria-hidden="true" class="fa-solid fa-arrow-right"></i>
+</a>
+<Socials />
+</section>
+</main>
+<SiteFooter />
+<script is:inline defer src="https://cdn.jsdelivr.net/npm/lenis@1.3.13/dist/lenis.min.js"></script>
+<script is:inline defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script is:inline defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
+<script is:inline src="/assets/js/hub.js" type="module"></script>
+<script is:inline src="/assets/js/servicos-motion.js" type="module"></script>
+</Base>

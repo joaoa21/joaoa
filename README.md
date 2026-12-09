@@ -27,7 +27,7 @@ Astro · HTML · CSS · JavaScript (ES modules) · GSAP · Lenis · Netlify
 - `src/pages/`: uma página `.astro` por endereço, em português (`src/pages/projetos/sites/kompres/index.astro` vira `/projetos/sites/kompres/`).
 - `src/layouts/Base.astro`: o `<head>` de todas as páginas (título, descrição, endereço canônico, idiomas, Open Graph, fontes, ícones e estatísticas). Cada página passa só os seus dados; estilos e dados estruturados próprios entram pelo slot `head`.
 - `src/components/`: menu (`SiteNav`), cantos da tela (`Hud`), redes sociais (`Socials`) e rodapé (`SiteFooter`).
-- `public/`: tudo o que é servido como está: estilos, scripts, imagens, fontes, emails em HTML, demos (Clube de Ouro, pop-up), `_headers`, `_redirects`, `robots.txt`, `sitemap.xml` e `llms.txt`.
+- `public/`: tudo o que é servido como está: estilos, scripts, imagens, fontes, emails em HTML, demos (Clube de Ouro, pop-up), `_headers`, `_redirects`, `robots.txt` e `llms.txt`.
 - `integrations/english.mjs`: gera a versão em inglês no fim do build (veja abaixo).
 - `dist/`: o site montado (não vai para o git).
 
@@ -75,7 +75,7 @@ Todas as páginas têm versão em inglês em `/en/`, com endereços próprios (`
 - **Página nova?** Crie o `.astro` em português, acrescente o par de endereços em `URLS` (`scripts/i18n/common.mjs`) e um dicionário em `scripts/i18n/pages/`.
 - O menu (`SiteNav`) e o gerador mantêm em todas as páginas o **seletor de idioma** (bandeira + sigla do idioma atual, que abre a lista com Português e English; `assets/css/lang-menu.css` e `assets/js/lang-menu.js`) e as marcações `hreflang`; nas páginas em inglês, links internos para `/en/`, `og:locale` e imagens de compartilhamento `og-*-en.jpg`.
 - Textos dentro dos scripts (menu, galeria, tema) escolhem o idioma pelo `lang` da página.
-- `_redirects` serve `en/404.html` para endereços inexistentes dentro de `/en/`. O `sitemap.xml` lista as duas versões de cada página com `xhtml:link`.
+- `_redirects` serve `en/404.html` para endereços inexistentes dentro de `/en/`. O `sitemap.xml` é gerado no build (`src/pages/sitemap.xml.js`) com as duas versões de cada página indexável; a data de cada uma vem do campo `updated` da página.
 
 ## Animações
 

@@ -5,7 +5,8 @@ import SiteFooter from '../../components/SiteFooter.astro';
 import SiteNav from '../../components/SiteNav.astro';
 import Socials from '../../components/Socials.astro';
 
-const page = {
+export const page = {
+  updated: "2026-11-05",
   title: "Criação de Sites Profissionais | João Alberto",
   description: "Criação de sites profissionais para empresas de todo o Brasil: sites, landing pages e lojas virtuais sob medida, rápidos e feitos para trazer clientes.",
   ogTitle: "Criação de Sites Profissionais | João Alberto, Web Designer",
@@ -34,7 +35,7 @@ const page = {
 <link href="/assets/css/icons.css" rel="stylesheet"/>
 <link href="/assets/css/hub.css" rel="stylesheet"/>
 <link href="/assets/css/sites.css" rel="stylesheet"/>
-<link href="/assets/css/servicos.css" rel="stylesheet"/>
+<link href="/assets/css/servicos.css?v=2026120901" rel="stylesheet"/>
 <link href="/assets/css/services-list.css" rel="stylesheet"/>
 <link href="/assets/css/brief.css" rel="stylesheet" media="print" onload="this.media='all'"/>
 <noscript><link href="/assets/css/brief.css" rel="stylesheet"/></noscript>
@@ -258,6 +259,7 @@ const page = {
 <p>Sim. Venho da direção de arte e do branding, então dá para criar a marca e o site juntos, com a mesma linguagem.</p>
 </details>
 </div>
+<p class="svc-more"><a class="svc-link mono" href="/criacao-de-landing-page/">Criação de landing page <i aria-hidden="true" class="fa-solid fa-arrow-right"></i></a><a class="svc-link mono" href="/identidade-visual/">Criação de identidade visual <i aria-hidden="true" class="fa-solid fa-arrow-right"></i></a><a class="svc-link mono" href="/email-html/">Criação de email HTML <i aria-hidden="true" class="fa-solid fa-arrow-right"></i></a></p>
 </section>
 
 <!-- ============ CTA ============ -->

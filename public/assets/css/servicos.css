@@ -527,3 +527,9 @@ html.js:not(.reduce-motion) .svc-page .svc-actions { animation: svc-rise .9s var
   font-size: var(--fs-small);
   line-height: 1.55;
 }
+
+/* links para outros serviços, lado a lado */
+.svc-more {
+  flex-wrap: wrap;
+  gap: .75rem 2rem;
+}

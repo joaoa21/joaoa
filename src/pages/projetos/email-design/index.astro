@@ -9,7 +9,8 @@ import { emailSections } from '../../../../scripts/emails/page.mjs';
 // Cards dos emails: montados a partir do catálogo (scripts/emails/catalog.mjs).
 const emails = await emailSections();
 
-const page = {
+export const page = {
+  updated: "2026-10-27",
   title: "Email Design: emails HTML para CRM e marketing | João Alberto",
   description: "Portfólio de email design de João Alberto: emails HTML responsivos, com modo escuro e compatíveis com o Outlook, para CRM, lançamentos, transacionais e newsletters.",
   ogImage: "/assets/img/og-email-design.jpg?v=2026102901",
@@ -118,6 +119,7 @@ const page = {
 </header>
 <div class="ed-viewer-body" data-lenis-prevent=""><img alt="" decoding="async" width="640" height="1200" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="/></div>
 </dialog>
+<p class="hub-related">Precisa de emails para a sua empresa? <a href="/email-html/">Veja como funciona a criação de email HTML</a></p>
 <!-- ============ VOLTAR ============ -->
 <section aria-label="Navegação de retorno" class="hub-back-section">
 <a class="btn-sweep btn-sweep-back" href="/projetos/">
