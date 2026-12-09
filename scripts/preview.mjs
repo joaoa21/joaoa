@@ -2,7 +2,8 @@ import http from 'node:http';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+// Serve o site já montado (pasta dist/) como a Netlify, com os _redirects: rode `npm run build` antes.
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..','dist');
 const types={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.svg':'image/svg+xml','.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.json':'application/json','.webmanifest':'application/manifest+json','.xml':'application/xml','.txt':'text/plain; charset=utf-8'};
 async function send(res,name,status=200){const file=path.resolve(root,'.'+name);if(!file.startsWith(root+path.sep)&&file!==root)throw Error('Invalid path');let stat=await fs.stat(file);const target=stat.isDirectory()?path.join(file,'index.html'):file;const body=await fs.readFile(target);res.writeHead(status,{'Content-Type':types[path.extname(target)]||'application/octet-stream','Cache-Control':'no-store'});res.end(body);}
 http.createServer(async(req,res)=>{

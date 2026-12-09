@@ -39,7 +39,7 @@ if (!target) {
 function resolveFile(t) {
   const candidates = t.endsWith('.html')
     ? [path.resolve(t), path.join(ROOT, t)]
-    : [path.join(ROOT, 'scripts/emails/export', `${t}.html`), path.join(ROOT, 'en/projects/email-design/emails', `${t}.html`)];
+    : [path.join(ROOT, 'scripts/emails/export', `${t}.html`), path.join(ROOT, 'public/en/projects/email-design/emails', `${t}.html`)];
   const found = candidates.find((p) => fs.existsSync(p));
   if (!found) throw new Error(`Não achei o HTML de "${t}". Procurei em:\n  ${candidates.join('\n  ')}`);
   return found;

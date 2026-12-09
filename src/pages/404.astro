@@ -1,0 +1,109 @@
+---
+import Base from '../layouts/Base.astro';
+
+const page = {
+  title: "Página não encontrada | João Alberto",
+  description: "O endereço acessado não existe ou foi movido. Volte ao portfólio de João Alberto.",
+  robots: "noindex, nofollow",
+  canonical: false,
+  ogUrl: false,
+  ogImageAlt: "João Alberto — design digital e web: interfaces, sites, marcas e campanhas",
+  bodyAttrs: {"data-error":"404"},
+};
+---
+<Base {...page}>
+<Fragment slot="boot">
+<script is:inline>
+  (() => {
+    const root = document.documentElement;
+    root.classList.add('js', 'error-motion');
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      root.classList.add('reduce-motion');
+    }
+
+    window.__errorMotionFallback = window.setTimeout(() => {
+      root.classList.add('motion-fallback');
+    }, 1800);
+  })();
+</script>
+</Fragment>
+<Fragment slot="head">
+<link href="/assets/css/icons.css" rel="stylesheet"/>
+<link href="/error.css" rel="stylesheet"/>
+</Fragment>
+<div aria-hidden="true" class="nuvem"></div>
+<a aria-label="João Alberto — página inicial" class="brand" href="/">
+    João Alberto
+  </a>
+<div aria-hidden="true" class="hud mono">
+<span>REC — PE / BR</span>
+<span>ERRO 404</span>
+</div>
+<main class="error-shell">
+<div aria-hidden="true" class="error-visual">
+<span class="error-code-backdrop">404</span>
+<div class="retro-tv">
+<div class="tv-antenna">
+<span class="antenna-rod antenna-rod-left"></span>
+<span class="antenna-rod antenna-rod-right"></span>
+<span class="antenna-tip antenna-tip-left"></span>
+<span class="antenna-tip antenna-tip-right"></span>
+<span class="antenna-base"></span>
+</div>
+<div class="tv-body">
+<div class="tv-screen-frame">
+<div class="tv-screen">
+<span class="tv-screen-label">SIGNAL LOST</span>
+</div>
+</div>
+<div class="tv-controls">
+<span class="tv-dial tv-dial-one"></span>
+<span class="tv-dial tv-dial-two"></span>
+<div class="tv-speaker-dots">
+<span class="tv-speaker-dot"></span>
+<span class="tv-speaker-dot"></span>
+<span class="tv-speaker-dot"></span>
+</div>
+<div class="tv-speaker-lines">
+<i></i><i></i><i></i>
+</div>
+</div>
+</div>
+<div class="tv-feet">
+<span></span>
+<span></span>
+</div>
+<span class="tv-ground"></span>
+</div>
+</div>
+<div class="error-copy">
+<span class="error-label mono">// ERRO 404</span>
+<h1>
+        Página não<br/>
+        encontrada<span class="dot">.</span>
+</h1>
+<p class="error-description">
+        O endereço que você tentou acessar não existe ou mudou de lugar. Siga por um dos caminhos abaixo.
+      </p>
+<div class="actions">
+<a class="btn" href="/">
+<span>Voltar ao início</span>
+<i aria-hidden="true" class="fa-solid fa-arrow-right"></i>
+</a>
+<a class="btn btn--ghost" href="/projetos/">
+<span>Ver projetos</span>
+<i aria-hidden="true" class="fa-solid fa-layer-group"></i>
+</a>
+</div>
+</div>
+</main>
+<noscript>
+<p class="noscript-message">
+      O JavaScript está desativado, mas você ainda pode usar o botão para voltar ao início.
+    </p>
+</noscript>
+<script is:inline src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script is:inline src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js"></script>
+<script is:inline src="/error.js" type="module"></script>
+</Base>

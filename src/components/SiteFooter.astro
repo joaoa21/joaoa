@@ -1,0 +1,13 @@
+---
+// Rodapé das páginas. `top` é o destino do botão "voltar ao topo".
+const { top = '#conteudo' } = Astro.props;
+---
+<footer>
+  <div class="footer-info">
+    <p>João Alberto © 2026 — Design digital &amp; web</p>
+    <p class="mono">RECIFE — PE / BRASIL</p>
+  </div>
+  <a aria-label="Voltar ao topo" class="to-top" href={top}>
+    <i aria-hidden="true" class="fa-solid fa-arrow-up"></i>
+  </a>
+</footer>

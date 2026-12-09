@@ -13,7 +13,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const only = process.argv.slice(2);
 const index = JSON.parse(await fs.readFile(path.join(ROOT, 'scripts/emails/index.json'), 'utf8'))
   .filter((e) => !only.length || only.includes(e.brand));
-const OUT = path.join(ROOT, 'assets/email-design/previews');
+const OUT = path.join(ROOT, 'public/assets/email-design/previews');
 await fs.mkdir(OUT, { recursive: true });
 const modules = {};
 const moduleFor = async (brand) => (modules[brand] ??= await import(pathToFileURL(path.join(ROOT, 'scripts/emails/brands', `${brand}.mjs`)).href));
@@ -44,7 +44,7 @@ await send('Page.enable');
 for (const email of index) {
   const mod = await moduleFor(email.brand);
   const def = mod.emails.find((e) => e.id === email.id);
-  const assets = pathToFileURL(path.join(ROOT, 'assets/email-design', email.brand)).href;
+  const assets = pathToFileURL(path.join(ROOT, 'public/assets/email-design', email.brand)).href;
   for (const lang of ['pt', 'en']) {
     const html = path.join(profile, `${email.brand}-${email.id}-${lang}.html`);
     await fs.writeFile(html, mod.build(def, lang, assets));
