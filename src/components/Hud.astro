@@ -1,0 +1,20 @@
+---
+// Cantos fixos da tela (local e relógio). `deg` mostra também o ângulo da nuvem, só na home.
+const { deg = false } = Astro.props;
+---
+<div aria-hidden="true" class="hud">
+  <div class="hud-corner hud-bl mono">
+    <span>REC — PE / BR</span>
+    <span>8.05°S · 34.88°W</span>
+  </div>
+  <div class="hud-corner hud-br mono">
+    <span>©2026</span>
+    <span id="hudClock">00:00:00</span>
+  </div>
+  {deg && (
+    <div class="hud-deg mono">
+      <span id="hudDeg">0°</span>
+      <i></i>
+    </div>
+  )}
+</div>

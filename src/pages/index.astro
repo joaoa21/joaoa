@@ -1,0 +1,511 @@
+---
+import Base from '../layouts/Base.astro';
+import Hud from '../components/Hud.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteNav from '../components/SiteNav.astro';
+import Socials from '../components/Socials.astro';
+
+export const page = {
+  updated: "2026-11-18",
+  title: "João Alberto | Web Designer em Recife e Criação de Sites",
+  description: "Web designer em Recife: criação de sites profissionais, landing pages, interfaces e emails HTML, do layout ao código. Atendo empresas de todo o Brasil.",
+  ogImageAlt: "João Alberto — design digital e web: interfaces, sites, marcas e campanhas",
+};
+---
+<Base {...page}>
+<Fragment slot="boot">
+<script is:inline>
+      (() => {
+        const root = document.documentElement;
+        root.classList.add("js", "home-motion");
+
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          root.classList.add("reduce-motion");
+        }
+
+        window.__homeMotionFallback = window.setTimeout(() => {
+          root.classList.add("motion-fallback");
+        }, 1800);
+      })();
+    </script>
+</Fragment>
+<Fragment slot="head">
+<meta name="google-site-verification" content="FsN1iffik9zLasNkfhMskn-WkP4-DUlESFmILI7A6I8" />
+<!-- Desempenho (LCP no celular): os ícones não seguram a primeira pintura.
+         A seta dos botões do topo vem embutida (mesmo desenho de icons.css),
+         para não piscar nem mudar a largura dos botões quando o arquivo chegar. -->
+<style is:inline>
+      .fa-solid{display:inline-block;font-style:normal;line-height:1}
+      .fa-solid::before{content:"";display:inline-block;width:var(--fa-w,1em);height:1em;vertical-align:-.125em;background-color:currentColor;-webkit-mask:var(--fa-icon) center/contain no-repeat;mask:var(--fa-icon) center/contain no-repeat}
+      .fa-solid.fa-arrow-right{--fa-w:.875em;--fa-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 448 512'%3E%3Cpath d='M438.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L338.8 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l306.7 0L233.4 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z'/%3E%3C/svg%3E")}
+    </style>
+<link href="/assets/css/icons.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<noscript><link href="/assets/css/icons.css" rel="stylesheet"/></noscript>
+<link href="/style.css" rel="stylesheet" />
+<link href="/assets/css/mobile-home.css" rel="stylesheet" />
+<link href="/assets/css/brief.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<noscript><link href="/assets/css/brief.css" rel="stylesheet"/></noscript>
+<link href="/assets/css/home-blog.css" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="/assets/css/home-blog.css" rel="stylesheet" /></noscript>
+<link href="/assets/css/services-list.css" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="/assets/css/services-list.css" rel="stylesheet" /></noscript>
+<script is:inline type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://joaoa.com.br/#website",
+            "url": "https://joaoa.com.br/",
+            "name": "João Alberto",
+            "alternateName": "João Alberto | Design Digital & Web",
+            "inLanguage": "pt-BR",
+            "publisher": {
+              "@id": "https://joaoa.com.br/#person"
+            }
+          },
+          {
+            "@type": "ProfilePage",
+            "@id": "https://joaoa.com.br/#webpage",
+            "url": "https://joaoa.com.br/",
+            "name": "João Alberto | Web Designer em Recife e Criação de Sites",
+            "isPartOf": {
+              "@id": "https://joaoa.com.br/#website"
+            },
+            "mainEntity": {
+              "@id": "https://joaoa.com.br/#person"
+            },
+            "inLanguage": "pt-BR"
+          },
+          {
+            "@type": "Person",
+            "@id": "https://joaoa.com.br/#person",
+            "name": "João Alberto",
+            "url": "https://joaoa.com.br/",
+            "image": "https://joaoa.com.br/assets/img/joao.png",
+            "jobTitle": "Web Designer e Desenvolvedor Front-end", "knowsLanguage": ["pt-BR", "en"],
+            "description": "Web designer e desenvolvedor front-end: criação de sites, landing pages, interfaces e emails HTML, do layout ao código.",
+            "sameAs": [
+              "https://github.com/joaoa21",
+              "https://www.behance.net/joaoa21",
+              "https://www.instagram.com/joaoalbertoms2/",
+              "https://www.linkedin.com/in/joaoa210/"
+            ],
+            "knowsAbout": [
+              "Web Design",
+              "Criação de Sites",
+              "Landing Pages",
+              "Desenvolvimento Front-end",
+              "UI Design",
+              "Branding",
+              "Direção de Arte",
+              "Identidade Visual",
+              "Email Marketing",
+              "CRM",
+              "Gamificação",
+              "HTML",
+              "CSS",
+              "JavaScript"
+            ],
+            "homeLocation": {
+              "@type": "Place",
+              "name": "Recife, Pernambuco, Brasil"
+            }
+          },
+          {
+            "@type": "ProfessionalService",
+            "@id": "https://joaoa.com.br/#negocio",
+            "name": "João Alberto | Web Design e Criação de Sites",
+            "url": "https://joaoa.com.br/",
+            "image": "https://joaoa.com.br/assets/img/og-cover.jpg",
+            "logo": "https://joaoa.com.br/favicon-512.png",
+            "description": "Criação de sites profissionais, landing pages, portfólios, lojas virtuais e e-commerce sob medida, do design ao código, para empresas de todo o Brasil.",
+            "founder": { "@id": "https://joaoa.com.br/#person" },
+            "telephone": "+55 81 98878-0144",
+            "email": "joaoams6@gmail.com",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Recife",
+              "addressRegion": "PE",
+              "addressCountry": "BR"
+            },
+            "areaServed": [
+              { "@type": "Country", "name": "Brasil" },
+              { "@type": "City", "name": "Recife" },
+              { "@type": "AdministrativeArea", "name": "Pernambuco" }
+            ],
+            "makesOffer": { "@type": "Offer", "itemOffered": { "@id": "https://joaoa.com.br/criacao-de-sites/#servico" } },
+            "hasMap": "https://share.google/VebAWQ9v4p4YMU1lk",
+            "sameAs": [
+              "https://share.google/VebAWQ9v4p4YMU1lk",
+              "https://github.com/joaoa21",
+              "https://www.behance.net/joaoa21",
+              "https://www.instagram.com/joaoalbertoms2/",
+              "https://www.linkedin.com/in/joaoa210/"
+            ]
+          }
+        ]
+      }
+    </script>
+<link rel="stylesheet" href="/assets/css/contact-socials.css" media="print" onload="this.media='all'"/>
+<noscript><link rel="stylesheet" href="/assets/css/contact-socials.css"/></noscript>
+<link href="/assets/css/nav-projects.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<noscript><link href="/assets/css/nav-projects.css" rel="stylesheet"/></noscript>
+<link href="/assets/css/lang-menu.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<noscript><link href="/assets/css/lang-menu.css" rel="stylesheet"/></noscript>
+</Fragment>
+<a class="skip-link" href="#main-content">Pular para o conteúdo</a>
+    <!-- ============ HUD ============ -->
+    <Hud deg />
+    <!-- ============ NAVBAR ============ -->
+    <SiteNav home />
+    <main id="main-content" tabindex="-1">
+      <!-- ============ HERO · DARK ============ -->
+      <section class="hero" data-theme="dark" id="topo">
+        <div class="nuvem-slot" aria-hidden="true"><div class="nuvem"></div></div>
+        <h1 class="hero-title">
+          <span class="hero-role mono">Web designer e desenvolvedor front-end</span>
+          <span class="line"><em>Design digital</em></span>
+          <span class="line"
+            ><em>&amp; web<b class="dot">.</b></em></span
+          >
+        </h1>
+        <div class="hero-profile">
+                    <div class="hero-intro">
+            <p class="hero-lead">
+              Interfaces, sites, emails e campanhas para marcas e produtos
+              digitais — do layout ao código.
+            </p>
+          </div>
+        </div>
+        <div class="hero-cta">
+          <a class="btn" href="#projetos">
+            <span>Ver projetos</span
+            ><i aria-hidden="true" class="fa-solid fa-arrow-right"></i>
+          </a>
+          <a class="btn-reveal" href="#sobre"
+            ><span class="rv-txt">Sobre mim</span></a
+          >
+        </div>
+      </section>
+      <!-- ============ SOBRE · LIGHT ============ -->
+      <section class="about" data-theme="light" id="sobre">
+        <div class="sec-head mono"><span aria-hidden="true" class="sec-ic"><i class="fa-solid fa-user"></i></span><span>01 — SOBRE</span></div>
+        <div class="about-grid">
+          <div class="about-copy">
+            <h2>
+              Do layout<br />ao código<span class="dot">.</span>
+            </h2>
+            <img alt="Foto de João Alberto" class="about-photo" decoding="async" height="300" loading="lazy" src="/assets/img/joao.webp" width="300" />
+            <p>
+              Sou designer e desenvolvedor front-end: desenho a interface e
+              também coloco no ar. Mais recentemente, atuei num time de CRM,
+              criando banners, pop-ups, emails em HTML e a identidade visual de
+              missões, torneios e programas de fidelidade.
+            </p>
+            <p>
+              Antes, passei por agências como diretor de arte e diretor de
+              criação, liderando equipes em projetos de branding, identidade
+              visual e campanhas para diferentes segmentos.
+            </p>
+            <p>
+              Também crio ferramentas e produtos próprios, como o Kompres e o
+              Email Generator.
+            </p>
+          </div>
+          
+        </div>
+      </section>
+      <!-- ============ PROJETOS · DARK ============ -->
+      <section
+        class="projects"
+        data-theme="dark"
+        id="projetos"
+      >
+        <div class="sec-head mono">
+          <span aria-hidden="true" class="sec-ic"><i class="fa-solid fa-layer-group"></i></span><span>02 — PROJETOS</span>
+        </div>
+        <h2 class="projects-title">
+          Projetos selecionados<span class="dot">.</span>
+        </h2>
+        <div class="proj-list">
+          <a class="proj" href="./projetos/identidade-visual/">
+            <span class="proj-i mono">/01</span>
+            <div class="proj-thumb">
+              <img
+                alt="Seleção de marcas e aplicações de identidade visual"
+                decoding="async"
+                height="320"
+                loading="lazy"
+                src="./assets/projetos/2-sm.webp"
+                width="480"
+              />
+            </div>
+            <div class="proj-info">
+              <h3>Identidade Visual</h3>
+              <p class="mono">BRANDING · MARCAS</p>
+            </div>
+            <span aria-hidden="true" class="proj-arrow"
+              ><i aria-hidden="true" class="fa-solid fa-arrow-right"></i
+            ></span>
+          </a>
+          <a class="proj" href="./projetos/sites/">
+            <span class="proj-i mono">/02</span>
+            <div class="proj-thumb">
+              <img
+                alt="Prévia das ferramentas web Kompres e Email Generator"
+                decoding="async"
+                height="320"
+                loading="lazy"
+                src="./assets/projetos/3-sm.webp?v=2026102901"
+                width="480"
+              />
+            </div>
+            <div class="proj-info">
+              <h3>Sites</h3>
+              <p class="mono">INSTITUCIONAL · LANDING PAGE · FERRAMENTAS WEB</p>
+            </div>
+            <span aria-hidden="true" class="proj-arrow"
+              ><i aria-hidden="true" class="fa-solid fa-arrow-right"></i
+            ></span>
+          </a>
+          <a class="proj" href="./projetos/email-design/">
+            <span class="proj-i mono">/03</span>
+            <div class="proj-thumb">
+              <img
+                alt="Prévia de emails HTML no modo claro e no escuro"
+                decoding="async"
+                height="320"
+                loading="lazy"
+                src="./assets/projetos/5-sm.webp?v=2026102901"
+                width="480"
+              />
+            </div>
+            <div class="proj-info">
+              <h3>Email Design</h3>
+              <p class="mono">CRM · LANÇAMENTOS · TRANSACIONAIS</p>
+            </div>
+            <span aria-hidden="true" class="proj-arrow"
+              ><i aria-hidden="true" class="fa-solid fa-arrow-right"></i
+            ></span>
+          </a>
+          <a class="proj" href="./projetos/social-media/">
+            <span class="proj-i mono">/04</span>
+            <div class="proj-thumb">
+              <img
+                alt="Mural de posts de redes sociais"
+                decoding="async"
+                height="320"
+                loading="lazy"
+                src="./assets/projetos/6-sm.webp"
+                width="480"
+              />
+            </div>
+            <div class="proj-info">
+              <h3>Social Media</h3>
+              <p class="mono">POSTS · CARROSSÉIS · STORIES</p>
+            </div>
+            <span aria-hidden="true" class="proj-arrow"
+              ><i aria-hidden="true" class="fa-solid fa-arrow-right"></i
+            ></span>
+          </a>
+          <a class="proj" href="./projetos/oab/">
+            <span class="proj-i mono">/05</span>
+            <div class="proj-thumb">
+              <img
+                alt="Aplicações da campanha OAB Pernambuco 2024"
+                decoding="async"
+                height="320"
+                loading="lazy"
+                src="./assets/projetos/4-sm.webp"
+                width="480"
+              />
+            </div>
+            <div class="proj-info">
+              <h3>Campanha OAB/PE</h3>
+              <p class="mono">CAMPANHA 360º · 2024</p>
+            </div>
+            <span aria-hidden="true" class="proj-arrow"
+              ><i aria-hidden="true" class="fa-solid fa-arrow-right"></i
+            ></span>
+          </a>
+          <a class="proj" href="./projetos/igaming/">
+            <span class="proj-i mono">/06</span>
+            <div class="proj-thumb">
+              <img
+                alt="Peças de CRM e gamificação para iGaming"
+                decoding="async"
+                height="320"
+                loading="lazy"
+                src="./assets/projetos/1-sm.webp"
+                width="480"
+              />
+            </div>
+            <div class="proj-info">
+              <h3>iGaming</h3>
+              <p class="mono">BANNERS · POP-UPS · CRM · GAMIFICAÇÃO</p>
+            </div>
+            <span aria-hidden="true" class="proj-arrow"
+              ><i aria-hidden="true" class="fa-solid fa-arrow-right"></i
+            ></span>
+          </a>
+        </div>
+        <div class="projects-more">
+          <a class="btn-sweep" href="./projetos/">
+            <span>Ver todos os projetos</span>
+            <span class="sweep-ic"
+              ><i aria-hidden="true" class="fa-solid fa-arrow-right"></i
+            ></span>
+          </a>
+        </div>
+      </section>
+      <!-- ============ SERVIÇOS (resumo) ============ -->
+      <section class="services" data-theme="dark" id="servicos">
+        <div class="sec-head mono">
+          <span aria-hidden="true" class="sec-ic"><i class="fa-solid fa-globe"></i></span><span>03 — SERVIÇOS</span>
+        </div>
+        <h2 class="projects-title services-title">O que eu faço<span class="dot">.</span></h2>
+        <p class="services-lead">Seis formas de colocar o seu negócio na internet, todas desenhadas e programadas por mim.</p>
+        <div class="svc-acc">
+<details class="svc-item"><summary><span class="svc-item-n mono">01.</span><h3>Sites institucionais</h3><span aria-hidden="true" class="svc-item-ic"></span></summary><div class="svc-item-body"><p>Apresentam a sua empresa com clareza e passam confiança: o que você faz, por que escolher você e o contato sempre à mão.</p><p class="svc-item-ex mono">Exemplo: <a href="/projetos/sites/ms-corretora/">MS Corretora</a></p></div></details>
+<details class="svc-item"><summary><span class="svc-item-n mono">02.</span><h3>Landing pages</h3><span aria-hidden="true" class="svc-item-ic"></span></summary><div class="svc-item-body"><p>Páginas focadas numa única ação, como vender, captar contatos ou divulgar uma campanha, com a mensagem certa em cada dobra.</p><p class="svc-item-ex mono">Exemplo: <a href="/projetos/sites/propostaria/">Propostaria</a></p></div></details>
+<details class="svc-item"><summary><span class="svc-item-n mono">03.</span><h3>Portfólios</h3><span aria-hidden="true" class="svc-item-ic"></span></summary><div class="svc-item-body"><p>Para profissionais e estúdios mostrarem o trabalho com o cuidado que ele merece, em páginas rápidas e fáceis de navegar.</p><p class="svc-item-ex mono">Exemplo: <a href="/projetos/">este portfólio</a></p></div></details>
+<details class="svc-item"><summary><span class="svc-item-n mono">04.</span><h3>Lojas virtuais e <span class="nowrap">e-commerce</span></h3><span aria-hidden="true" class="svc-item-ic"></span></summary><div class="svc-item-body"><p>E-commerce e catálogos com produtos bem apresentados, fotos que carregam rápido e um caminho curto até a compra ou o pedido pelo WhatsApp.</p></div></details>
+<details class="svc-item"><summary><span class="svc-item-n mono">05.</span><h3>Redesign de sites</h3><span aria-hidden="true" class="svc-item-ic"></span></summary><div class="svc-item-body"><p>Seu site está antigo, lento ou não funciona bem no celular? Dá para modernizar sem perder o que já funciona.</p></div></details>
+<details class="svc-item"><summary><span class="svc-item-n mono">06.</span><h3>Projetos personalizados</h3><span aria-hidden="true" class="svc-item-ic"></span></summary><div class="svc-item-body"><p>Ferramentas web, sistemas e produtos digitais sob medida, além de emails HTML que funcionam no Gmail e no Outlook. Se o que você precisa não está nesta lista, me conta.</p><p class="svc-item-ex mono">Exemplos: <a href="/projetos/sites/kompres/">Kompres</a> · <a href="/projetos/sites/email-generator/">Email Generator</a> · <a href="/projetos/sites/clube-de-ouro/">Clube de Ouro</a></p></div></details>
+</div>
+        <p class="brief-cta">Na dúvida sobre o que pedir? Me conta a ideia e eu ajudo a escolher. <a class="brief-open" href="https://wa.me/5581988780144?text=Oi%20Jo%C3%A3o!" rel="noopener" target="_blank">Começar meu projeto</a></p>
+        </section>
+      <!-- ============ COMO EU FAÇO · LIGHT ============ -->
+      <section class="services services--build" data-theme="light" id="como-faco">
+        <div class="services-build">
+          <h2 class="projects-title services-title">Como eu faço<span class="dot">.</span></h2>
+          <p class="services-lead">Escolho a ferramenta pelo que o projeto precisa, não o contrário. Estas são as que uso no dia a dia.</p>
+          <div class="build-groups">
+<div class="build-group"><h3>Design & identidade</h3><ul class="build-chips"><li>Figma</li><li>Photoshop</li><li>Illustrator</li><li>Identidade visual</li></ul></div>
+<div class="build-group"><h3>Desenvolvimento web</h3><ul class="build-chips"><li>HTML & CSS</li><li>JavaScript</li><li>Astro</li><li>GSAP</li><li>Three.js</li><li>Git & GitHub</li><li>Netlify</li></ul></div>
+<div class="build-group"><h3>Email & CRM</h3><ul class="build-chips"><li>Email HTML</li><li>Gmail e Outlook</li><li>Gamificação</li><li>Programas de fidelidade</li></ul></div>
+<div class="build-group"><h3>IA aplicada</h3><ul class="build-chips"><li>IA no desenvolvimento</li><li>Imagens e key visuals com IA</li></ul></div>
+</div>
+        <p class="brief-cta">Não precisa entender de ferramenta: essa parte fica comigo. <a class="brief-open" href="https://wa.me/5581988780144?text=Oi%20Jo%C3%A3o!" rel="noopener" target="_blank">Começar meu projeto</a></p>
+        </div>
+        <div class="projects-more">
+          <a class="btn-sweep" href="/criacao-de-sites/">
+            <span>Ver como funciona</span>
+            <span class="sweep-ic"><i aria-hidden="true" class="fa-solid fa-arrow-right"></i></span>
+          </a>
+        </div>
+      </section>
+      <!-- ============ DO BLOG · DARK ============ -->
+      <section class="home-blog" data-theme="dark" id="blog">
+        <div class="sec-head mono">
+          <span aria-hidden="true" class="sec-ic"><i class="fa-solid fa-envelope-open-text"></i></span><span>04 — BLOG</span>
+        </div>
+        <div class="home-blog-head">
+          <div>
+            <h2 class="projects-title">Últimos posts<span class="dot">.</span></h2>
+            <p class="services-lead">O que aprendo nos projetos, escrito para quem cria: sites, front-end, design, email HTML e CRM.</p>
+          </div>
+        </div>
+        <ul class="home-blog-list"><li><a class="home-blog-card" href="/blog/botao-email-outlook-vml/"><span class="home-blog-cover"><img alt="" decoding="async" height="400" loading="lazy" src="https://joaoa.com.br/blog/_astro/botao-email-outlook-vml.D3sFkeNZ_Z1MS3rR.webp" width="640"/></span><span class="home-blog-meta mono">Email HTML · 3 min de leitura</span><strong><span>Botão de email que funciona no Outlook: o guia do VML</span></strong><time datetime="2026-09-29">29 set. 2026</time></a></li><li><a class="home-blog-card" href="/blog/email-modo-escuro/"><span class="home-blog-cover"><img alt="" decoding="async" height="400" loading="lazy" src="https://joaoa.com.br/blog/_astro/email-modo-escuro.CyrpmBpO_Z1wE1xL.webp" width="640"/></span><span class="home-blog-meta mono">Email HTML · 3 min de leitura</span><strong><span>Email no modo escuro: como evitar que sua campanha quebre</span></strong><time datetime="2026-09-29">29 set. 2026</time></a></li><li><a class="home-blog-card" href="/blog/ia-generativa-direcao-de-arte/"><span class="home-blog-cover"><img alt="" decoding="async" height="400" loading="lazy" src="https://joaoa.com.br/blog/_astro/ia-generativa-direcao-de-arte.x1-TSH0w_ZOfAsT.webp" width="640"/></span><span class="home-blog-meta mono">Design &amp; Marca · 3 min de leitura</span><strong><span>IA generativa na direção de arte: onde ajuda e onde atrapalha</span></strong><time datetime="2026-09-29">29 set. 2026</time></a></li></ul>
+        <div class="projects-more">
+          <a class="btn-sweep" href="/blog/">
+            <span>Ver todos os posts</span>
+            <span class="sweep-ic"><i aria-hidden="true" class="fa-solid fa-arrow-right"></i></span>
+          </a>
+        </div>
+      </section>
+      <!-- ============ CONTATO · LIGHT (referência) ============ -->
+      <section
+        class="contact"
+        data-theme="light"
+        id="contato"
+      >
+        <div class="contact-grid">
+          <div class="contact-copy">
+            <h2>Tem um projeto em mente?<br /><span class="nowrap">Vamos conversar.</span></h2>
+            <p>
+              Sites, campanhas, emails e identidades com estética forte,
+              mensagem clara e foco em conversão. Veja como funciona a
+              <a href="/criacao-de-sites/">criação de sites</a>.
+            </p>
+          </div>
+          <div class="contact-side">
+            <a
+              class="btn"
+              href="https://wa.me/5581988780144?text=Oi%20Jo%C3%A3o!"
+              rel="noopener"
+              target="_blank"
+            >
+              <span>Chamar no WhatsApp</span
+              ><i aria-hidden="true" class="fa-solid fa-arrow-right"></i>
+            </a>
+            <div class="contact-lines">
+              <a href="mailto:joaoams6@gmail.com"
+                ><i aria-hidden="true" class="fa-regular fa-envelope"></i>
+                joaoams6@gmail.com</a
+              >
+              <a
+                href="https://wa.me/5581988780144"
+                rel="noopener"
+                target="_blank"
+                ><i aria-hidden="true" class="fa-brands fa-whatsapp"></i> (81)
+                98878-0144</a
+              >
+            </div>
+            <hr class="contact-divider" />
+            <Socials />
+          </div>
+        </div>
+      </section>
+<!-- ============ COMEÇAR MEU PROJETO (modal) ============ -->
+<dialog aria-labelledby="brief-title" class="brief" data-lenis-prevent="" id="brief">
+<form class="brief-inner" novalidate="">
+<div class="brief-head"><div><h2 id="brief-title">Conte sobre o seu projeto</h2><p>Três passos rápidos. No fim, a mensagem sai pronta no WhatsApp.</p></div><button aria-label="Fechar" class="brief-close" type="button">×</button></div>
+<div aria-hidden="true" class="brief-progress"><span></span></div>
+<ol class="brief-steps"><li>1. Serviço</li><li>2. Detalhes</li><li>3. Contato</li></ol>
+<div class="brief-step">
+<fieldset class="brief-options"><legend>Que tipo de projeto você precisa?</legend>
+<label class="brief-option"><input name="servico" type="radio" value="site-institucional"/><span>Site institucional</span></label>
+<label class="brief-option"><input name="servico" type="radio" value="landing-page"/><span>Landing page</span></label>
+<label class="brief-option"><input name="servico" type="radio" value="portfolio"/><span>Portfólio</span></label>
+<label class="brief-option"><input name="servico" type="radio" value="loja-virtual"/><span>Loja virtual / e‑commerce</span></label>
+<label class="brief-option"><input name="servico" type="radio" value="redesign"/><span>Redesign de site</span></label>
+<label class="brief-option"><input name="servico" type="radio" value="personalizado"/><span>Projeto personalizado</span></label>
+<label class="brief-option"><input name="servico" type="radio" value="nao-sei"/><span>Ainda não sei</span></label>
+</fieldset>
+</div>
+<div class="brief-step" hidden="">
+<h3>Conte um pouco mais</h3>
+<label class="brief-field">Qual é o objetivo principal?<input autocomplete="off" name="objetivo" placeholder="Ex.: vender pela internet, receber mais contatos, renovar a marca" type="text"/></label>
+<fieldset class="brief-options is-4 brief-group"><legend>Tem prazo?</legend>
+<label class="brief-option"><input name="prazo" type="radio" value="urgente"/><span>Urgente</span></label>
+<label class="brief-option"><input name="prazo" type="radio" value="1-2-semanas"/><span>1–2 semanas</span></label>
+<label class="brief-option"><input name="prazo" type="radio" value="1-mes"/><span>1 mês</span></label>
+<label class="brief-option"><input name="prazo" type="radio" value="sem-pressa"/><span>Sem pressa</span></label>
+</fieldset>
+<label class="brief-field">Algo mais que eu deva saber? <small>(opcional)</small><textarea name="detalhes" placeholder="Referências, o site atual, o que não pode faltar…"></textarea></label>
+</div>
+<div class="brief-step" hidden="">
+<h3>Como posso te chamar?</h3>
+<label class="brief-field">Nome<input autocomplete="name" name="nome" placeholder="Seu nome" type="text"/></label>
+<label class="brief-field">Empresa ou site <small>(opcional)</small><input autocomplete="organization" name="empresa" placeholder="Ex.: Studio Aurora ou aurora.com.br" type="text"/></label>
+</div>
+<div class="brief-done" hidden=""><h3 tabindex="-1">Mensagem pronta no WhatsApp.</h3><p>Abri o WhatsApp com tudo o que você contou. É só enviar, e eu respondo o quanto antes. Se a janela não abriu, <a href="https://wa.me/5581988780144?text=Oi%20Jo%C3%A3o!" rel="noopener" target="_blank">toque aqui</a>.</p></div>
+<p aria-live="polite" class="brief-error"></p>
+<div class="brief-foot"><button class="brief-back" hidden="" type="button"><i aria-hidden="true" class="fa-solid fa-arrow-left"></i>Voltar</button><button class="brief-next" type="submit"><span>Próximo</span><i aria-hidden="true" class="fa-solid fa-arrow-right"></i></button></div>
+</form>
+</dialog>
+    </main>
+    <!-- ============ FOOTER · sempre escuro (referência) ============ -->
+    <SiteFooter top="#topo" />
+    <script is:inline defer src="https://cdn.jsdelivr.net/npm/lenis@1.3.13/dist/lenis.min.js"></script>
+    <script is:inline defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script is:inline defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
+    <script is:inline defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js"></script>
+    <script is:inline src="/main.js" type="module"></script>
+  <script is:inline src="/assets/js/lang-menu.js" defer></script>
+  <script is:inline src="/assets/js/brief.js" defer></script>
+  <script is:inline src="/assets/js/services-list.js" defer></script>
+  <script is:inline src="/assets/js/home-blog.js" defer></script>
+</Base>

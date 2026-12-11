@@ -1,0 +1,85 @@
+---
+import Service from '../../layouts/Service.astro';
+
+export const page = {
+  updated: "2026-12-09",
+  title: "Criação de Identidade Visual e Logo | João Alberto",
+  description: "Criação de identidade visual do símbolo às aplicações: logo, cores, tipografia, papelaria, fachada, uniforme e redes sociais, para empresas de todo o Brasil.",
+  ogImage: "/assets/img/og-identidade-visual.jpg",
+  ogImageAlt: "Identidades visuais criadas por João Alberto",
+};
+
+const data = {
+  crumb: 'Identidade visual',
+  service: {
+    name: 'Criação de identidade visual',
+    type: 'Identidade visual e criação de logo',
+    description: 'Criação de identidade visual do símbolo às aplicações: logo, cores, tipografia, papelaria, fachada, uniforme e redes sociais.',
+  },
+  head: {
+    h1: 'Identidade visual',
+    intro: 'Marcas criadas do símbolo às aplicações: logo, cores, tipografia, papelaria, fachada, uniforme e redes sociais. Venho da direção de arte e do branding e trabalho de Recife com empresas de todo o Brasil.',
+    whatsapp: 'Oi João! Quero um orçamento de identidade visual.',
+    projectsLabel: 'Ver marcas',
+  },
+  offer: {
+    label: 'O que entra',
+    title: 'Da marca às aplicações',
+    lead: 'Uma identidade visual é mais do que o logo: é o conjunto que faz a empresa ser reconhecida em qualquer lugar. Cada projeto parte de um conceito próprio do negócio.',
+    items: [
+      { title: 'Logo e símbolo', text: 'O desenho da marca nasce de uma ideia do próprio negócio, com versões para fundo claro, fundo escuro e tamanhos pequenos.', example: { label: 'Exemplos', links: [{ href: '/projetos/identidade-visual/luna-advocacia/', text: 'Luna Advocacia' }, { href: '/projetos/identidade-visual/weld-inox/', text: 'Weld Inox' }] } },
+      { title: 'Cores e tipografia', text: 'A paleta e as fontes que dão o tom da marca e mantêm tudo com a mesma cara, do cartão ao site.' },
+      { title: 'Papelaria e materiais', text: 'Cartão, papel timbrado, apresentações e materiais de venda prontos para usar.' },
+      { title: 'Fachada, uniforme e frota', text: 'A marca aplicada onde o cliente encontra a empresa: na loja, na equipe e nos veículos.', example: { label: 'Exemplos', links: [{ href: '/projetos/identidade-visual/supermercado-cestao/', text: 'Supermercado O Cestão' }, { href: '/projetos/identidade-visual/braco-forte/', text: 'Braço Forte' }] } },
+      { title: 'Redes sociais', text: 'Perfil, modelos de post e a linguagem visual para a marca aparecer igual em todo lugar.', example: { label: 'Exemplo', links: [{ href: '/projetos/social-media/', text: 'Social media' }] } },
+      { title: 'Marca e site juntos', text: 'Quando a marca e o site nascem no mesmo projeto, os dois falam a mesma língua desde o primeiro dia.', example: { label: 'Exemplos', links: [{ href: '/projetos/identidade-visual/ms-corretora/', text: 'MS Corretora' }, { href: '/projetos/identidade-visual/novo-save/', text: 'Novo Save' }] } },
+    ],
+    note: 'Já tem uma marca e quer atualizar? Também faço redesenho, partindo do que a marca atual tem de reconhecível.',
+  },
+  steps: {
+    title: 'Da primeira conversa à marca pronta, em quatro passos',
+    items: [
+      { title: 'Conversa', text: 'Entendo o negócio, quem são os clientes e o que a marca precisa comunicar. Referências são bem-vindas.', chips: ['Negócio', 'Público', 'Referências'] },
+      { title: 'Proposta', text: 'Você recebe escopo, prazo e valor definidos antes de começar. Sem surpresa no meio do caminho.', pill: 'Escopo · Prazo · Valor' },
+      { title: 'Conceito e desenho', text: 'Apresento o conceito e o desenho da marca, e ajustamos juntos até fechar.', wire: true },
+      { title: 'Aplicações e entrega', text: 'Aplico a marca nos materiais combinados e entrego os arquivos prontos para usar.', status: 'Entregue' },
+    ],
+  },
+  includes: {
+    title: 'O que toda identidade inclui',
+    lead: 'O que cada projeto tem, do menor ao maior.',
+    items: [
+      { title: 'Conceito próprio', text: 'Uma ideia que vem do negócio, não de um banco de logos.' },
+      { title: 'Versões da marca', text: 'Para fundo claro, fundo escuro e tamanhos pequenos.' },
+      { title: 'Cores e tipografia', text: 'Definidas para a marca ficar igual em qualquer material.' },
+      { title: 'Aplicações', text: 'A marca mostrada em uso, nos materiais que a empresa realmente precisa.' },
+      { title: 'Apresentação do projeto', text: 'O raciocínio por trás da marca, explicado do símbolo às aplicações.' },
+    ],
+  },
+  projects: {
+    title: 'Marcas que eu criei',
+    cards: [
+      { href: '/projetos/identidade-visual/ms-corretora/', img: '/assets/projetos/identidade-visual/ms-corretora/cover.webp', alt: 'Identidade visual da MS Corretora de Seguros', kind: 'SEGUROS', title: 'MS Corretora', text: 'Identidade visual de uma corretora que atua há mais de 15 anos com seguros.' },
+      { href: '/projetos/identidade-visual/supermercado-cestao/', img: '/assets/projetos/identidade-visual/supermercado-cestao/cover.webp', alt: 'Identidade visual do Supermercado O Cestão', kind: 'VAREJO', title: 'Supermercado O Cestão', text: 'Um C laranja e uma cesta de compras, que viram fachada, sacola, uniforme e campanha.' },
+      { href: '/projetos/identidade-visual/luna-advocacia/', img: '/assets/projetos/identidade-visual/luna-advocacia/cover.webp', alt: 'Identidade visual da Luna Advocacia', kind: 'ADVOCACIA', title: 'Luna Advocacia', text: 'Um L formado por três triângulos, um para cada área do escritório.' },
+      { href: '/projetos/identidade-visual/venda-bar-arretado/', img: '/assets/projetos/identidade-visual/venda-bar-arretado/cover.webp', alt: 'Identidade visual da Venda Bar Arretado', kind: 'BAR', title: 'Venda Bar Arretado', text: 'Nome recortado à mão, como letreiro pintado, com sol, cacto, lua e beija-flor.' },
+    ],
+    more: { href: '/projetos/identidade-visual/', text: 'Ver todas as identidades visuais' },
+  },
+  faq: [
+    { q: 'O que uma identidade visual inclui?', a: 'O logo e o símbolo, as cores, a tipografia e as aplicações combinadas, como papelaria, fachada, uniforme e redes sociais. <a href="/blog/identidade-visual-o-que-inclui/">Veja em detalhe o que uma identidade visual inclui</a>.' },
+    { q: 'Qual é a diferença entre logo e identidade visual?', a: 'O logo é o desenho da marca. A identidade visual é o conjunto que faz a marca ser reconhecida: o logo, as cores, as fontes e a forma de aplicar tudo isso nos materiais da empresa.' },
+    { q: 'Quanto custa uma identidade visual?', a: 'Depende do tamanho do projeto e de quantas aplicações entram. Depois de uma conversa rápida, envio uma proposta com escopo, prazo e valor definidos antes de começar.' },
+    { q: 'Você atende empresas de fora de Recife?', a: 'Sim. Trabalho de Recife com empresas de todo o Brasil, e todo o processo pode acontecer online.' },
+    { q: 'Dá para fazer a marca e o site juntos?', a: 'Sim, e é o melhor cenário: a marca e o site nascem com a mesma linguagem. <a href="/criacao-de-sites/">Veja como funciona a criação de sites</a>.' },
+    { q: 'Você faz redesenho de marca?', a: 'Sim. O redesenho parte do que a marca atual tem de reconhecível e atualiza o resto.' },
+  ],
+  related: [
+    { href: '/criacao-de-sites/', text: 'Criação de sites' },
+    { href: '/criacao-de-landing-page/', text: 'Landing pages' },
+    { href: '/email-html/', text: 'Emails HTML' },
+  ],
+  cta: 'Vamos criar a sua marca',
+};
+---
+<Service page={page} {...data} />

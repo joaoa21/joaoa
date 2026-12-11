@@ -51,6 +51,16 @@ export const KEEP = [
 ];
 
 export const COMMON = {
+  // Links para páginas que só existem em português
+  'Quer uma marca para a sua empresa?': 'Need a brand for your business?',
+  'Veja como funciona a criação de identidade visual': 'See how brand identity projects work (in Portuguese)',
+  'Precisa de emails para a sua empresa?': 'Need emails for your business?',
+  'Veja como funciona a criação de email HTML': 'See how HTML email projects work (in Portuguese)',
+  'Vai divulgar um show ou uma festa?': 'Promoting a concert or a party?',
+  'Veja as artes para shows e festas': 'See artwork for concerts and parties (in Portuguese)',
+  'Criação de landing page': 'Landing page design (in Portuguese)',
+  'Criação de identidade visual': 'Brand identity design (in Portuguese)',
+  'Criação de email HTML': 'HTML email design (in Portuguese)',
   'Posts, carrosséis e stories': 'Posts, carousels and stories',
   'Social Media': 'Social Media',
   'Posts, carrosséis e stories para eventos, shows e marcas de varejo, saúde e serviços.': 'Posts, carousels and stories for events, shows and brands in retail, health and services.',

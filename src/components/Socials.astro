@@ -1,0 +1,14 @@
+---
+// Redes sociais do bloco de contato.
+const redes = [
+  { nome: 'GitHub', href: 'https://github.com/joaoa21', icone: 'fa-github' },
+  { nome: 'Behance', href: 'https://www.behance.net/joaoa21', icone: 'fa-behance' },
+  { nome: 'Instagram', href: 'https://www.instagram.com/joaoalbertoms2/', icone: 'fa-instagram' },
+  { nome: 'LinkedIn', href: 'https://www.linkedin.com/in/joaoa210/', icone: 'fa-linkedin-in' },
+];
+---
+<nav aria-label="Redes sociais" class="contact-networks">
+  {redes.map((r) => (
+    <div class="contact-social-item"><a aria-label={r.nome} href={r.href} rel="noopener" target="_blank"><span aria-hidden="true" class="contact-social-fill"></span><i aria-hidden="true" class={`fa-brands ${r.icone}`}></i></a><span aria-hidden="true" class="contact-social-tooltip">{r.nome}</span></div>
+  ))}
+</nav>

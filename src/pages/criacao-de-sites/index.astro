@@ -1,0 +1,321 @@
+---
+import Base from '../../layouts/Base.astro';
+import Hud from '../../components/Hud.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import SiteNav from '../../components/SiteNav.astro';
+import Socials from '../../components/Socials.astro';
+
+export const page = {
+  updated: "2026-11-05",
+  title: "Criação de Sites Profissionais | João Alberto",
+  description: "Criação de sites profissionais para empresas de todo o Brasil: sites, landing pages e lojas virtuais sob medida, rápidos e feitos para trazer clientes.",
+  ogTitle: "Criação de Sites Profissionais | João Alberto, Web Designer",
+  ogDescription: "Sites, landing pages, lojas virtuais e e-commerce sob medida, do design ao código. Atendo empresas de todo o Brasil.",
+  ogImage: "/assets/img/og-servicos.jpg",
+  ogImageAlt: "Criação de sites — João Alberto, web designer",
+  bodyClass: "svc-page",
+};
+---
+<Base {...page}>
+<Fragment slot="boot">
+<script is:inline>
+  (() => {
+    const root = document.documentElement;
+    root.classList.add('js');
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      root.classList.add('reduce-motion');
+    }
+    window.__hubMotionFallback = window.setTimeout(() => {
+      root.classList.add('motion-fallback');
+    }, 1800);
+  })();
+</script>
+</Fragment>
+<Fragment slot="head">
+<link href="/assets/css/icons.css" rel="stylesheet"/>
+<link href="/assets/css/hub.css" rel="stylesheet"/>
+<link href="/assets/css/sites.css" rel="stylesheet"/>
+<link href="/assets/css/servicos.css?v=2026120901" rel="stylesheet"/>
+<link href="/assets/css/services-list.css" rel="stylesheet"/>
+<link href="/assets/css/brief.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<noscript><link href="/assets/css/brief.css" rel="stylesheet"/></noscript>
+<script is:inline type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "@id": "https://joaoa.com.br/criacao-de-sites/#servico",
+      "name": "Criação de sites profissionais",
+      "serviceType": "Criação de sites",
+      "description": "Criação de sites profissionais, landing pages, portfólios, lojas virtuais e e-commerce, redesign de sites e projetos personalizados, do design ao código.",
+      "url": "https://joaoa.com.br/criacao-de-sites/",
+      "provider": { "@id": "https://joaoa.com.br/#negocio" },
+      "areaServed": [
+        { "@type": "Country", "name": "Brasil" },
+        { "@type": "City", "name": "Recife" },
+        { "@type": "AdministrativeArea", "name": "Pernambuco" }
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Projetos web",
+        "itemListElement": [
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Sites institucionais" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Landing pages" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Portfólios" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Lojas virtuais e e-commerce" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Redesign de sites" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Projetos personalizados" } }
+        ]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Início", "item": "https://joaoa.com.br/" },
+        { "@type": "ListItem", "position": 2, "name": "Criação de sites", "item": "https://joaoa.com.br/criacao-de-sites/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "Quanto custa um site?", "acceptedAnswer": { "@type": "Answer", "text": "Depende do tamanho do projeto e do que o site precisa fazer. Depois de uma conversa rápida, envio uma proposta com escopo, prazo e valor definidos antes de começar." } },
+        { "@type": "Question", "name": "Quanto tempo leva para criar um site?", "acceptedAnswer": { "@type": "Answer", "text": "Varia de projeto para projeto. Uma landing page costuma ser mais rápida que um site com várias páginas. O prazo fica definido na proposta, antes de começar." } },
+        { "@type": "Question", "name": "Você atende empresas de outras cidades?", "acceptedAnswer": { "@type": "Answer", "text": "Sim. Trabalho de Recife com empresas de todo o Brasil, e todo o processo pode acontecer online." } },
+        { "@type": "Question", "name": "O site vai aparecer no Google?", "acceptedAnswer": { "@type": "Answer", "text": "Todo site sai com a base de SEO pronta: títulos e descrições, mapa do site, desempenho otimizado e cadastro no Google Search Console. A posição nas buscas também depende de conteúdo e de tempo." } },
+        { "@type": "Question", "name": "Vou conseguir atualizar o site depois?", "acceptedAnswer": { "@type": "Answer", "text": "Depende do projeto: dá para incluir um painel para você editar textos e imagens ou combinar as atualizações comigo. Isso fica definido na proposta." } },
+        { "@type": "Question", "name": "Você também cria a identidade visual?", "acceptedAnswer": { "@type": "Answer", "text": "Sim. Venho da direção de arte e do branding, então dá para criar a marca e o site juntos, com a mesma linguagem." } }
+      ]
+    }
+  ]
+}</script>
+<link rel="stylesheet" href="/assets/css/contact-socials.css"/>
+<link href="/assets/css/nav-projects.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<noscript><link href="/assets/css/nav-projects.css" rel="stylesheet"/></noscript>
+<link href="/assets/css/lang-menu.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<noscript><link href="/assets/css/lang-menu.css" rel="stylesheet"/></noscript>
+</Fragment>
+<a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+<div aria-hidden="true" class="nuvem"></div>
+<!-- ============ HUD ============ -->
+<Hud />
+<!-- ============ NAVBAR ============ -->
+<SiteNav current="servicos" cta="#contato" />
+<main id="conteudo">
+<!-- ============ CABEÇALHO ============ -->
+<header class="hub-head">
+<div class="hub-label mono"><span></span>SERVIÇOS</div>
+<h1 class="hub-title">Criação de sites<span class="dot">.</span></h1>
+<p class="hub-desc">Sites profissionais para empresas, landing pages, lojas virtuais e e-commerce sob medida, do design ao código: bonitos, rápidos e feitos para trazer clientes. Trabalho com empresas de todo o Brasil.</p>
+<div class="svc-actions">
+<a class="btn" href="https://wa.me/5581988780144?text=Oi%20Jo%C3%A3o!%20Quero%20um%20or%C3%A7amento%20de%20site." rel="noopener" target="_blank">
+<span>Pedir orçamento</span>
+<i aria-hidden="true" class="fa-solid fa-arrow-right"></i>
+</a>
+<a class="svc-link svc-link--down mono" href="#projetos">Ver projetos <i aria-hidden="true" class="fa-solid fa-arrow-right"></i></a>
+</div>
+</header>
+
+<!-- ============ O QUE EU FAÇO ============ -->
+<section aria-labelledby="titulo-servicos" class="svc-section" id="servicos">
+<div class="svc-head">
+<p class="svc-label mono"><span></span>O que eu faço</p>
+<h2 class="svc-title" id="titulo-servicos">Todo tipo de projeto web<span class="dot">.</span></h2>
+<p class="svc-lead">Cada site é desenhado do zero para o seu negócio, sem template pronto, e desenvolvido por mim do layout ao código.</p>
+</div>
+<div class="svc-acc">
+<details class="svc-item"><summary><span class="svc-item-n mono">01.</span><h3>Sites institucionais</h3><span aria-hidden="true" class="svc-item-ic"></span></summary><div class="svc-item-body"><p>Apresentam a sua empresa com clareza e passam confiança: o que você faz, por que escolher você e o contato sempre à mão.</p><p class="svc-item-ex mono">Exemplo: <a href="/projetos/sites/ms-corretora/">MS Corretora</a></p></div></details>
+<details class="svc-item"><summary><span class="svc-item-n mono">02.</span><h3>Landing pages</h3><span aria-hidden="true" class="svc-item-ic"></span></summary><div class="svc-item-body"><p>Páginas focadas numa única ação, como vender, captar contatos ou divulgar uma campanha, com a mensagem certa em cada dobra.</p><p class="svc-item-ex mono">Exemplo: <a href="/projetos/sites/propostaria/">Propostaria</a></p></div></details>
+<details class="svc-item"><summary><span class="svc-item-n mono">03.</span><h3>Portfólios</h3><span aria-hidden="true" class="svc-item-ic"></span></summary><div class="svc-item-body"><p>Para profissionais e estúdios mostrarem o trabalho com o cuidado que ele merece, em páginas rápidas e fáceis de navegar.</p><p class="svc-item-ex mono">Exemplo: <a href="/projetos/">este portfólio</a></p></div></details>
+<details class="svc-item"><summary><span class="svc-item-n mono">04.</span><h3>Lojas virtuais e <span class="nowrap">e-commerce</span></h3><span aria-hidden="true" class="svc-item-ic"></span></summary><div class="svc-item-body"><p>E-commerce e catálogos com produtos bem apresentados, fotos que carregam rápido e um caminho curto até a compra ou o pedido pelo WhatsApp.</p></div></details>
+<details class="svc-item"><summary><span class="svc-item-n mono">05.</span><h3>Redesign de sites</h3><span aria-hidden="true" class="svc-item-ic"></span></summary><div class="svc-item-body"><p>Seu site está antigo, lento ou não funciona bem no celular? Dá para modernizar sem perder o que já funciona.</p></div></details>
+<details class="svc-item"><summary><span class="svc-item-n mono">06.</span><h3>Projetos personalizados</h3><span aria-hidden="true" class="svc-item-ic"></span></summary><div class="svc-item-body"><p>Ferramentas web, sistemas e produtos digitais sob medida, além de emails HTML que funcionam no Gmail e no Outlook. Se o que você precisa não está nesta lista, me conta.</p><p class="svc-item-ex mono">Exemplos: <a href="/projetos/sites/kompres/">Kompres</a> · <a href="/projetos/sites/email-generator/">Email Generator</a> · <a href="/projetos/sites/clube-de-ouro/">Clube de Ouro</a></p></div></details>
+</div>
+<p class="brief-cta">Na dúvida sobre o que pedir? Me conta a ideia e eu ajudo a escolher. <a class="brief-open" href="https://wa.me/5581988780144?text=Oi%20Jo%C3%A3o!" rel="noopener" target="_blank">Começar meu projeto</a></p>
+</section>
+<!-- ============ COMO EU FAÇO ============ -->
+<section aria-labelledby="titulo-ferramentas" class="svc-section" id="ferramentas">
+<div class="svc-head">
+<p class="svc-label mono"><span></span>Ferramentas</p>
+<h2 class="svc-title" id="titulo-ferramentas">Como eu faço<span class="dot">.</span></h2>
+<p class="svc-lead">Escolho a ferramenta pelo que o projeto precisa, não o contrário. Estas são as que uso no dia a dia.</p>
+</div>
+<div class="build-groups">
+<div class="build-group"><h3>Design & identidade</h3><ul class="build-chips"><li>Figma</li><li>Photoshop</li><li>Illustrator</li><li>Identidade visual</li></ul></div>
+<div class="build-group"><h3>Desenvolvimento web</h3><ul class="build-chips"><li>HTML & CSS</li><li>JavaScript</li><li>Astro</li><li>GSAP</li><li>Three.js</li><li>Git & GitHub</li><li>Netlify</li></ul></div>
+<div class="build-group"><h3>Email & CRM</h3><ul class="build-chips"><li>Email HTML</li><li>Gmail e Outlook</li><li>Gamificação</li><li>Programas de fidelidade</li></ul></div>
+<div class="build-group"><h3>IA aplicada</h3><ul class="build-chips"><li>IA no desenvolvimento</li><li>Imagens e key visuals com IA</li></ul></div>
+</div>
+<p class="brief-cta">Não precisa entender de ferramenta: essa parte fica comigo. <a class="brief-open" href="https://wa.me/5581988780144?text=Oi%20Jo%C3%A3o!" rel="noopener" target="_blank">Começar meu projeto</a></p>
+</section>
+
+<!-- ============ COMO FUNCIONA ============ -->
+<section aria-labelledby="titulo-processo" class="svc-section" id="como-funciona">
+<div class="svc-head">
+<p class="svc-label mono"><span></span>Como funciona</p>
+<h2 class="svc-title" id="titulo-processo">Da primeira conversa ao site no ar, em quatro passos<span class="dot">.</span></h2>
+</div>
+<ol class="svc-steps">
+<li class="svc-step">
+<span class="svc-step-n mono">1</span>
+<h3>Conversa</h3>
+<p>Entendo o seu negócio, quem você quer alcançar e o que o site precisa resolver. Referências são bem-vindas.</p>
+<div aria-hidden="true" class="svc-step-visual svc-chips"><span>Objetivo</span><span>Público</span><span class="is-on">Referências</span></div>
+</li>
+<li class="svc-step">
+<span class="svc-step-n mono">2</span>
+<h3>Proposta</h3>
+<p>Você recebe escopo, prazo e valor definidos antes de começar. Sem surpresa no meio do caminho.</p>
+<div aria-hidden="true" class="svc-step-visual"><span class="svc-pill mono">Escopo · Prazo · Valor</span></div>
+</li>
+<li class="svc-step">
+<span class="svc-step-n mono">3</span>
+<h3>Design e código</h3>
+<p>Desenho o layout, ajustamos juntos e eu desenvolvo o site, testando no celular, no tablet e no computador.</p>
+<div aria-hidden="true" class="svc-step-visual"><span class="svc-wire"><i></i><i></i><i></i><i></i></span></div>
+</li>
+<li class="svc-step">
+<span class="svc-step-n mono">4</span>
+<h3>Site no ar</h3>
+<p>Publico, conecto o domínio e deixo tudo pronto para o Google encontrar. Você recebe o site funcionando.</p>
+<div aria-hidden="true" class="svc-step-visual"><span class="svc-status mono"><b></b>No ar</span></div>
+</li>
+</ol>
+</section>
+
+<!-- ============ O QUE TODO SITE INCLUI ============ -->
+<section aria-labelledby="titulo-inclui" class="svc-section svc-includes">
+<div class="svc-head">
+<p class="svc-label mono"><span></span>Em todo projeto</p>
+<h2 class="svc-title" id="titulo-inclui">O que todo site inclui<span class="dot">.</span></h2>
+<p class="svc-lead">O básico bem feito, que muita gente esquece, já vem em todo projeto.</p>
+</div>
+<ul class="svc-list">
+<li><strong class="mono">Design sob medida</strong><span>Feito para a sua marca, nada de template genérico.</span></li>
+<li><strong class="mono">Pensado para o celular</strong><span>A maior parte das visitas vem do celular, então ele vem primeiro.</span></li>
+<li><strong class="mono">Rápido</strong><span>Imagens otimizadas e código leve, para carregar em poucos segundos.</span></li>
+<li><strong class="mono">Pronto para o Google</strong><span>Títulos, descrições, mapa do site e Search Console configurados.</span></li>
+<li><strong class="mono">Bonito no WhatsApp</strong><span>Imagem e texto certos quando o link é compartilhado nas redes.</span></li>
+<li><strong class="mono">Contato a um toque</strong><span>Botões de WhatsApp e e-mail onde o cliente precisa.</span></li>
+<li><strong class="mono">Acessível</strong><span>Leitura clara, bom contraste e navegação também pelo teclado.</span></li>
+</ul>
+</section>
+
+<!-- ============ PROJETOS ============ -->
+<section aria-labelledby="titulo-projetos" class="svc-section svc-section--cards" id="projetos">
+<div class="svc-head">
+<p class="svc-label mono"><span></span>Na prática</p>
+<h2 class="svc-title" id="titulo-projetos">Alguns sites que eu criei<span class="dot">.</span></h2>
+</div>
+<div class="svc-cards">
+<a class="pcard site-card" href="/projetos/sites/ms-corretora/">
+<div class="pcard-preview"><img alt="Site da MS Corretora de Seguros no computador e no celular" decoding="async" height="750" loading="lazy" src="/assets/projetos/sites/ms-corretora/cover.webp?v=2026102901" width="1200"/></div>
+<div class="pcard-body"><p class="site-card-kind mono">INSTITUCIONAL</p><h3 class="pcard-title">MS Corretora</h3><p class="pcard-desc">Site institucional de uma corretora de seguros, com coberturas, seguradoras parceiras e cotação pelo WhatsApp.</p><span class="pcard-link">Ver projeto <i aria-hidden="true" class="fa-solid fa-arrow-right"></i></span></div>
+</a>
+<a class="pcard site-card" href="/projetos/sites/propostaria/">
+<div class="pcard-preview"><img alt="Landing page da Propostaria no computador e no celular" decoding="async" height="750" loading="lazy" src="/assets/projetos/sites/propostaria/cover.webp?v=2026102901" width="1200"/></div>
+<div class="pcard-body"><p class="site-card-kind mono">LANDING PAGE</p><h3 class="pcard-title">Propostaria</h3><p class="pcard-desc">Landing page de um app de propostas comerciais, com proposta de exemplo que muda com o ramo e demonstração de aceite.</p><span class="pcard-link">Ver projeto <i aria-hidden="true" class="fa-solid fa-arrow-right"></i></span></div>
+</a>
+<a class="pcard site-card" href="/projetos/sites/kompres/">
+<div class="pcard-preview"><img alt="Kompres no computador e no celular" decoding="async" height="750" loading="lazy" src="/assets/projetos/sites/kompres/cover.webp?v=2026112901" width="1200"/></div>
+<div class="pcard-body"><p class="site-card-kind mono">IMAGENS &amp; PDF</p><h3 class="pcard-title">Kompres</h3><p class="pcard-desc">Mais de 30 ferramentas de imagem e PDF, com IA, direto no navegador.</p><span class="pcard-link">Ver projeto <i aria-hidden="true" class="fa-solid fa-arrow-right"></i></span></div>
+</a>
+<a class="pcard site-card" href="/projetos/sites/email-generator/">
+<div class="pcard-preview"><img alt="Email Generator no computador e no celular" decoding="async" height="750" loading="lazy" src="/assets/projetos/sites/email-generator/cover.webp?v=2026102901" width="1200"/></div>
+<div class="pcard-body"><p class="site-card-kind mono">EMAIL &amp; WHATSAPP</p><h3 class="pcard-title">Email Generator</h3><p class="pcard-desc">Emails HTML com 8 modelos para Gmail e Outlook e links de WhatsApp com QR Code.</p><span class="pcard-link">Ver projeto <i aria-hidden="true" class="fa-solid fa-arrow-right"></i></span></div>
+</a>
+</div>
+<p class="svc-more"><a class="svc-link mono" href="/projetos/">Ver todos os projetos <i aria-hidden="true" class="fa-solid fa-arrow-right"></i></a></p>
+</section>
+
+<!-- ============ PERGUNTAS FREQUENTES ============ -->
+<section aria-labelledby="titulo-faq" class="svc-section svc-faq">
+<div class="svc-head">
+<p class="svc-label mono"><span></span>Dúvidas</p>
+<h2 class="svc-title" id="titulo-faq">Perguntas frequentes<span class="dot">.</span></h2>
+</div>
+<div class="svc-faq-list">
+<details>
+<summary><h3>Quanto custa um site?</h3><i aria-hidden="true"></i></summary>
+<p>Depende do tamanho do projeto e do que o site precisa fazer. Depois de uma conversa rápida, envio uma proposta com escopo, prazo e valor definidos antes de começar. <a href="/blog/quanto-custa-um-site/">Veja o que muda o preço de um site</a>.</p>
+</details>
+<details>
+<summary><h3>Quanto tempo leva para criar um site?</h3><i aria-hidden="true"></i></summary>
+<p>Varia de projeto para projeto. Uma landing page costuma ser mais rápida que um site com várias páginas. O prazo fica definido na proposta, antes de começar.</p>
+</details>
+<details>
+<summary><h3>Você atende empresas de outras cidades?</h3><i aria-hidden="true"></i></summary>
+<p>Sim. Trabalho de Recife com empresas de todo o Brasil, e todo o processo pode acontecer online.</p>
+</details>
+<details>
+<summary><h3>O site vai aparecer no Google?</h3><i aria-hidden="true"></i></summary>
+<p>Todo site sai com a base de SEO pronta: títulos e descrições, mapa do site, desempenho otimizado e cadastro no Google Search Console. A posição nas buscas também depende de conteúdo e de tempo.</p>
+</details>
+<details>
+<summary><h3>Vou conseguir atualizar o site depois?</h3><i aria-hidden="true"></i></summary>
+<p>Depende do projeto: dá para incluir um painel para você editar textos e imagens ou combinar as atualizações comigo. Isso fica definido na proposta.</p>
+</details>
+<details>
+<summary><h3>Você também cria a identidade visual?</h3><i aria-hidden="true"></i></summary>
+<p>Sim. Venho da direção de arte e do branding, então dá para criar a marca e o site juntos, com a mesma linguagem.</p>
+</details>
+</div>
+<p class="svc-more"><a class="svc-link mono" href="/criacao-de-landing-page/">Criação de landing page <i aria-hidden="true" class="fa-solid fa-arrow-right"></i></a><a class="svc-link mono" href="/identidade-visual/">Criação de identidade visual <i aria-hidden="true" class="fa-solid fa-arrow-right"></i></a><a class="svc-link mono" href="/email-html/">Criação de email HTML <i aria-hidden="true" class="fa-solid fa-arrow-right"></i></a></p>
+</section>
+
+<!-- ============ CTA ============ -->
+<section aria-labelledby="titulo-contato" class="hub-cta" id="contato">
+<h2 id="titulo-contato">Vamos criar o seu site<span class="dot">?</span></h2>
+<a class="btn" href="https://wa.me/5581988780144?text=Oi%20Jo%C3%A3o!%20Quero%20um%20or%C3%A7amento%20de%20site." rel="noopener" target="_blank">
+<span>Pedir orçamento</span>
+<i aria-hidden="true" class="fa-solid fa-arrow-right"></i>
+</a>
+<Socials />
+</section>
+<!-- ============ COMEÇAR MEU PROJETO (modal) ============ -->
+<dialog aria-labelledby="brief-title" class="brief" data-lenis-prevent="" id="brief">
+<form class="brief-inner" novalidate="">
+<div class="brief-head"><div><h2 id="brief-title">Conte sobre o seu projeto</h2><p>Três passos rápidos. No fim, a mensagem sai pronta no WhatsApp.</p></div><button aria-label="Fechar" class="brief-close" type="button">×</button></div>
+<div aria-hidden="true" class="brief-progress"><span></span></div>
+<ol class="brief-steps"><li>1. Serviço</li><li>2. Detalhes</li><li>3. Contato</li></ol>
+<div class="brief-step">
+<fieldset class="brief-options"><legend>Que tipo de projeto você precisa?</legend>
+<label class="brief-option"><input name="servico" type="radio" value="site-institucional"/><span>Site institucional</span></label>
+<label class="brief-option"><input name="servico" type="radio" value="landing-page"/><span>Landing page</span></label>
+<label class="brief-option"><input name="servico" type="radio" value="portfolio"/><span>Portfólio</span></label>
+<label class="brief-option"><input name="servico" type="radio" value="loja-virtual"/><span>Loja virtual / e‑commerce</span></label>
+<label class="brief-option"><input name="servico" type="radio" value="redesign"/><span>Redesign de site</span></label>
+<label class="brief-option"><input name="servico" type="radio" value="personalizado"/><span>Projeto personalizado</span></label>
+<label class="brief-option"><input name="servico" type="radio" value="nao-sei"/><span>Ainda não sei</span></label>
+</fieldset>
+</div>
+<div class="brief-step" hidden="">
+<h3>Conte um pouco mais</h3>
+<label class="brief-field">Qual é o objetivo principal?<input autocomplete="off" name="objetivo" placeholder="Ex.: vender pela internet, receber mais contatos, renovar a marca" type="text"/></label>
+<fieldset class="brief-options is-4 brief-group"><legend>Tem prazo?</legend>
+<label class="brief-option"><input name="prazo" type="radio" value="urgente"/><span>Urgente</span></label>
+<label class="brief-option"><input name="prazo" type="radio" value="1-2-semanas"/><span>1–2 semanas</span></label>
+<label class="brief-option"><input name="prazo" type="radio" value="1-mes"/><span>1 mês</span></label>
+<label class="brief-option"><input name="prazo" type="radio" value="sem-pressa"/><span>Sem pressa</span></label>
+</fieldset>
+<label class="brief-field">Algo mais que eu deva saber? <small>(opcional)</small><textarea name="detalhes" placeholder="Referências, o site atual, o que não pode faltar…"></textarea></label>
+</div>
+<div class="brief-step" hidden="">
+<h3>Como posso te chamar?</h3>
+<label class="brief-field">Nome<input autocomplete="name" name="nome" placeholder="Seu nome" type="text"/></label>
+<label class="brief-field">Empresa ou site <small>(opcional)</small><input autocomplete="organization" name="empresa" placeholder="Ex.: Studio Aurora ou aurora.com.br" type="text"/></label>
+</div>
+<div class="brief-done" hidden=""><h3 tabindex="-1">Mensagem pronta no WhatsApp.</h3><p>Abri o WhatsApp com tudo o que você contou. É só enviar, e eu respondo o quanto antes. Se a janela não abriu, <a href="https://wa.me/5581988780144?text=Oi%20Jo%C3%A3o!" rel="noopener" target="_blank">toque aqui</a>.</p></div>
+<p aria-live="polite" class="brief-error"></p>
+<div class="brief-foot"><button class="brief-back" hidden="" type="button"><i aria-hidden="true" class="fa-solid fa-arrow-left"></i>Voltar</button><button class="brief-next" type="submit"><span>Próximo</span><i aria-hidden="true" class="fa-solid fa-arrow-right"></i></button></div>
+</form>
+</dialog>
+</main>
+<!-- ============ FOOTER ============ -->
+<SiteFooter />
+<script is:inline defer src="https://cdn.jsdelivr.net/npm/lenis@1.3.13/dist/lenis.min.js"></script>
+<script is:inline defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script is:inline defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
+<script is:inline src="/assets/js/hub.js" type="module"></script>
+<script is:inline src="/assets/js/servicos-motion.js" type="module"></script>
+<script is:inline src="/assets/js/lang-menu.js" defer></script><script is:inline src="/assets/js/brief.js" defer></script><script is:inline src="/assets/js/services-list.js" defer></script>
+</Base>
