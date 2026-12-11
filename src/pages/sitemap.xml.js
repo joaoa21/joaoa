@@ -10,6 +10,7 @@ export function GET() {
   const entries = [];
   // Ordem estável: por arquivo da página em português, com o inglês logo após o seu par.
   for (const [file, mod] of Object.entries(modules).sort(([a], [b]) => a.localeCompare(b))) {
+    if (file.includes('/_')) continue; // pasta com "_" = página oculta, o Astro não publica
     const page = mod.page;
     if (!page || page.canonical === false || /noindex/.test(page.robots || '')) continue;
     const pt = file.slice(1).replace(/index\.astro$/, '').replace(/\.astro$/, '/');

@@ -114,6 +114,8 @@ export async function loadPages() {
 export async function buildAll(root) {
   const report = [];
   for (const cfg of await loadPages()) {
+    // Página oculta (pasta com "_" em src/pages) não é gerada: sem português, sem inglês.
+    if (!fs.existsSync(path.join(root, cfg.pt))) continue;
     const pt = fs.readFileSync(path.join(root, cfg.pt), 'utf8');
     const { html, left } = toEnglish(pt, cfg, root);
     const enFile = path.join(root, cfg.en);
