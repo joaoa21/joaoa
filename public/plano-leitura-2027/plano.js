@@ -27,8 +27,9 @@ function situacao() {
 const CHECK = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 const SETA = d => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${{ e: "M15 5l-7 7 7 7", d: "M9 5l7 7-7 7", b: "M5 9l7 7 7-7" }[d]}"/></svg>`;
 const barra = () => `<div class="barra" role="progressbar" aria-label="Leituras feitas" aria-valuemin="0" aria-valuemax="365" aria-valuenow="${lidas.size}"><i style="transform:scaleX(${lidas.size / N})"></i></div>`;
+const DICA = '<p class="dica"><strong>Pra não desistir:</strong> 15 minutos de leitura, 5 para anotar um versículo e 5 de oração.</p>';
 const rodape = () => `<footer class="rodape">
-  <p><strong>Pra não desistir:</strong> 15 minutos de leitura, 5 para anotar um versículo e 5 de oração.</p>
+  ${DICA}
   <p>Seu progresso fica salvo só neste navegador, então abra sempre pelo mesmo. Para trocar de celular, exporte aqui e importe lá.</p>
   <div class="rodape-acoes">
     <button type="button" data-acao="exportar">Exportar</button>
@@ -143,7 +144,7 @@ function abaLeitura() {
   const outra = p.find(d => d < s || d > s + 6);
   return `<header class="topo"><h1>${ui.aberto && !LARGO.matches ? MESES[data(i).getMonth()] : DIAS[data(i).getDay()]}</h1>
       <p>${ui.aberto && !LARGO.matches ? (() => { const [a, b] = mesDe(i); return `${feitasEntre(a, b)} de ${b - a + 1} leituras feitas`; })() : `${porExtenso(i)} de ${ANO}`}</p></header>
-    <div class="corpo">${calendario()}<main class="dias">${destaque(i)}
+    <div class="corpo">${calendario()}<main class="dias">${destaque(i)}${DICA}
       ${grupos.map(({ k, dias }) => {
         const g = GRUPOS[k], n = g.fim - g.ini + 1;
         return `<section class="livro"><h2 style="background:${tom(g.ini)}">${g.nome}<span>${feitasEntre(g.ini, g.fim)}/${n}</span></h2><ol>${dias.map(cartao).join("")}</ol></section>`;

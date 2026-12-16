@@ -45,6 +45,9 @@ small{display:block;font-size:.86rem;font-weight:400;color:var(--suave)}
 .destaque p{text-wrap:balance;font-size:.92rem;color:#4c4f54}
 .destaque h2+p{margin-top:8px}
 .destaque h2{font-size:1.5rem;font-weight:600;letter-spacing:-.015em;line-height:1.15;margin-top:4px;text-wrap:balance}
+.dica{font-size:.92rem;color:var(--suave);text-wrap:pretty}
+.dica strong{color:var(--tinta);font-weight:600}
+.dias .dica{margin-top:16px}
 .livro{margin-top:32px}
 .livro h2{display:inline-flex;align-items:center;gap:8px;min-height:32px;padding:0 16px;border-radius:99px;font-size:.92rem;font-weight:600}
 .livro h2 span{font-weight:400;color:#55585d;font-variant-numeric:tabular-nums}
@@ -103,7 +106,6 @@ small{display:block;font-size:.86rem;font-weight:400;color:var(--suave)}
 .meses u{display:block;height:100%;background:var(--tinta);transform-origin:left}
 .meses em{text-align:right;font-size:.88rem;color:var(--suave);font-variant-numeric:tabular-nums}
 .rodape{margin-top:32px;padding:0;display:grid;gap:12px;font-size:.92rem;color:var(--suave)}
-.rodape strong{color:var(--tinta);font-weight:600}
 .rodape-acoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .rodape-acoes button{min-height:44px;padding:0 16px;border-radius:99px;background:var(--cinza);color:var(--tinta);font-weight:500}
 
