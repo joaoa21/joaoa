@@ -94,6 +94,10 @@ small{display:block;font-size:.86rem;font-weight:400;color:var(--suave)}
 .caixa li a{color:inherit;text-decoration:none}
 .caixa li button,.caixa li a{width:100%;min-height:48px;display:flex;align-items:center;justify-content:space-between;text-align:left}
 .caixa li b{font-weight:500}.caixa li span,.caixa>p{color:var(--suave);font-size:.92rem}
+.imprimir li a{min-height:64px;gap:12px}
+.baixar{flex:none;min-height:44px;padding:0 16px;display:flex;align-items:center;gap:8px;border-radius:99px;background:var(--tinta);color:#fff;font-size:.92rem;font-weight:600;transition:transform .14s ease-out}
+.baixar .ic{width:18px;height:18px}
+.imprimir a:active .baixar{transform:scale(.97)}
 .meses button{width:100%;min-height:44px;display:grid;grid-template-columns:84px 1fr 44px;align-items:center;gap:16px;text-align:left;font-size:.95rem}
 .meses i{height:6px;border-radius:6px;background:var(--trilho);overflow:hidden}
 .meses u{display:block;height:100%;background:var(--tinta);transform-origin:left}

@@ -74,6 +74,7 @@ const ICONES = {
   trilha: '<circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><path d="M6 7v10M12 5h8M12 12h8M12 19h8"/>',
   progresso: '<path d="M5 20v-7M12 20V4M19 20v-11"/>'
 };
+const BAIXAR = '<em class="baixar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.500l5 5 5-5M5 20h14"/></svg>Baixar</em>';
 const icone = n => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICONES[n]}</svg>`;
 
 function diaBotao(i) {
@@ -174,9 +175,9 @@ function abaProgresso() {
         return `<button type="button" data-acao="ver-mes" data-i="${a}" data-foco="m${k}"><span>${m}</span><i><u style="transform:scaleX(${f / (b - a + 1)})"></u></i><em>${f}/${b - a + 1}</em></button>`;
       }).join("")}</section>
       ${p.length ? `<section class="caixa"><h2>Para recuperar</h2><ol>${p.slice(0, 5).map(i => `<li><button type="button" data-acao="dia" data-i="${i}"><b>${LEITURAS[i]}</b><span>${ddmm(i)}</span></button></li>`).join("")}</ol>${p.length > 5 ? `<p>e mais ${p.length - 5}</p>` : ""}</section>` : ""}
-      <section class="caixa"><h2>Para imprimir</h2><ol>
-        <li><a href="plano-leitura-2027.pdf" download><b>PDF, dois meses por folha</b><span>A4</span></a></li>
-        <li><a href="plano-leitura-2027.png" download><b>Imagem com o ano inteiro</b><span>A3</span></a></li></ol></section>
+      <section class="caixa imprimir"><h2>Para imprimir</h2><ol>
+        <li><a href="plano-leitura-2027.pdf" download><b>PDF<small>Dois meses por folha, A4</small></b>${BAIXAR}</a></li>
+        <li><a href="plano-leitura-2027.png" download><b>Imagem<small>O ano inteiro, A3</small></b>${BAIXAR}</a></li></ol></section>
       ${rodape()}</main>`;
 }
 
