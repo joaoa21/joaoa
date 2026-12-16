@@ -6,7 +6,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+// Raiz do projeto: os scripts e o build do Astro rodam sempre a partir dela.
+const ROOT = process.cwd();
 
 /* Filtros da página: cada tipo de email cai em um deles. */
 export const FILTERS = [
@@ -87,6 +88,13 @@ function webpSize(file) {
 
 const PREVIEWS = '/assets/email-design/previews';
 
+/* Prévias refeitas com o mesmo nome de arquivo: o ?v= fura o cache de 30 dias das imagens.
+   Ao regravar a prévia de um email, acrescente (ou troque) a versão dele aqui. */
+const VERSIONS = {
+  'kompres-tamanho-maximo': '2026102901',
+  'lume-colecao': '2026102901',
+};
+
 /** Grupos com os emails prontos para a página: textos em PT e EN, imagens e endereços. */
 export async function catalog() {
   const out = [];
@@ -95,7 +103,7 @@ export async function catalog() {
     if (g.real) {
       for (const r of REAL) {
         const src = `/projetos/igaming/assets/emails/email-${r.n}.webp`;
-        const [w, h] = webpSize(path.join(ROOT, src));
+        const [w, h] = webpSize(path.join(ROOT, 'public', src));
         items.push({
           key: `crm-${r.n}`, type: r.type, brand: { pt: 'CRM', en: 'CRM' },
           subject: { pt: r.pt, en: r.en },
@@ -108,12 +116,13 @@ export async function catalog() {
         const mod = await import(pathToFileURL(path.join(ROOT, 'scripts/emails/brands', `${slug}.mjs`)).href);
         for (const e of mod.emails) {
           const base = `${PREVIEWS}/${slug}-${e.id}-pt`;
-          const [w, h] = webpSize(path.join(ROOT, `${base}-claro.webp`));
+          const [w, h] = webpSize(path.join(ROOT, 'public', `${base}-claro.webp`));
+          const v = VERSIONS[`${slug}-${e.id}`] ? `?v=${VERSIONS[`${slug}-${e.id}`]}` : '';
           items.push({
             key: `${slug}-${e.id}`, type: e.type, brand: { pt: mod.brand.name, en: mod.brand.name },
             subject: { pt: e.copy.pt.subject, en: e.copy.en.subject },
             html: `/projetos/email-design/emails/${slug}-${e.id}.html`,
-            img: { light: `${base}-claro.webp`, dark: `${base}-escuro.webp`, mobile: `${base}-celular.webp`, w, h },
+            img: { light: `${base}-claro.webp${v}`, dark: `${base}-escuro.webp${v}`, mobile: `${base}-celular.webp${v}`, w, h },
           });
         }
       }

@@ -1,0 +1,92 @@
+<!doctype html>
+<!-- Arte do PDF (padrão) e do pôster PNG (?poster). Gerar com: node scripts/plano-leitura/gerar.mjs -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Plano de leitura bíblica 2027, Amigos de Deus</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=block" rel="stylesheet">
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Archivo",sans-serif;color:#17181a;background:#fff;line-height:1.25;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.bola{display:block;border:.35mm solid #17181a;border-radius:50%;background:#fff;flex:none}
+
+/* PDF */
+.folha{width:210mm;height:296.8mm;padding:10mm 11mm 8mm;display:flex;flex-direction:column;break-after:page;overflow:hidden}
+.folha:last-child{break-after:auto}
+.folha>header{display:flex;justify-content:space-between;align-items:baseline;font-size:9pt;color:#55585d}
+.folha>header b{color:#17181a;font-weight:600}
+.mes{flex:1;margin-top:5mm;min-height:0}
+.mes h2{font-size:20pt;font-weight:600;letter-spacing:-.02em;line-height:1}
+.sem{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.cab{font-size:7.5pt;color:#63666b;margin:2mm 0 .6mm}
+.cab span{padding-left:1.4mm}
+.faixa{height:4.2mm;line-height:4.2mm;margin:0 .3mm;border-radius:1.2mm;padding:0 1.2mm;font-size:7.5pt;font-weight:600;white-space:nowrap;overflow:hidden}
+.semana{margin-bottom:1.1mm}
+.dia{height:14.2mm;padding:1mm 1.4mm 0;border-bottom:.2mm solid #dcdde0}
+.dia.v{border:0}
+.dia div{display:flex;justify-content:space-between;align-items:center;font-size:11pt;font-weight:600;line-height:1}
+.dia .bola{width:4.4mm;height:4.4mm}
+.dia p{margin-top:1mm;font-size:8.2pt;color:#3d4045}
+.dia p.longo{font-size:6.5pt;line-height:1.12;margin-top:.5mm;white-space:nowrap}
+.folha footer{font-size:8pt;color:#63666b}
+
+/* Pôster */
+.poster{width:1588px;height:1123px;padding:34px 38px 26px;display:flex;flex-direction:column;overflow:hidden}
+.poster header{display:flex;justify-content:space-between;align-items:flex-end}
+.poster h1{font-size:42px;font-weight:600;letter-spacing:-.025em;line-height:1}
+.poster header p{font-size:15px;color:#55585d;text-align:right}
+.poster main{flex:1;margin-top:18px;display:grid;grid-template-columns:repeat(6,1fr);gap:14px 20px}
+.poster h2{font-size:17px;font-weight:600;margin-bottom:5px}
+.poster li{list-style:none;display:grid;grid-template-columns:10px 15px 1fr;align-items:center;gap:5px;height:14.6px;padding:0 5px;font-size:9.6px;white-space:nowrap}
+.poster li.longo{font-size:7.9px}
+.poster li.ini{border-radius:5px 5px 0 0}.poster li.fim{border-radius:0 0 5px 5px}.poster li.ini.fim{border-radius:5px}
+.poster li b{font-size:9.6px;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.poster .bola{width:10px;height:10px;border-width:1px}
+</style>
+</head>
+<body>
+<script src="../../public/plano-leitura-2027/dados.js"></script>
+<script>
+const limites = m => [indice(new Date(ANO, m, 1)), indice(new Date(ANO, m + 1, 0))];
+const bola = '<i class="bola"></i>';
+
+function mesPDF(m) {
+  const [a, b] = limites(m); let html = "";
+  for (let s = a - data(a).getDay(); s <= b; s += 7) {
+    let faixas = "", dias = "";
+    for (let c = 0; c < 7; c++) {
+      const i = s + c;
+      if (i < a || i > b) { dias += '<div class="dia v"></div>'; continue; }
+      const g = GRUPOS[grupoDe(i)];
+      if (c === 0 || i === a || i === g.ini) {
+        const n = Math.min(g.fim, b, s + 6) - i + 1;
+        faixas += `<span class="faixa" style="background:${tom(i)};grid-column:${c + 1}/span ${n}">${n === 1 && g.livro.length > 12 ? CURTOS[g.livro] : g.livro}</span>`;
+      }
+      const combo = LEITURAS[i].includes(" + ") && !especial(i);
+      const texto = especial(i) ? LEITURAS[i].replace(/^.* - /, "") : combo ? LEITURAS[i].split(" + ").join("<br>+ ") : partes(LEITURAS[i])[0].caps;
+      dias += `<div class="dia"><div>${data(i).getDate()}${bola}</div><p class="${combo || texto.length > 14 ? "longo" : ""}">${texto}</p></div>`;
+    }
+    html += `<div class="semana"><div class="sem">${faixas}</div><div class="sem">${dias}</div></div>`;
+  }
+  return `<section class="mes"><h2>${MESES[m]}</h2><div class="sem cab">${DIAS.map(d => `<span>${d}</span>`).join("")}</div>${html}</section>`;
+}
+
+const dica = "15 minutos de leitura, 5 para anotar um versículo e 5 de oração.";
+if (location.search === "?poster") {
+  document.body.innerHTML = `<div class="poster"><header><h1>Plano de leitura bíblica 2027</h1><p>Amigos de Deus<br>${dica}</p></header><main>${MESES.map((n, m) => {
+    const [a, b] = limites(m); let li = "";
+    for (let i = a; i <= b; i++) {
+      const g = GRUPOS[grupoDe(i)];
+      li += `<li class="${i === g.ini || i === a ? "ini " : ""}${i === g.fim || i === b ? "fim " : ""}${LEITURAS[i].length > 34 ? "longo" : ""}" style="background:${tom(i)}">${bola}<b>${data(i).getDate()}</b><span>${LEITURAS[i]}</span></li>`;
+    }
+    return `<section><h2>${n}</h2><ul>${li}</ul></section>`;
+  }).join("")}</main></div>`;
+} else {
+  let html = "";
+  for (let m = 0; m < 12; m += 2) html += `<div class="folha"><header><span><b>Plano de leitura bíblica 2027</b>, Amigos de Deus</span><span>Nome: ______________________________</span></header>${mesPDF(m)}${mesPDF(m + 1)}<footer>${dica}</footer></div>`;
+  document.body.innerHTML = html;
+}
+</script>
+</body>
+</html>

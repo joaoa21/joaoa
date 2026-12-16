@@ -1,0 +1,150 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Hud from '../../../components/Hud.astro';
+import SiteFooter from '../../../components/SiteFooter.astro';
+import SiteNav from '../../../components/SiteNav.astro';
+import Socials from '../../../components/Socials.astro';
+import { emailSections } from '../../../../scripts/emails/page.mjs';
+
+// Cards dos emails: montados a partir do catálogo (scripts/emails/catalog.mjs).
+const emails = await emailSections();
+
+export const page = {
+  updated: "2026-10-27",
+  title: "Email Design: emails HTML para CRM e marketing | João Alberto",
+  description: "Portfólio de email design de João Alberto: emails HTML responsivos, com modo escuro e compatíveis com o Outlook, para CRM, lançamentos, transacionais e newsletters.",
+  ogImage: "/assets/img/og-email-design.jpg?v=2026102901",
+  ogImageAlt: "Emails HTML de João Alberto no modo claro, no escuro e no celular",
+};
+---
+<Base {...page}>
+<Fragment slot="boot">
+<script is:inline>
+  (() => {
+    const root = document.documentElement;
+    root.classList.add('js');
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      root.classList.add('reduce-motion');
+    }
+
+    window.__hubMotionFallback = window.setTimeout(() => {
+      root.classList.add('motion-fallback');
+    }, 1800);
+    // garantia própria da página: se igaming-motion.js não carregar, as peças aparecem
+    window.__igamingMotionFallback = window.setTimeout(() => {
+      root.classList.add('motion-fallback');
+    }, 2600);
+  })();
+</script>
+</Fragment>
+<Fragment slot="head">
+<link href="/assets/css/icons.css" rel="stylesheet"/>
+<link href="/assets/css/hub.css" rel="stylesheet"/>
+<script is:inline type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "Email Design | João Alberto",
+  "description": "Portfólio de email design de João Alberto: emails HTML responsivos, com modo escuro e compatíveis com o Outlook, para CRM, lançamentos, transacionais e newsletters.",
+  "url": "https://joaoa.com.br/projetos/email-design/",
+  "inLanguage": "pt-BR",
+  "isPartOf": {
+    "@id": "https://joaoa.com.br/#website"
+  },
+  "author": {
+    "@id": "https://joaoa.com.br/#person"
+  },
+  "about": ["Email marketing", "Email HTML", "CRM"]
+}</script>
+<link href="/assets/css/igaming.css" rel="stylesheet"/>
+<link href="/assets/css/email-design.css" rel="stylesheet"/>
+<link rel="stylesheet" href="/assets/css/contact-socials.css"/>
+<link href="/assets/css/nav-projects.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<noscript><link href="/assets/css/nav-projects.css" rel="stylesheet"/></noscript>
+<link href="/assets/css/lang-menu.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<noscript><link href="/assets/css/lang-menu.css" rel="stylesheet"/></noscript>
+<script is:inline type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Início", "item": "https://joaoa.com.br/"}, {"@type": "ListItem", "position": 2, "name": "Projetos", "item": "https://joaoa.com.br/projetos/"}, {"@type": "ListItem", "position": 3, "name": "Email Design", "item": "https://joaoa.com.br/projetos/email-design/"}]}</script>
+</Fragment>
+<a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+<div aria-hidden="true" class="nuvem"></div>
+<!-- ============ HUD ============ -->
+<Hud />
+<!-- ============ NAVBAR ============ -->
+<SiteNav current="projetos" />
+<main class="igaming-page ed-page" id="conteudo">
+<!-- ============ CABEÇALHO ============ -->
+<header class="hub-head">
+<a class="hub-back-link mono" href="/projetos/" aria-label="Voltar para a página de projetos">
+<i aria-hidden="true" class="fa-solid fa-arrow-left"></i>
+<span>Voltar para projetos</span>
+</a>
+<div class="hub-label mono"><span></span>PORTFÓLIO</div>
+<h1 class="hub-title">Email Design<span class="dot">.</span></h1>
+<p class="hub-desc">Emails HTML que funcionam do Gmail ao Outlook, no modo claro e no escuro. Campanhas de CRM em produção e sequências para SaaS, e-commerce, finanças e conteúdo.</p>
+</header>
+<!-- ============ COMO EU FAÇO ============ -->
+<section class="work-section ed-skills" aria-labelledby="titulo-como">
+<h2 class="ed-skills-title mono" id="titulo-como">Em cada email</h2>
+<ul class="ed-skills-list">
+<li><strong>HTML para email</strong><span>Layout em tabelas e estilos inline, pensado para Gmail, Apple Mail e Outlook.</span></li>
+<li><strong>Outlook no Windows</strong><span>Botões em VML e ajustes condicionais para o Outlook desktop, que ignora boa parte do CSS.</span></li>
+<li><strong>Modo escuro</strong><span>Cores e logo próprios para o modo escuro, inclusive no Outlook.com e no app do Outlook.</span></li>
+<li><strong>Responsivo</strong><span>Colunas que empilham, imagens fluidas e textos ajustados para telas pequenas.</span></li>
+<li><strong>Acessibilidade</strong><span>Texto alternativo nas imagens, idioma declarado, pré-cabeçalho e leitura mesmo com as imagens bloqueadas.</span></li>
+<li><strong>CRM e ciclo de vida</strong><span>Boas-vindas, onboarding, carrinho abandonado, transacionais, segurança e newsletters.</span></li>
+</ul>
+</section>
+<!-- ============ FILTROS ============ -->
+<div class="gallery-nav ed-filters" role="group" aria-label="Filtrar emails por tipo">
+<button type="button" data-filter="all" aria-pressed="true">Todos</button>
+<button type="button" data-filter="marketing" aria-pressed="false">Marketing</button>
+<button type="button" data-filter="lifecycle" aria-pressed="false">Ciclo de vida</button>
+<button type="button" data-filter="transactional" aria-pressed="false">Transacional</button>
+</div>
+<Fragment set:html={emails} />
+<!-- ============ VISUALIZADOR ============ -->
+<dialog class="ed-viewer" aria-labelledby="edViewerTitle">
+<header class="ed-viewer-head">
+<div class="ed-viewer-info">
+<p class="ed-viewer-kicker mono"></p>
+<p class="ed-viewer-title" id="edViewerTitle"></p>
+</div>
+<div class="ed-viewer-tabs" role="group" aria-label="Versão do email">
+<button type="button" data-variant="light" aria-pressed="true"><i aria-hidden="true" class="fa-solid fa-sun"></i>Claro</button>
+<button type="button" data-variant="dark" aria-pressed="false"><i aria-hidden="true" class="fa-solid fa-moon"></i>Escuro</button>
+<button type="button" data-variant="mobile" aria-pressed="false"><svg aria-hidden="true" width="12" height="14" viewBox="0 0 12 14"><rect x="1.5" y=".75" width="9" height="12.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5 10.75h2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Celular</button>
+</div>
+<a class="ed-viewer-html" href="#" rel="noopener" target="_blank"><i aria-hidden="true" class="fa-solid fa-code"></i><span class="ed-viewer-html-label">Ver o HTML</span></a>
+<button class="ed-viewer-close" type="button" aria-label="Fechar a prévia"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+</header>
+<div class="ed-viewer-body" data-lenis-prevent=""><img alt="" decoding="async" width="640" height="1200" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="/></div>
+</dialog>
+<p class="hub-related">Precisa de emails para a sua empresa? <a href="/email-html/">Veja como funciona a criação de email HTML</a></p>
+<!-- ============ VOLTAR ============ -->
+<section aria-label="Navegação de retorno" class="hub-back-section">
+<a class="btn-sweep btn-sweep-back" href="/projetos/">
+<span>Voltar aos projetos</span>
+<span aria-hidden="true" class="sweep-ic"><i class="fa-solid fa-arrow-left"></i></span>
+</a>
+</section>
+<!-- ============ CTA ============ -->
+<section aria-labelledby="titulo-contato" class="hub-cta">
+<h2 id="titulo-contato">Vamos trabalhar juntos<span class="dot">?</span></h2>
+<a class="btn" href="https://wa.me/5581988780144?text=Oi%20Jo%C3%A3o!" rel="noopener" target="_blank">
+<span>Entre em contato</span>
+<i aria-hidden="true" class="fa-solid fa-arrow-right"></i>
+</a>
+<Socials />
+</section>
+</main>
+<!-- ============ FOOTER ============ -->
+<SiteFooter />
+<script is:inline src="https://cdn.jsdelivr.net/npm/lenis@1.3.13/dist/lenis.min.js"></script>
+<script is:inline src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script is:inline src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
+<script is:inline src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js"></script>
+<script is:inline src="/assets/js/hub.js" type="module"></script>
+<script is:inline src="/assets/js/email-design.js" defer></script>
+<script is:inline src="/assets/js/igaming-motion.js" type="module"></script>
+<script is:inline src="/assets/js/lang-menu.js" defer></script>
+</Base>

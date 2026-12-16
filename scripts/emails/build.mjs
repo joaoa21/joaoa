@@ -19,7 +19,7 @@ for (const file of fs.readdirSync(dir).filter((f) => f.endsWith('.mjs')).sort())
   const assets = `${BASE}/assets/email-design/${mod.brand.slug}`;
   for (const email of mod.emails) {
     for (const lang of ['pt', 'en']) {
-      const target = path.join(ROOT, OUT[lang], `${mod.brand.slug}-${email.id}.html`);
+      const target = path.join(ROOT, 'public', OUT[lang], `${mod.brand.slug}-${email.id}.html`);
       fs.mkdirSync(path.dirname(target), { recursive: true });
       fs.writeFileSync(target, mod.build(email, lang, assets));
     }

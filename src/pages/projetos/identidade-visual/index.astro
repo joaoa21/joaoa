@@ -1,0 +1,194 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Hud from '../../../components/Hud.astro';
+import SiteFooter from '../../../components/SiteFooter.astro';
+import SiteNav from '../../../components/SiteNav.astro';
+import Socials from '../../../components/Socials.astro';
+
+export const page = {
+  updated: "2026-12-11",
+  title: "Identidade Visual e Criação de Logo | João Alberto",
+  description: "Identidades visuais criadas por João Alberto: símbolo, cores, tipografia e aplicações de marcas de seguros, advocacia, varejo, indústria, mídia e mais.",
+  ogImage: "/assets/img/og-identidade-visual.jpg",
+  ogImageAlt: "Capas de identidades visuais criadas por João Alberto",
+};
+---
+<Base {...page}>
+<Fragment slot="boot">
+<script is:inline>
+  (() => {
+    const root = document.documentElement;
+    root.classList.add('js');
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      root.classList.add('reduce-motion');
+    }
+
+    window.__hubMotionFallback = window.setTimeout(() => {
+      root.classList.add('motion-fallback');
+    }, 1800);
+  })();
+</script>
+</Fragment>
+<Fragment slot="head">
+<link href="/assets/css/icons.css" rel="stylesheet"/>
+<link href="/assets/css/hub.css" rel="stylesheet"/>
+<script is:inline type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "Identidade Visual e Criação de Logo | João Alberto",
+  "url": "https://joaoa.com.br/projetos/identidade-visual/",
+  "isPartOf": {
+    "@id": "https://joaoa.com.br/#website"
+  },
+  "author": {
+    "@id": "https://joaoa.com.br/#person"
+  },
+  "mainEntity": {
+    "@type": "ItemList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "MS Corretora",
+        "url": "https://joaoa.com.br/projetos/identidade-visual/ms-corretora/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Novo Save",
+        "url": "https://joaoa.com.br/projetos/identidade-visual/novo-save/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Mind",
+        "url": "https://joaoa.com.br/projetos/identidade-visual/mind/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "Weld Inox",
+        "url": "https://joaoa.com.br/projetos/identidade-visual/weld-inox/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 5,
+        "name": "Luna Advocacia",
+        "url": "https://joaoa.com.br/projetos/identidade-visual/luna-advocacia/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 6,
+        "name": "Albuquerque Advogados",
+        "url": "https://joaoa.com.br/projetos/identidade-visual/albuquerque-advogados/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 7,
+        "name": "Braço Forte",
+        "url": "https://joaoa.com.br/projetos/identidade-visual/braco-forte/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 8,
+        "name": "Supermercado O Cestão",
+        "url": "https://joaoa.com.br/projetos/identidade-visual/supermercado-cestao/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 9,
+        "name": "Venda Bar Arretado",
+        "url": "https://joaoa.com.br/projetos/identidade-visual/venda-bar-arretado/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 10,
+        "name": "DuoPlay",
+        "url": "https://joaoa.com.br/projetos/identidade-visual/duoplay/"
+      }
+    ]
+  }
+}</script>
+<script is:inline type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Início", "item": "https://joaoa.com.br/"}, {"@type": "ListItem", "position": 2, "name": "Projetos", "item": "https://joaoa.com.br/projetos/"}, {"@type": "ListItem", "position": 3, "name": "Identidade Visual", "item": "https://joaoa.com.br/projetos/identidade-visual/"}]}</script>
+<link href="/assets/css/sites.css" rel="stylesheet"/>
+<link rel="stylesheet" href="/assets/css/contact-socials.css"/>
+<link href="/assets/css/nav-projects.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<noscript><link href="/assets/css/nav-projects.css" rel="stylesheet"/></noscript>
+<link href="/assets/css/lang-menu.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<noscript><link href="/assets/css/lang-menu.css" rel="stylesheet"/></noscript>
+</Fragment>
+<a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+<div aria-hidden="true" class="nuvem"></div>
+<!-- ============ HUD ============ -->
+<Hud />
+<!-- ============ NAVBAR ============ -->
+<SiteNav current="projetos" />
+<main id="conteudo">
+<!-- ============ CABEÇALHO ============ -->
+<header class="hub-head">
+<a class="hub-back-link mono" href="/projetos/" aria-label="Voltar para a página de projetos">
+<i aria-hidden="true" class="fa-solid fa-arrow-left"></i>
+<span>Voltar para projetos</span>
+</a>
+<div class="hub-label mono"><span></span>PORTFÓLIO</div>
+<h1 class="hub-title">Identidade Visual<span class="dot">.</span></h1>
+<p class="hub-desc">Marcas criadas do símbolo às aplicações: conceito, cores, tipografia, papelaria, fachada, uniforme e redes. Abra cada projeto para ver a apresentação completa.</p>
+</header>
+<!-- ============ GRID DE CARDS ============ -->
+<section aria-label="Identidades visuais criadas por João Alberto" class="hub-grid hub-grid--sites hub-grid--brands"><a class="pcard site-card" href="/projetos/identidade-visual/ms-corretora/">
+<div class="pcard-preview"><img alt="Logo da MS Corretora ao lado de uma família na frente de casa, ao entardecer" decoding="async" width="1280" height="800" src="/assets/projetos/identidade-visual/ms-corretora/cover.webp"/></div>
+<div class="pcard-body"><p class="site-card-kind mono">SEGUROS</p><h2 class="pcard-title">MS Corretora</h2><p class="pcard-desc">A MS Corretora atua há mais de 15 anos com seguros de vida, auto, residencial, moto, viagem e empresarial.</p><ul class="site-tags" aria-label="Destaques"><li>Aplicações</li><li>Social</li><li>Site</li></ul><span class="pcard-link">Conhecer o projeto <i aria-hidden="true" class="fa-solid fa-arrow-right"></i></span></div></a>
+<a class="pcard site-card" href="/projetos/identidade-visual/novo-save/">
+<div class="pcard-preview"><img alt="Tela de início do Novo Save: o logo sobre preto e o aviso PRESS START" decoding="async" width="1280" height="800" src="/assets/projetos/identidade-visual/novo-save/cover.webp"/></div>
+<div class="pcard-body"><p class="site-card-kind mono">MÍDIA</p><h2 class="pcard-title">Novo Save</h2><p class="pcard-desc">O Novo Save é um portal independente de games: notícias selecionadas, guias que resolvem e recomendações honestas.</p><ul class="site-tags" aria-label="Destaques"><li>Design system</li><li>Site</li><li>Instagram</li></ul><span class="pcard-link">Conhecer o projeto <i aria-hidden="true" class="fa-solid fa-arrow-right"></i></span></div></a>
+<a class="pcard site-card" href="/projetos/identidade-visual/mind/">
+<div class="pcard-preview"><img alt="Logo da Mind sobre a foto noturna de um porto de contêineres" decoding="async" loading="lazy" width="1280" height="800" src="/assets/projetos/identidade-visual/mind/cover.webp"/></div>
+<div class="pcard-body"><p class="site-card-kind mono">INFRAESTRUTURA</p><h2 class="pcard-title">Mind</h2><p class="pcard-desc">A Mind estrutura e otimiza negócios em infraestrutura, nos setores portuário, aeroportuário, rodoviário, de saneamento e de energia.</p><ul class="site-tags" aria-label="Destaques"><li>Tipografia</li><li>Papelaria</li><li>Uniforme</li></ul><span class="pcard-link">Conhecer o projeto <i aria-hidden="true" class="fa-solid fa-arrow-right"></i></span></div></a>
+<a class="pcard site-card" href="/projetos/identidade-visual/weld-inox/">
+<div class="pcard-preview"><img alt="Logo da Weld Inox ao lado de uma foto de solda TIG em tubo de inox" decoding="async" loading="lazy" width="1280" height="800" src="/assets/projetos/identidade-visual/weld-inox/cover.webp"/></div>
+<div class="pcard-body"><p class="site-card-kind mono">INDÚSTRIA</p><h2 class="pcard-title">Weld Inox</h2><p class="pcard-desc">A Weld Inox trabalha com soldas e abrasivos e é conduzida pela família do fundador. O novo símbolo parte da letra W da marca antiga, ganha pontas de eletrodo e um círculo que fala de continuidade.</p><ul class="site-tags" aria-label="Destaques"><li>Papelaria</li><li>Uniforme</li><li>Social</li></ul><span class="pcard-link">Conhecer o projeto <i aria-hidden="true" class="fa-solid fa-arrow-right"></i></span></div></a>
+<a class="pcard site-card" href="/projetos/identidade-visual/luna-advocacia/">
+<div class="pcard-preview"><img alt="Logo da Luna Advocacia sobre um escritório escuro em tons de verde" decoding="async" loading="lazy" width="1280" height="800" src="/assets/projetos/identidade-visual/luna-advocacia/cover.webp"/></div>
+<div class="pcard-body"><p class="site-card-kind mono">ADVOCACIA</p><h2 class="pcard-title">Luna Advocacia</h2><p class="pcard-desc">A Luna Advocacia atua no direito penal corporativo. O símbolo é um L formado por três triângulos, um para cada área do escritório: Direito Penal, Societário e Tributário.</p><ul class="site-tags" aria-label="Destaques"><li>Logo</li><li>Papelaria</li><li>Sinalização</li></ul><span class="pcard-link">Conhecer o projeto <i aria-hidden="true" class="fa-solid fa-arrow-right"></i></span></div></a>
+<a class="pcard site-card" href="/projetos/identidade-visual/albuquerque-advogados/">
+<div class="pcard-preview"><img alt="Logo do Albuquerque Advogados sobre a foto noturna de colunas clássicas" decoding="async" loading="lazy" width="1280" height="800" src="/assets/projetos/identidade-visual/albuquerque-advogados/cover.webp"/></div>
+<div class="pcard-body"><p class="site-card-kind mono">ADVOCACIA</p><h2 class="pcard-title">Albuquerque Advogados</h2><p class="pcard-desc">O símbolo do Albuquerque Advogados coloca duas colunas lado a lado, sobre uma base e com os topos chanfrados.</p><ul class="site-tags" aria-label="Destaques"><li>Logo</li><li>Papelaria</li><li>Sinalização</li></ul><span class="pcard-link">Conhecer o projeto <i aria-hidden="true" class="fa-solid fa-arrow-right"></i></span></div></a>
+<a class="pcard site-card" href="/projetos/identidade-visual/braco-forte/">
+<div class="pcard-preview"><img alt="Logo da Braço Forte sobre um pátio de máquinas ao entardecer" decoding="async" loading="lazy" width="1280" height="800" src="/assets/projetos/identidade-visual/braco-forte/cover.webp"/></div>
+<div class="pcard-body"><p class="site-card-kind mono">LOCAÇÕES</p><h2 class="pcard-title">Braço Forte</h2><p class="pcard-desc">A Braço Forte trabalha com locações. As iniciais BF em itálico ganham um bloco laranja com o canto cortado, que leva a marca do uniforme ao caminhão e ao próprio equipamento.</p><ul class="site-tags" aria-label="Destaques"><li>Grafismo</li><li>Cartão</li><li>Uniformes</li></ul><span class="pcard-link">Conhecer o projeto <i aria-hidden="true" class="fa-solid fa-arrow-right"></i></span></div></a>
+<a class="pcard site-card" href="/projetos/identidade-visual/supermercado-cestao/">
+<div class="pcard-preview"><img alt="Fachada do Supermercado O Cestão ao anoitecer, com o letreiro vermelho iluminado" decoding="async" loading="lazy" width="1280" height="800" src="/assets/projetos/identidade-visual/supermercado-cestao/cover.webp"/></div>
+<div class="pcard-body"><p class="site-card-kind mono">VAREJO</p><h2 class="pcard-title">Supermercado O Cestão</h2><p class="pcard-desc">O Cestão é o supermercado do bairro, com oferta nova toda semana. A marca junta um C laranja e uma cesta de compras, e vira fachada, sacola, uniforme e uma campanha para cada dia.</p><ul class="site-tags" aria-label="Destaques"><li>Fachada</li><li>Campanhas</li><li>Redes</li></ul><span class="pcard-link">Conhecer o projeto <i aria-hidden="true" class="fa-solid fa-arrow-right"></i></span></div></a>
+<a class="pcard site-card" href="/projetos/identidade-visual/venda-bar-arretado/">
+<div class="pcard-preview"><img alt="Fachada amarela do Venda Bar Arretado à noite, com a placa sob o pergolado e mesas de madeira" decoding="async" loading="lazy" width="1280" height="800" src="/assets/projetos/identidade-visual/venda-bar-arretado/cover.webp"/></div>
+<div class="pcard-body"><p class="site-card-kind mono">BAR</p><h2 class="pcard-title">Venda Bar Arretado</h2><p class="pcard-desc">A Venda é o bar de esquina com cara de bodega do sertão. A marca recorta o nome à mão, como letreiro pintado, e espalha sol, cacto, lua e beija-flor pelos cardápios e porta-copos.</p><ul class="site-tags" aria-label="Destaques"><li>Cardápios</li><li>Porta-copos</li><li>Uniforme</li></ul><span class="pcard-link">Conhecer o projeto <i aria-hidden="true" class="fa-solid fa-arrow-right"></i></span></div></a>
+<a class="pcard site-card" href="/projetos/identidade-visual/duoplay/">
+<div class="pcard-preview"><img alt="Logo da DuoPlay bordado em tecido escuro" decoding="async" loading="lazy" width="1280" height="800" src="/assets/projetos/identidade-visual/duoplay/cover.webp"/></div>
+<div class="pcard-body"><p class="site-card-kind mono">STREAMING</p><h2 class="pcard-title">DuoPlay</h2><p class="pcard-desc">A DuoPlay é um canal de lives e vídeos feito por uma dupla. O símbolo junta dois plays interligados, a parceria da dupla e o play dos jogos, das lives e dos vídeos.</p><ul class="site-tags" aria-label="Destaques"><li>Overlays</li><li>Telas de live</li><li>Selos</li></ul><span class="pcard-link">Conhecer o projeto <i aria-hidden="true" class="fa-solid fa-arrow-right"></i></span></div></a></section>
+<p class="hub-related">Quer uma marca para a sua empresa? <a href="/identidade-visual/">Veja como funciona a criação de identidade visual</a></p>
+<!-- ============ VOLTAR ============ -->
+<section aria-label="Navegação de retorno" class="hub-back-section">
+<a class="btn-sweep btn-sweep-back" href="/projetos/">
+<span>Voltar aos projetos</span>
+<span aria-hidden="true" class="sweep-ic"><i class="fa-solid fa-arrow-left"></i></span>
+</a>
+</section>
+<!-- ============ CTA ============ -->
+<section aria-labelledby="titulo-contato" class="hub-cta">
+<h2 id="titulo-contato">Vamos criar a sua marca<span class="dot">?</span></h2>
+<a class="btn" href="https://wa.me/5581988780144?text=Oi%20Jo%C3%A3o!" rel="noopener" target="_blank">
+<span>Entre em contato</span>
+<i aria-hidden="true" class="fa-solid fa-arrow-right"></i>
+</a>
+<Socials />
+</section>
+</main>
+<!-- ============ FOOTER ============ -->
+<SiteFooter />
+<script is:inline src="https://cdn.jsdelivr.net/npm/lenis@1.3.13/dist/lenis.min.js"></script>
+<script is:inline src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script is:inline src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
+<script is:inline src="/assets/js/hub.js" type="module"></script>
+<script is:inline src="/assets/js/lang-menu.js" defer></script>
+</Base>

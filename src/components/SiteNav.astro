@@ -1,0 +1,34 @@
+---
+// Menu principal. Na home os links apontam para as seções da própria página.
+import { URLS } from '../../scripts/i18n/common.mjs';
+import { switchMarkup } from '../../scripts/i18n/switch.mjs';
+
+const { home = false, current, cta } = Astro.props;
+const base = home ? '' : '/';
+const path = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : Astro.url.pathname + '/';
+const enUrl = URLS[path];
+const lang = enUrl ? `<!--lang--><li class="nav-lang">${switchMarkup('pt', path, enUrl, '')}</li><!--/lang-->` : '';
+
+const categorias = [
+  { href: '/projetos/igaming/', img: '/assets/projetos/1-sm.webp', nome: 'iGaming', texto: 'CRM, gamificação e campanhas' },
+  { href: '/projetos/identidade-visual/', img: '/assets/projetos/2-sm.webp', nome: 'Identidade Visual', texto: 'Marcas e aplicações' },
+  { href: '/projetos/sites/', img: '/assets/projetos/3-sm.webp?v=2026102901', nome: 'Sites', texto: 'Institucionais, landing pages e ferramentas' },
+  { href: '/projetos/email-design/', img: '/assets/projetos/5-sm.webp?v=2026102901', nome: 'Email Design', texto: 'Emails HTML para CRM e marketing' },
+  { href: '/projetos/social-media/', img: '/assets/projetos/6-sm.webp', nome: 'Social Media', texto: 'Posts, carrosséis e stories' },
+  { href: '/projetos/oab/', img: '/assets/projetos/4-sm.webp', nome: 'Campanha OAB/PE', texto: 'Campanha 360º · 2024' },
+];
+---
+<header class="site-nav" id="nav">
+  <a aria-label={home ? 'João Alberto — voltar ao topo' : 'João Alberto — página inicial'} class="nav-logo" href={home ? '#topo' : '/'}>João Alberto</a>
+  <nav aria-label="Navegação principal" class="nav-menu" id="navMenu">
+    <ul class="nav-links">
+      <li><a href={`${base}#topo`}>Início</a></li>
+      <li><a href={`${base}#sobre`}>Sobre</a></li>
+      <li class="nav-proj"><a aria-current={current === 'projetos' ? 'page' : undefined} href={home ? '#projetos' : '/projetos/'}>Projetos</a><div class="proj-menu" aria-label="Categorias de projetos"><ul class="proj-menu-grid">{categorias.map((c) => (<li><a class="proj-menu-card" href={c.href}><img alt="" decoding="async" height="320" loading="lazy" src={c.img} width="480"/><strong>{c.nome}</strong><span>{c.texto}</span></a></li>))}</ul><div class="proj-menu-foot"><a href="/projetos/">Ver todos os projetos</a></div></div></li>
+      <li><a aria-current={current === 'servicos' ? 'page' : undefined} href="/criacao-de-sites/">Serviços</a></li>
+      <li><a href="/blog/">Blog</a></li>
+      <Fragment set:html={lang} /></ul>
+    <a class="nav-cta" href={cta || `${base}#contato`}>Fale comigo <i aria-hidden="true" class="fa-solid fa-arrow-right"></i></a>
+  </nav>
+  <button aria-controls="navMenu" aria-expanded="false" aria-label="Abrir menu" class="nav-mobile-toggle" id="navToggle" type="button"><span></span><span></span></button>
+</header>

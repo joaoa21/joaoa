@@ -1,0 +1,14 @@
+{
+  "name": "joaoa",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "node scripts/preview.mjs",
+    "check": "node scripts/check-site.mjs"
+  },
+  "dependencies": {
+    "astro": "^7.3.5"
+  }
+}

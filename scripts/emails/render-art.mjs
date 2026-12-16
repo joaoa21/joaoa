@@ -13,7 +13,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const brand = process.argv[2];
 if (!brand) throw new Error('Informe a marca: node scripts/emails/render-art.mjs kompres');
 const source = path.join(ROOT, 'scripts/emails/art', `${brand}.html`);
-const out = path.join(ROOT, 'assets/email-design', brand);
+const out = path.join(ROOT, 'public/assets/email-design', brand);
 await fs.mkdir(out, { recursive: true });
 
 const CHROME = process.env.CHROME || 'C:/Program Files/Google/Chrome/Application/chrome.exe';

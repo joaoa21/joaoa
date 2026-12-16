@@ -1,0 +1,31 @@
+# Widget Super Múltipla: removido do portfólio; endereços antigos vão para a página de iGaming
+/portfolio/widget-supermultipla/*  /projetos/igaming/ 301
+/portfolio/widget-supermultipla    /projetos/igaming/ 301
+/projetos/igaming/widget-supermultipla/*  /projetos/igaming/ 301
+/projetos/igaming/widget-supermultipla    /projetos/igaming/ 301
+/portfolio /projetos/igaming/ 301
+/portfolio/ /projetos/igaming/ 301
+/portfolio/index.html /projetos/igaming/ 301
+/portfolio/* /projetos/igaming/:splat 301
+/projetos/oab/oab-pe-2024.html  /projetos/oab/  301
+/projetos/oab/oab-pe-2024  /projetos/oab/  301
+/projetos/oab/oab-pe-2024/  /projetos/oab/  301
+/403  /403.html  403
+/404  /404.html  404
+# Site da Ziga retirado do portfólio em 06/11/2026
+/projetos/sites/ziga-agency  /projetos/sites/  301
+/projetos/sites/ziga-agency/*  /projetos/sites/  301
+/en/projects/websites/ziga-agency  /en/projects/websites/  301
+/en/projects/websites/ziga-agency/*  /en/projects/websites/  301
+# Case de identidade visual da Ziga oculto em 11/12/2026 (redirect temporário: a página volta se o case voltar)
+/projetos/identidade-visual/ziga-agency  /projetos/identidade-visual/  302
+/projetos/identidade-visual/ziga-agency/*  /projetos/identidade-visual/  302
+/en/projects/brand-identity/ziga-agency  /en/projects/brand-identity/  302
+/en/projects/brand-identity/ziga-agency/*  /en/projects/brand-identity/  302
+# Versão em inglês: erros dentro de /en/ usam as páginas de erro em inglês
+/en/403  /en/403.html  403
+/en/*    /en/404.html  404
+# Blog (projeto Astro separado, publicado em joaoablog.netlify.app): servido no mesmo domínio
+/blog/*   https://joaoablog.netlify.app/blog/:splat  200
+
+/*    /404.html  404

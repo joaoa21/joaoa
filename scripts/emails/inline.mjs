@@ -13,7 +13,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const id = process.argv[2];
 if (!id) throw new Error('Informe o email: node scripts/emails/inline.mjs flora-sophia-cbd-day');
-const page = fs.readFileSync(path.join(ROOT, 'en/projects/email-design/emails', `${id}.html`), 'utf8');
+const page = fs.readFileSync(path.join(ROOT, 'public/en/projects/email-design/emails', `${id}.html`), 'utf8');
 const html = page.replace(/<!--web-only-->[\s\S]*?<!--\/web-only-->\s*/g, '');
 const clean = path.join(ROOT, 'scripts/emails/export', `${id}.html`);
 fs.mkdirSync(path.dirname(clean), { recursive: true });
@@ -26,7 +26,7 @@ if (/127\.0\.0\.1/.test(html)) {
 const types = { '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.gif': 'image/gif' };
 let count = 0;
 const out = html.replace(/(?:https:\/\/joaoa\.com\.br|http:\/\/127\.0\.0\.1:4173)(\/assets\/email-design\/[^"')\s]+)/g, (m, rel) => {
-  const file = path.join(ROOT, rel);
+  const file = path.join(ROOT, 'public', rel);
   if (!fs.existsSync(file)) throw new Error(`Imagem não encontrada: ${rel}`);
   count++;
   return `data:${types[path.extname(file)]};base64,${fs.readFileSync(file).toString('base64')}`;

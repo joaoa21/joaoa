@@ -1,0 +1,82 @@
+---
+import Service from '../../layouts/Service.astro';
+
+export const page = {
+  updated: "2026-12-09",
+  title: "Criação de Landing Page Profissional | João Alberto",
+  description: "Criação de landing page sob medida, do design ao código: página rápida, pensada para o celular e focada em uma ação, como vender ou captar contatos.",
+  ogImage: "/assets/img/og-servicos.jpg",
+  ogImageAlt: "Criação de sites e landing pages — João Alberto, web designer",
+};
+
+const data = {
+  crumb: 'Criação de landing page',
+  service: {
+    name: 'Criação de landing page',
+    type: 'Criação de landing page',
+    description: 'Criação de landing pages sob medida, do design ao código, para vender um produto, captar contatos ou divulgar uma campanha.',
+  },
+  head: {
+    h1: 'Criação de landing page',
+    intro: 'Uma página só, com um objetivo só: vender, captar contatos ou divulgar uma campanha. Desenho e desenvolvo a landing page do layout ao código, em Recife, para empresas de todo o Brasil.',
+    whatsapp: 'Oi João! Quero um orçamento de landing page.',
+  },
+  offer: {
+    label: 'Para que serve',
+    title: 'Uma página, uma ação',
+    lead: 'Diferente de um site com várias páginas, a landing page leva a pessoa por um caminho só, da promessa ao botão. Cada uma é desenhada do zero, sem template pronto.',
+    items: [
+      { title: 'Venda de produto ou serviço', text: 'Apresenta a oferta, responde as objeções na ordem em que elas aparecem e leva ao botão de compra ou ao WhatsApp.', example: { label: 'Exemplo', links: [{ href: '/projetos/sites/propostaria/', text: 'Propostaria' }] } },
+      { title: 'Captação de contatos', text: 'Para receber pedidos de orçamento, inscrições ou cadastros, com a chamada sempre à mão e nada que distraia no caminho.' },
+      { title: 'Lançamentos e campanhas', text: 'Página com data para entrar no ar, feita para receber o tráfego de anúncios, emails e redes sociais de uma campanha.' },
+      { title: 'Aplicativos e produtos digitais', text: 'Mostra o produto funcionando, com demonstrações, planos e a chamada para testar.', example: { label: 'Exemplo', links: [{ href: '/projetos/sites/propostaria/', text: 'Propostaria' }, { href: '/projetos/sites/email-generator/', text: 'Email Generator' }] } },
+    ],
+    note: 'Não sabe se precisa de uma landing page ou de um site completo? Me conta o objetivo e eu ajudo a escolher.',
+  },
+  steps: {
+    title: 'Da primeira conversa à página no ar, em quatro passos',
+    items: [
+      { title: 'Conversa', text: 'Entendo a oferta, quem você quer alcançar e qual é a ação que a página precisa gerar.', chips: ['Oferta', 'Público', 'Ação'] },
+      { title: 'Proposta', text: 'Você recebe escopo, prazo e valor definidos antes de começar. Sem surpresa no meio do caminho.', pill: 'Escopo · Prazo · Valor' },
+      { title: 'Design e código', text: 'Desenho o layout, ajustamos juntos e eu desenvolvo a página, testando no celular, no tablet e no computador.', wire: true },
+      { title: 'Página no ar', text: 'Publico, conecto o domínio e deixo tudo pronto para o Google e para os seus anúncios.', status: 'No ar' },
+    ],
+  },
+  includes: {
+    title: 'O que toda landing page inclui',
+    lead: 'O básico bem feito, que muita gente esquece, já vem em todo projeto.',
+    items: [
+      { title: 'Design sob medida', text: 'Feito para a sua marca e para a sua oferta, nada de template genérico.' },
+      { title: 'Pensada para o celular', text: 'A maior parte das visitas vem do celular, então ele vem primeiro.' },
+      { title: 'Rápida', text: 'Imagens otimizadas e código leve, para carregar em poucos segundos.' },
+      { title: 'Pronta para o Google', text: 'Títulos, descrições, mapa do site e Search Console configurados.' },
+      { title: 'Bonita no WhatsApp', text: 'Imagem e texto certos quando o link é compartilhado nas redes.' },
+      { title: 'Contato a um toque', text: 'Botões de WhatsApp e e-mail onde o cliente precisa.' },
+      { title: 'Acessível', text: 'Leitura clara, bom contraste e navegação também pelo teclado.' },
+    ],
+  },
+  projects: {
+    title: 'Landing pages que eu criei',
+    cards: [
+      { href: '/projetos/sites/propostaria/', img: '/assets/projetos/sites/propostaria/cover.webp?v=2026102901', alt: 'Landing page da Propostaria no computador e no celular', kind: 'LANDING PAGE', title: 'Propostaria', text: 'Landing page de um app de propostas comerciais, com proposta de exemplo que muda com o ramo e demonstração de aceite.' },
+      { href: '/projetos/sites/email-generator/', img: '/assets/projetos/sites/email-generator/cover.webp?v=2026102901', alt: 'Email Generator no computador e no celular', kind: 'FERRAMENTA', title: 'Email Generator', text: 'Página inicial de uma ferramenta de emails HTML e links de WhatsApp, que leva direto ao uso.' },
+    ],
+    more: { href: '/projetos/sites/', text: 'Ver todos os sites' },
+  },
+  faq: [
+    { q: 'Qual é a diferença entre landing page e site?', a: 'A landing page é uma página única, focada em uma ação. O site institucional tem várias páginas e apresenta a empresa inteira. <a href="/blog/site-institucional-ou-landing-page/">Veja como escolher entre os dois</a>.' },
+    { q: 'Quanto custa uma landing page?', a: 'Depende do tamanho da página e do que ela precisa fazer. Depois de uma conversa rápida, envio uma proposta com escopo, prazo e valor definidos antes de começar. <a href="/blog/quanto-custa-um-site/">Veja o que muda o preço de um site</a>.' },
+    { q: 'Quanto tempo leva?', a: 'Uma landing page costuma ser mais rápida que um site com várias páginas. O prazo fica definido na proposta, antes de começar.' },
+    { q: 'Você atende empresas de fora de Recife?', a: 'Sim. Trabalho de Recife com empresas de todo o Brasil, e todo o processo pode acontecer online.' },
+    { q: 'A landing page funciona com anúncios?', a: 'Sim. A página é pensada para receber o tráfego de anúncios, emails e redes sociais, e carrega rápido no celular, que é de onde vem a maior parte dessas visitas.' },
+    { q: 'Você também cria a identidade visual?', a: 'Sim. Venho da direção de arte e do branding, então dá para criar a marca e a página juntas. <a href="/identidade-visual/">Veja como funciona a criação de identidade visual</a>.' },
+  ],
+  related: [
+    { href: '/criacao-de-sites/', text: 'Criação de sites' },
+    { href: '/identidade-visual/', text: 'Identidade visual' },
+    { href: '/email-html/', text: 'Emails HTML' },
+  ],
+  cta: 'Vamos criar a sua landing page',
+};
+---
+<Service page={page} {...data} />

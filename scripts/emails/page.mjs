@@ -1,14 +1,8 @@
-// Escreve os cards da página "Email Design" em português, entre <!--emails--> e <!--/emails-->
-// de projetos/email-design/index.html. A página em inglês sai do make.mjs (dicionário em
-// scripts/i18n/pages/emaildesign.mjs, montado com o mesmo catálogo).
-//   node scripts/emails/page.mjs && node scripts/i18n/make.mjs emaildesign
-import fs from 'node:fs';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+// Monta os cards da página "Email Design" em português. Quem usa é a própria página
+// (src/pages/projetos/email-design/index.astro), a cada build. A página em inglês sai do
+// gerador (dicionário em scripts/i18n/pages/emaildesign.mjs, montado com o mesmo catálogo).
 import { catalog, cardText, TYPES } from './catalog.mjs';
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const FILE = path.join(ROOT, 'projetos/email-design/index.html');
 const text = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const esc = (s) => text(s).replace(/"/g, '&quot;');
 
@@ -27,8 +21,10 @@ function card(item, badge) {
 </article>`;
 }
 
-const groups = await catalog();
-const sections = groups.map((g, i) => `<section class="work-section ed-group" id="${g.id}" aria-labelledby="titulo-${g.id}">
+/* HTML de todos os grupos de emails, pronto para entrar na página. */
+export async function emailSections() {
+  const groups = await catalog();
+  return groups.map((g, i) => `<section class="work-section ed-group" id="${g.id}" aria-labelledby="titulo-${g.id}">
 <div class="s-head">
 <div class="s-head-left">
 <span class="s-num">// ${String(i + 1).padStart(2, '0')}</span>
@@ -40,8 +36,4 @@ const sections = groups.map((g, i) => `<section class="work-section ed-group" id
 ${g.items.map((it) => card(it, g.badge)).join('\n')}
 </div>
 </section>`).join('\n');
-
-const html = fs.readFileSync(FILE, 'utf8');
-if (!/<!--emails-->[\s\S]*<!--\/emails-->/.test(html)) throw new Error('marcadores <!--emails--> não encontrados');
-fs.writeFileSync(FILE, html.replace(/<!--emails-->[\s\S]*<!--\/emails-->/, `<!--emails-->\n${sections}\n<!--/emails-->`));
-console.log(`${groups.reduce((n, g) => n + g.items.length, 0)} emails em ${groups.length} grupos`);
+}

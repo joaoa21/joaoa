@@ -1,0 +1,82 @@
+---
+import Service from '../../layouts/Service.astro';
+
+export const page = {
+  updated: "2026-12-09",
+  title: "Criação de Email HTML para Marketing e CRM | João Alberto",
+  description: "Criação de email HTML responsivo, com modo escuro e compatível com Gmail e Outlook: campanhas, boas-vindas, carrinho abandonado, transacionais e newsletters.",
+  ogImage: "/assets/img/og-email-design.jpg",
+  ogImageAlt: "Emails HTML de João Alberto no modo claro, no escuro e no celular",
+};
+
+const data = {
+  crumb: 'Email HTML',
+  service: {
+    name: 'Criação de email HTML',
+    type: 'Design e desenvolvimento de email HTML',
+    description: 'Criação de emails HTML responsivos, com modo escuro e compatíveis com Gmail e Outlook, para campanhas de marketing, CRM, emails transacionais e newsletters.',
+  },
+  head: {
+    h1: 'Email HTML',
+    intro: 'Emails que funcionam do Gmail ao Outlook, no modo claro e no escuro, no computador e no celular. Desenho e programo o email HTML para campanhas de marketing, CRM e emails transacionais.',
+    whatsapp: 'Oi João! Quero um orçamento de email HTML.',
+    projectsLabel: 'Ver emails',
+  },
+  offer: {
+    label: 'O que eu faço',
+    title: 'Do layout ao HTML pronto para enviar',
+    lead: 'Email não é uma página da web: cada programa de email lê o código de um jeito. Por isso o layout e o HTML são feitos juntos, por quem conhece essas diferenças.',
+    items: [
+      { title: 'Campanhas de marketing', text: 'Lançamentos, promoções e datas comerciais, com a oferta clara e o botão no lugar certo.', example: { label: 'Exemplos', links: [{ href: '/projetos/email-design/', text: 'Email Design' }] } },
+      { title: 'CRM e ciclo de vida', text: 'Boas-vindas, onboarding, carrinho abandonado e reativação: a sequência que acompanha o cliente.', example: { label: 'Exemplos', links: [{ href: '/projetos/email-design/', text: 'Email Design' }] } },
+      { title: 'Emails transacionais', text: 'Confirmação de cadastro, pedido enviado, senha alterada e avisos de segurança, claros e com a cara da marca.' },
+      { title: 'Newsletters', text: 'Um modelo que organiza o conteúdo e fica fácil de repetir a cada edição.' },
+      { title: 'Modelos reutilizáveis', text: 'Um conjunto de blocos prontos para o seu time montar novos emails sem começar do zero.', example: { label: 'Exemplo', links: [{ href: '/projetos/sites/email-generator/', text: 'Email Generator' }] } },
+    ],
+    note: 'Já tem o layout e só precisa do HTML? Também faço só a programação do email.',
+  },
+  steps: {
+    title: 'Do briefing ao email pronto, em quatro passos',
+    items: [
+      { title: 'Conversa', text: 'Entendo a campanha, o público e a plataforma de envio que você usa.', chips: ['Campanha', 'Público', 'Plataforma'] },
+      { title: 'Proposta', text: 'Você recebe escopo, prazo e valor definidos antes de começar. Sem surpresa no meio do caminho.', pill: 'Escopo · Prazo · Valor' },
+      { title: 'Design e HTML', text: 'Desenho o email e programo o HTML em tabelas e estilos inline, como os programas de email exigem.', wire: true },
+      { title: 'Testes e entrega', text: 'Confiro o email no modo claro, no escuro e no celular, e entrego o HTML pronto para a sua plataforma.', status: 'Pronto' },
+    ],
+  },
+  includes: {
+    title: 'O que todo email inclui',
+    lead: 'O que separa um email que funciona de um que quebra na caixa de entrada.',
+    items: [
+      { title: 'HTML para email', text: 'Layout em tabelas e estilos inline, pensado para Gmail, Apple Mail e Outlook.' },
+      { title: 'Outlook no Windows', text: 'Botões em VML e ajustes condicionais para o Outlook desktop, que ignora boa parte do CSS.' },
+      { title: 'Modo escuro', text: 'Cores e logo próprios para o modo escuro, inclusive no Outlook.com e no app do Outlook.' },
+      { title: 'Responsivo', text: 'Colunas que empilham, imagens fluidas e textos ajustados para telas pequenas.' },
+      { title: 'Acessibilidade', text: 'Texto alternativo nas imagens, idioma declarado, pré-cabeçalho e leitura mesmo com as imagens bloqueadas.' },
+    ],
+  },
+  projects: {
+    title: 'Emails e ferramentas que eu criei',
+    cards: [
+      { href: '/projetos/email-design/', img: '/assets/projetos/5.webp?v=2026102901', alt: 'Emails HTML no modo claro, no escuro e no celular', kind: 'PORTFÓLIO', title: 'Email Design', text: 'Campanhas de CRM em produção e sequências para SaaS, e-commerce, finanças e conteúdo, com o HTML de cada email.' },
+      { href: '/projetos/sites/email-generator/', img: '/assets/projetos/sites/email-generator/cover.webp?v=2026102901', alt: 'Email Generator no computador e no celular', kind: 'FERRAMENTA', title: 'Email Generator', text: 'Ferramenta para criar emails HTML a partir de 8 modelos, compatíveis com Gmail e Outlook.' },
+    ],
+    more: { href: '/projetos/email-design/', text: 'Ver todos os emails' },
+  },
+  faq: [
+    { q: 'O email vai funcionar no Outlook?', a: 'Sim. O Outlook no Windows ignora boa parte do CSS, então os botões são feitos em VML e o layout tem ajustes só para ele. <a href="/blog/botao-email-outlook-vml/">Veja como funciona o botão em VML</a>.' },
+    { q: 'E no modo escuro?', a: 'Cada email sai com cores e logo próprios para o modo escuro, inclusive no Outlook.com e no app do Outlook.' },
+    { q: 'Em quais plataformas de envio dá para usar?', a: 'Entrego o HTML pronto para colar na plataforma de email que você já usa. Na conversa inicial vejo qual é, para ajustar o que ela pede.' },
+    { q: 'Por que o meu email aparece quebrado no Gmail ou no Outlook?', a: 'Quase sempre porque foi feito como uma página da web. <a href="/blog/email-html-outlook-gmail-erros/">Veja os erros mais comuns em emails HTML</a>.' },
+    { q: 'Quanto custa um email HTML?', a: 'Depende de quantos emails são e do tamanho de cada um. Depois de uma conversa rápida, envio uma proposta com escopo, prazo e valor definidos antes de começar.' },
+    { q: 'Você faz só o HTML, a partir de um layout pronto?', a: 'Sim. Dá para contratar o design e o HTML juntos ou só a programação de um layout que você já tem.' },
+  ],
+  related: [
+    { href: '/criacao-de-sites/', text: 'Criação de sites' },
+    { href: '/criacao-de-landing-page/', text: 'Landing pages' },
+    { href: '/identidade-visual/', text: 'Identidade visual' },
+  ],
+  cta: 'Vamos criar os seus emails',
+};
+---
+<Service page={page} {...data} />
