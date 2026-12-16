@@ -5,6 +5,8 @@ if(artwork.length){
  const dialog=document.createElement('dialog'); dialog.className='art-viewer'; dialog.setAttribute('aria-label',en?'Artwork preview':'Visualização da peça');
  const close=document.createElement('button'); close.type='button'; close.className='art-viewer-close'; close.setAttribute('aria-label',en?'Close':'Fechar'); close.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
  const image=document.createElement('img'); const caption=document.createElement('p');
+ // Nomes fixos para o Trackik ("Mais clicados"), em português nos dois idiomas do site.
+ dialog.dataset.ahLabel='Fora da imagem ampliada'; image.dataset.ahLabel='Imagem ampliada'; caption.dataset.ahLabel='Legenda da imagem ampliada';
  dialog.append(close,image,caption); document.body.append(dialog);
  close.addEventListener('click',()=>dialog.close());
  dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});
