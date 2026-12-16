@@ -1,0 +1,31 @@
+<!doctype html>
+<!-- Imagem do link nas redes (1200x630). Gerar com: node scripts/plano-leitura/gerar.mjs -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=block" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1200px;height:630px;overflow:hidden;background:#f8f8f9;color:#17181a;font-family:"Archivo",sans-serif;display:grid;grid-template-columns:584px 1fr;gap:48px;padding:0 64px;align-items:center}
+h1{font-size:84px;font-weight:600;letter-spacing:-.03em;line-height:1.02}
+p{margin-top:28px;font-size:32px;line-height:1.35;color:#63666b}
+p b{display:block;font-weight:600;color:#17181a}
+ol{list-style:none;display:grid;gap:16px}
+li{display:flex;align-items:center;gap:20px;height:116px;padding:0 28px 0 24px;border-radius:26px;background:#fff;box-shadow:0 2px 4px rgba(20,22,26,.05),0 8px 28px rgba(20,22,26,.06)}
+.num{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;font-size:28px;font-weight:600}
+.txt{flex:1;font-size:32px;font-weight:600;line-height:1.2}
+.txt small{display:block;font-size:24px;font-weight:400;color:#63666b}
+.check{width:46px;height:46px;border-radius:50%;border:3.500px solid #17181a;display:grid;place-items:center}
+.ok .check{background:#17181a}
+svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+</style>
+</head>
+<body>
+<div><h1>Plano de leitura bíblica 2027</h1><p><b>Amigos de Deus</b>A Bíblia inteira, um dia de cada vez</p></div>
+<ol id="dias"></ol>
+<script src="../../public/plano-leitura-2027/dados.js"></script>
+<script>
+document.getElementById("dias").innerHTML = [0, 1, 2, 3].map(i => `<li class="${i < 2 ? "ok" : ""}"><span class="num" style="background:${tom(i)}">${data(i).getDate()}</span><span class="txt">${LEITURAS[i]}<small>${DIAS[data(i).getDay()]}</small></span><span class="check">${i < 2 ? '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>' : ""}</span></li>`).join("");
+</script>
+</body>
+</html>
