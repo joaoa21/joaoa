@@ -2,7 +2,12 @@
 .gallery-nav{padding-inline:max(var(--pad),calc((100vw - var(--container))/2))}
 .gallery-nav{display:flex;flex-wrap:wrap;gap:.6rem;position:relative;z-index:3;padding-bottom:3.5rem}
 .gallery-nav a{display:inline-flex;align-items:center;min-height:44px;padding:.65rem 1rem;border:1px solid var(--line);border-radius:var(--radius);color:var(--soft);font-size:.8rem;text-decoration:none;transition:background .2s,color .2s}
-.gallery-nav a:hover{background:var(--chip);color:var(--fg)}
+@media (hover: hover) and (pointer: fine) {
+  .gallery-nav a:hover {
+    background:var(--chip);
+    color:var(--fg)
+  }
+}
 .igaming-page .work-section{position:relative;z-index:3;max-width:86rem;margin:0 auto;padding:60px 2rem;scroll-margin-top:6rem}
 .s-head{border-top:1px solid var(--line);padding-top:2rem;margin-bottom:2rem}
 .s-head-left{display:flex;align-items:baseline;gap:1.25rem}
@@ -41,7 +46,11 @@
 .email-preview img{display:block;width:100%;height:100%;object-fit:contain}
 .email-meta{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:16px 18px;border-top:1px solid var(--line)}
 .email-name{font-size:.8rem}.email-action{color:var(--soft);font:.62rem var(--font-mono);text-transform:uppercase;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
-.email-action:hover{color:var(--fg)}
+@media (hover: hover) and (pointer: fine) {
+  .email-action:hover {
+    color:var(--fg)
+  }
+}
 .igaming-page .work-section.popup-anim-section{padding-block:20px 60px}
 .popup-anim-wrap{display:flex;flex-direction:column;align-items:center;padding:0;border:0;border-radius:0;background:transparent}
 .popup-anim-label{color:var(--muted);font:.65rem var(--font-mono);letter-spacing:.1em}
@@ -72,7 +81,11 @@
 .club-dialog[open]{display:flex;flex-direction:column}
 .club-dialog-bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex:none;min-height:64px;padding:12px 24px;background:var(--bg,#111);border-bottom:1px solid var(--line)}
 .club-dialog-bar strong{font-size:.95rem}.club-dialog-bar div>span{font-size:.7rem;color:var(--muted);margin-left:1rem}
-.club-close{display:flex;align-items:center;gap:1rem;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;color:inherit;background:transparent;font:inherit;cursor:pointer}.club-close span{font-size:1.5rem}.club-close:hover{background:var(--chip)}
+.club-close{display:flex;align-items:center;gap:1rem;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;color:inherit;background:transparent;font:inherit;cursor:pointer}.club-close span{font-size:1.5rem}@media (hover: hover) and (pointer: fine) {
+  .club-close:hover {
+    background:var(--chip)
+  }
+}
 .club-stage{position:relative;flex:1;min-height:0}.club-stage iframe{display:block;width:100%;height:100%;border:0;opacity:0;transition:opacity .25s}.club-dialog.is-loaded iframe{opacity:1}.club-loading{position:absolute;inset:40% 0 auto;text-align:center;color:var(--soft)}.club-dialog.is-loaded .club-loading{display:none}
 html.club-preview-open,html.club-preview-open body{overflow:hidden!important;overscroll-behavior:none}
 @media(max-width:700px){.club-dialog{width:100%;height:100dvh;border:0;border-radius:0}.club-dialog-bar{padding:8px 12px}.club-dialog-bar div>span{display:none}}
@@ -252,8 +265,10 @@ html.js:not(.reduce-motion):not(.motion-fallback) .igaming-page :is(
   transition: color .2s ease;
 }
 
-.club-case-link:hover {
-  color: var(--fg);
+@media (hover: hover) and (pointer: fine) {
+  .club-case-link:hover {
+    color: var(--fg);
+  }
 }
 
 /* ---------- prévia clicável ---------- */

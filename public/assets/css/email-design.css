@@ -12,7 +12,12 @@
 /* ---------- Filtros ---------- */
 .ed-filters{padding-bottom:1rem}
 .ed-filters button{display:inline-flex;align-items:center;min-height:44px;padding:.65rem 1rem;border:1px solid var(--line);border-radius:var(--radius);background:none;color:var(--soft);font:inherit;font-size:.8rem;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
-.ed-filters button:hover{background:var(--chip);color:var(--fg)}
+@media (hover: hover) and (pointer: fine) {
+  .ed-filters button:hover {
+    background:var(--chip);
+    color:var(--fg)
+  }
+}
 .ed-filters button[aria-pressed="true"]{background:var(--fg);border-color:var(--fg);color:var(--bg)}
 
 /* ---------- Grupos e cards ---------- */
@@ -29,9 +34,17 @@
 .ed-badge{padding:.2rem .45rem;border:1px solid var(--line);border-radius:99px;color:var(--soft)}
 .ed-subject{font-size:1rem;font-weight:500;line-height:1.35;letter-spacing:-.01em}
 .ed-html{display:inline-flex;align-items:center;gap:.45rem;margin-top:auto;min-height:44px;color:var(--soft);font:.62rem var(--font-mono);letter-spacing:.06em;text-transform:uppercase;text-decoration:none}
-.ed-html:hover{color:var(--fg)}
+@media (hover: hover) and (pointer: fine) {
+  .ed-html:hover {
+    color:var(--fg)
+  }
+}
 .ed-html i{transition:transform .3s var(--ease-out)}
-.ed-html:hover i{transform:translateX(3px)}
+@media (hover: hover) and (pointer: fine) {
+  .ed-html:hover i {
+    transform:translateX(3px)
+  }
+}
 @media (hover:hover) and (pointer:fine){.ed-thumb:hover img{transform:scale(1.025)}}
 .ed-thumb:focus-visible{outline:2px solid var(--fg);outline-offset:-2px}
 
@@ -46,14 +59,24 @@
 .ed-viewer-tabs{display:flex;padding:3px;border:1px solid var(--v-line);border-radius:999px;background:var(--v-chip)}
 .ed-viewer-tabs[hidden]{display:none}
 .ed-viewer-tabs button{display:inline-flex;align-items:center;gap:.4rem;height:32px;padding:0 .8rem;border:0;border-radius:999px;background:none;color:rgba(242,240,235,.62);font:inherit;font-size:.78rem;cursor:pointer;transition:background .2s,color .2s}
-.ed-viewer-tabs button:hover{color:#f2f0eb}
+@media (hover: hover) and (pointer: fine) {
+  .ed-viewer-tabs button:hover {
+    color:#f2f0eb
+  }
+}
 .ed-viewer-tabs button i{font-size:.72rem}
 .ed-viewer-tabs button[aria-pressed="true"]{background:#f2f0eb;color:#0f0f0f}
 .ed-viewer-html,.ed-viewer-close{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;height:40px;border:1px solid var(--v-line);border-radius:999px;background:var(--v-chip);color:#f2f0eb;font:inherit;font-size:.78rem;text-decoration:none;cursor:pointer;transition:background .2s,border-color .2s}
 .ed-viewer-html{padding:0 1rem}
 .ed-viewer-html i{font-size:.72rem}
 .ed-viewer-close{width:40px;padding:0}
-.ed-viewer-html:hover,.ed-viewer-close:hover{background:rgba(242,240,235,.12);border-color:rgba(242,240,235,.2)}
+@media (hover: hover) and (pointer: fine) {
+  .ed-viewer-html:hover,
+  .ed-viewer-close:hover {
+    background:rgba(242,240,235,.12);
+    border-color:rgba(242,240,235,.2)
+  }
+}
 .ed-viewer :focus-visible{outline:2px solid #f2f0eb;outline-offset:2px}
 .ed-viewer-body{flex:1;overflow:auto;overscroll-behavior:contain;padding:1.5rem;background:#161616}
 /* barra de rolagem fina e escura: Chrome/Safari pelo ::-webkit-scrollbar; Firefox pelo scrollbar-color */
@@ -61,7 +84,11 @@
 .ed-viewer-body::-webkit-scrollbar{width:10px}
 .ed-viewer-body::-webkit-scrollbar-track{background:transparent}
 .ed-viewer-body::-webkit-scrollbar-thumb{background:rgba(242,240,235,.2);border:3px solid #161616;border-radius:99px}
-.ed-viewer-body::-webkit-scrollbar-thumb:hover{background:rgba(242,240,235,.35)}
+@media (hover: hover) and (pointer: fine) {
+  .ed-viewer-body::-webkit-scrollbar-thumb:hover {
+    background:rgba(242,240,235,.35)
+  }
+}
 .ed-viewer-body::-webkit-scrollbar-button{display:none;height:0}
 .ed-viewer-body img{display:block;width:100%;max-width:640px;height:auto;margin:0 auto;border-radius:8px;box-shadow:0 0 0 1px var(--v-line)}
 .ed-viewer-body.is-mobile img{max-width:390px;border-radius:22px;box-shadow:0 0 0 8px #262626}

@@ -31,8 +31,10 @@
   transition: text-underline-offset .25s ease;
 }
 
-.brief-open:hover {
-  text-underline-offset: 8px;
+@media (hover: hover) and (pointer: fine) {
+  .brief-open:hover {
+    text-underline-offset: 8px;
+  }
 }
 
 /* ---------- modal ---------- */
@@ -115,9 +117,11 @@
   cursor: pointer;
 }
 
-.brief-close:hover {
-  background: var(--b-paper);
-  color: var(--b-ink);
+@media (hover: hover) and (pointer: fine) {
+  .brief-close:hover {
+    background: var(--b-paper);
+    color: var(--b-ink);
+  }
 }
 
 /* etapas: barra de progresso + rótulos */
@@ -211,8 +215,10 @@
   transition: border-color .2s ease, background-color .2s ease, color .2s ease;
 }
 
-.brief-option span:hover {
-  border-color: var(--b-ink);
+@media (hover: hover) and (pointer: fine) {
+  .brief-option span:hover {
+    border-color: var(--b-ink);
+  }
 }
 
 .brief-option input:checked + span {
@@ -250,6 +256,7 @@
   background: #fff;
   color: var(--b-ink);
   font: inherit;
+  font-size: max(1rem, 1em); /* 16px ou mais: o iOS não dá zoom ao focar */
   font-weight: 400;
 }
 
@@ -300,8 +307,10 @@
   cursor: pointer;
 }
 
-.brief-back:hover {
-  color: var(--b-ink);
+@media (hover: hover) and (pointer: fine) {
+  .brief-back:hover {
+    color: var(--b-ink);
+  }
 }
 
 .brief-next {
@@ -320,8 +329,10 @@
   transition: transform .15s ease, background-color .2s ease;
 }
 
-.brief-next:hover {
-  background: #000;
+@media (hover: hover) and (pointer: fine) {
+  .brief-next:hover {
+    background: #000;
+  }
 }
 
 .brief-next:active {

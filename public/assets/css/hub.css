@@ -47,7 +47,6 @@ html.lenis body {
 
 body {
   min-height: 100vh;
-  overflow-x: hidden;
   background: var(--bg);
   color: var(--fg);
   font-family: var(--font-sans);
@@ -342,10 +341,16 @@ footer {
   transition: color .25s ease, background-color .25s ease;
 }
 
-.nav-links a:hover,
 .nav-links a[aria-current="page"] {
   background: var(--line);
   color: var(--fg);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nav-links a:hover {
+    background: var(--line);
+    color: var(--fg);
+  }
 }
 
 .nav-cta {
@@ -373,13 +378,15 @@ footer {
   transition: transform .3s ease;
 }
 
-.nav-cta:hover {
-  background: var(--bg);
-  color: var(--fg);
-}
+@media (hover: hover) and (pointer: fine) {
+  .nav-cta:hover {
+    background: var(--bg);
+    color: var(--fg);
+  }
 
-.nav-cta:hover i {
-  transform: translateX(2px);
+  .nav-cta:hover i {
+    transform: translateX(2px);
+  }
 }
 
 .nav-mobile-toggle {
@@ -448,17 +455,19 @@ footer {
   transition: background-color .3s ease, color .3s ease;
 }
 
-.btn:hover {
-  background: var(--bg);
-}
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover {
+    background: var(--bg);
+  }
 
-.btn:hover span {
-  color: var(--fg);
-}
+  .btn:hover span {
+    color: var(--fg);
+  }
 
-.btn:hover i {
-  background: var(--fg);
-  color: var(--bg);
+  .btn:hover i {
+    background: var(--fg);
+    color: var(--bg);
+  }
 }
 
 /* ============ BOTÃO DE RETORNO (sweep da Home) ============ */
@@ -747,10 +756,12 @@ footer {
   transition: background-color .3s ease, color .3s ease, transform .3s ease;
 }
 
-.to-top:hover {
-  background: var(--paper);
-  color: var(--ink);
-  transform: translateY(-3px);
+@media (hover: hover) and (pointer: fine) {
+  .to-top:hover {
+    background: var(--paper);
+    color: var(--ink);
+    transform: translateY(-3px);
+  }
 }
 
 /* ============ RESPONSIVIDADE ============ */

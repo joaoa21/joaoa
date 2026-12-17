@@ -36,7 +36,7 @@ export default {
     'Um site para comprimir, converter e redimensionar imagens em lote, remover fundos e organizar PDFs, tudo direto no navegador.': 'A website to compress, convert and resize images in bulk, remove backgrounds and organize PDFs, all right in the browser.',
     'Acessar o site': 'Visit the website',
     'Página inicial · kompres.com.br': 'Home page · kompres.com.br',
-    '01 — O PROJETO': '01 — THE PROJECT',
+    'O PROJETO': 'THE PROJECT',
     'Nasceu de uma necessidade real.': 'Born from a real need.',
     'O Kompres surgiu na rotina do time de CRM em iGaming, para acabar com a conversão manual de PNG para WebP antes de publicar cada banner. Com o uso, virou uma caixa de ferramentas: além de comprimir e converter em lote, redimensiona imagens, remove fundos e junta, divide e comprime PDFs.': 'Kompres came out of the daily routine of an iGaming CRM team, to end the manual PNG-to-WebP conversion before publishing every banner. With use, it became a toolbox: besides compressing and converting in bulk, it resizes images, removes backgrounds and merges, splits and compresses PDFs.',
     'Tudo é processado no próprio navegador, sem enviar os arquivos para um servidor, e ele segue na rotina da equipe para acelerar as entregas.': 'Everything is processed in the browser itself, without uploading files to a server, and it is still part of the team’s routine to speed up deliveries.',
@@ -45,7 +45,7 @@ export default {
     'Desenvolvimento': 'Development',
     'Uso': 'Use',
     'Time de CRM e uso aberto': 'CRM team and open to the public',
-    '02 — A EXPERIÊNCIA': '02 — THE EXPERIENCE',
+    'A EXPERIÊNCIA': 'THE EXPERIENCE',
     'Da pasta ao ZIP em três passos.': 'Folder to ZIP in three steps.',
     'Adicionar': 'Add',
     'Arraste imagens PNG, JPEG ou WebP para converter tudo de uma vez.': 'Drag in PNG, JPEG or WebP images to convert them all at once.',
@@ -62,7 +62,7 @@ export default {
     'Página inicial do Kompres: compressor de imagens online e grátis': 'Kompres home page: free online image compressor',
     'Navegação para a página anterior': 'Navigation to the previous page',
     // seção "O site em telas"
-    '03 — O SITE EM TELAS': '03 — THE SITE IN SCREENS',
+    'O SITE EM TELAS': 'THE SITE IN SCREENS',
     'A ferramenta e as outras páginas.': 'The tool and the other pages.',
     'Compressor: modo, qualidade, formato de saída e área para arrastar': 'Compressor: mode, quality, output format and drop area',
     'Guia: como comprimir imagens online': 'Guide: how to compress images online',
@@ -76,7 +76,7 @@ export default {
     'Email Generator': 'Email Generator',
     // style guide e design final
     'A identidade em código.': 'The identity, in code.',
-    '04 — DESIGN FINAL': '04 — FINAL DESIGN',
+    'DESIGN FINAL': 'FINAL DESIGN',
     'Design final.': 'Final design.',
     'Tipografia': 'Typography',
     'Cores': 'Colors',
@@ -106,9 +106,9 @@ export default {
     'Redimensionar imagens': 'Resize images',
     'Guia de uso': 'User guide',
     // style guide e design final
-    '04 — DESIGN FINAL · LANDING PAGE': '04 — FINAL DESIGN · LANDING PAGE',
+    'DESIGN FINAL · LANDING PAGE': 'FINAL DESIGN · LANDING PAGE',
     'A landing page.': 'The landing page.',
-    '05 — DESIGN FINAL · APLICAÇÃO': '05 — FINAL DESIGN · THE APP',
+    'DESIGN FINAL · APLICAÇÃO': 'FINAL DESIGN · THE APP',
     'A aplicação.': 'The app.',
     // style guide e design final
 

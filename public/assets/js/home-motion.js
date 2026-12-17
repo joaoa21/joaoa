@@ -1,5 +1,5 @@
 /* ============================================================
-   JOÃO ALBERTO — ANIMAÇÕES DA HOME (GSAP + ScrollTrigger + SplitText)
+   JOÃO ALBERTO - ANIMAÇÕES DA HOME (GSAP + ScrollTrigger + SplitText)
    Linguagem: HUD e cortes limpos. Textos sobem por máscara, rótulos
    se digitam, linhas se desenham, imagens se revelam e o hero ganha
    profundidade ao sair da tela. Nada gira sem motivo nem pisca.

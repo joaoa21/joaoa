@@ -1,8 +1,8 @@
 /* ============================================================
-   JOÃO ALBERTO — ANIMAÇÕES DA PÁGINA DE iGAMING
+   JOÃO ALBERTO - ANIMAÇÕES DA PÁGINA DE iGAMING
    Complementa o hub.js (que anima cabeçalho, voltar e CTA):
    categorias, cabeçalhos das seções e todas as peças.
-   As peças só se revelam depois que a imagem carregou — assim
+   As peças só se revelam depois que a imagem carregou, assim
    nada aparece "pulando" antes da animação.
    Com "reduzir movimento" ou sem GSAP, tudo aparece normal.
    ============================================================ */
@@ -234,7 +234,7 @@ function clubProject(gsap, SplitText) {
     timeline.fromTo(button, { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, clearProps: 'transform,opacity' }, 0.5);
   }
 
-  // a prévia: só opacidade e máscara — a inclinação 3D e o selo usam transform no CSS
+  // a prévia: só opacidade e máscara; a inclinação 3D e o selo usam transform no CSS
   if (preview) {
     const media = $('.club-preview-media img', preview);
     const cta = $('.club-preview-cta', preview);

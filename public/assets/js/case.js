@@ -1,5 +1,5 @@
 /* ============================================================
-   JOÃO ALBERTO — PÁGINA DE CASE
+   JOÃO ALBERTO - PÁGINA DE CASE
    Animações editoriais das páginas de case (OAB e sites).
    - Abertura: voltar, rótulo com linha, título palavra a palavra,
      texto, ficha técnica e imagem principal.

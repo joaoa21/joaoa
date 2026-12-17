@@ -21,7 +21,7 @@ export default {
     'Landing page da Propostaria, app de propostas comerciais: o visitante escolhe o seu ramo, vê a proposta de exemplo mudar, acompanha a linha do tempo de um aceite e testa a assinatura na própria página.': 'Landing page for Propostaria, a business-proposal app: visitors pick their trade, watch the sample proposal change, follow the timeline of an acceptance and try the signature right on the page.',
     'Acessar o site': 'Visit the website',
     'Landing page · propostaria.com.br': 'Landing page · propostaria.com.br',
-    '01 — O PROJETO': '01 — THE PROJECT',
+    'O PROJETO': 'THE PROJECT',
     'Explicar mostrando.': 'Explain by showing.',
     'A Propostaria é um app para montar, enviar e acompanhar propostas comerciais, com o cliente lendo no navegador e aceitando com assinatura na própria página. Eu fiz a landing page de apresentação. A ideia foi explicar o produto com ele mesmo: em vez de capturas de tela, a página traz uma proposta de exemplo que muda conforme o ramo escolhido, uma linha do tempo que acompanha uma proposta do rascunho ao aceite e uma demonstração em que o visitante assina e vê o status virar "Aceita".': 'Propostaria is an app for building, sending and tracking business proposals, where the client reads in the browser and accepts with a signature on the page itself. I built the landing page. The idea was to explain the product with the product: instead of screenshots, the page has a sample proposal that changes with the chosen trade, a timeline that follows a proposal from draft to acceptance, and a demo where the visitor signs and watches the status turn to "Accepted".',
     'Do design ao código: HTML, CSS e JavaScript, com animações de rolagem (GSAP, ScrollTrigger e SplitText), rolagem suave com Lenis, tudo desligado para quem prefere menos movimento, e publicação no Netlify.': 'From design to code: HTML, CSS and JavaScript, with scroll animations (GSAP, ScrollTrigger and SplitText), smooth scrolling with Lenis, all switched off for people who prefer reduced motion, and deployed on Netlify.',
@@ -30,7 +30,7 @@ export default {
     'Desenvolvimento': 'Development',
     'Produto': 'Product',
     'Propostaria, app de propostas comerciais': 'Propostaria, a business-proposal app',
-    '02 — A EXPERIÊNCIA': '02 — THE EXPERIENCE',
+    'A EXPERIÊNCIA': 'THE EXPERIENCE',
     'O produto se explica em três momentos.': 'The product explains itself in three moments.',
     'Escolher o ramo': 'Pick the trade',
     'Arquitetura, fotografia, desenvolvimento ou eventos: a proposta de exemplo troca de conteúdo na hora.': 'Architecture, photography, development or events: the sample proposal swaps its content instantly.',
@@ -47,7 +47,7 @@ export default {
     'Página inicial da landing page da Propostaria: título, seletor de ramo e proposta de exemplo': 'Propostaria landing page home: headline, trade selector and sample proposal',
     'Navegação para a página anterior': 'Navigation to the previous page',
     // seção "O site em telas"
-    '03 — O SITE EM TELAS': '03 — THE SITE IN SCREENS',
+    'O SITE EM TELAS': 'THE SITE IN SCREENS',
     'A landing, seção por seção.': 'The landing page, section by section.',
     'Como funciona: três passos, do ramo ao aceite': 'How it works: three steps, from trade to acceptance',
     'Acompanhamento: a linha do tempo de uma proposta': 'Tracking: the timeline of a proposal',
@@ -62,7 +62,7 @@ export default {
     'Kompres': 'Kompres',
     // style guide e design final
     'A identidade em código.': 'The identity, in code.',
-    '04 — DESIGN FINAL': '04 — FINAL DESIGN',
+    'DESIGN FINAL': 'FINAL DESIGN',
     'Design final.': 'Final design.',
     'Tipografia': 'Typography',
     'Cores': 'Colors',
@@ -97,9 +97,9 @@ export default {
     'Linha do tempo de uma proposta': 'Timeline of a proposal',
     'Recursos': 'Features',
     // style guide e design final
-    '04 — DESIGN FINAL · LANDING PAGE': '04 — FINAL DESIGN · LANDING PAGE',
+    'DESIGN FINAL · LANDING PAGE': 'FINAL DESIGN · LANDING PAGE',
     'A landing page.': 'The landing page.',
-    '05 — DESIGN FINAL · APLICAÇÃO': '05 — FINAL DESIGN · THE APP',
+    'DESIGN FINAL · APLICAÇÃO': 'FINAL DESIGN · THE APP',
     'A aplicação.': 'The app.',
     // style guide e design final
 

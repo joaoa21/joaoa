@@ -259,8 +259,14 @@ html.links-motion:not(.reduce-motion):not(.motion-fallback) .hud-fixed:not(.is-v
     border-color 0.3s ease;
 }
 
-.theme-toggle:is(:hover, :focus-visible) {
+.theme-toggle:is(:focus-visible) {
   border-color: var(--muted);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .theme-toggle:is(:hover, :focus-visible) {
+    border-color: var(--muted);
+  }
 }
 
 .theme-toggle .knob {
@@ -380,10 +386,18 @@ html.light .theme-toggle .knob {
     border-color 0.3s ease;
 }
 
-.links a:is(:hover, :focus-visible) .link-ic {
+.links a:is(:focus-visible) .link-ic {
   border-color: var(--bg);
   background: var(--fg);
   color: var(--bg);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .links a:is(:hover, :focus-visible) .link-ic {
+    border-color: var(--bg);
+    background: var(--fg);
+    color: var(--bg);
+  }
 }
 
 .links a b {
@@ -401,16 +415,32 @@ html.light .theme-toggle .knob {
     color 0.3s ease;
 }
 
-.links a:is(:hover, :focus-visible) {
+.links a:is(:focus-visible) {
   border-color: var(--fg);
   background: var(--fg);
   color: var(--bg);
   transform: translateY(-2px);
 }
 
-.links a:is(:hover, :focus-visible) b {
+@media (hover: hover) and (pointer: fine) {
+  .links a:is(:hover, :focus-visible) {
+    border-color: var(--fg);
+    background: var(--fg);
+    color: var(--bg);
+    transform: translateY(-2px);
+  }
+}
+
+.links a:is(:focus-visible) b {
   color: var(--bg);
   transform: translate(2px, -2px);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .links a:is(:hover, :focus-visible) b {
+    color: var(--bg);
+    transform: translate(2px, -2px);
+  }
 }
 
 /* seta diagonal (↗) a partir do ícone fa-arrow-right */
@@ -419,8 +449,14 @@ html.light .theme-toggle .knob {
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.links a:is(:hover, :focus-visible) b i {
+.links a:is(:focus-visible) b i {
   transform: rotate(0deg);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .links a:is(:hover, :focus-visible) b i {
+    transform: rotate(0deg);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -443,9 +479,16 @@ html.light .theme-toggle .knob {
   transition: color 0.3s ease;
 }
 
-.links a.tool:is(:hover, :focus-visible) small {
+.links a.tool:is(:focus-visible) small {
   color: var(--bg);
   opacity: 0.7;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .links a.tool:is(:hover, :focus-visible) small {
+    color: var(--bg);
+    opacity: 0.7;
+  }
 }
 
 /* ============ REDES SOCIAIS ============ */
@@ -546,25 +589,54 @@ html.light .theme-toggle .knob {
 }
 
 /* hover e navegação pelo teclado */
-.social-item:is(:hover, :focus-within) a {
+.social-item:is(:focus-within) a {
   border-color: var(--fg);
   transform: translateY(-3px);
   box-shadow: 0 14px 30px rgba(0, 0, 0, 0.14);
 }
 
-.social-item:is(:hover, :focus-within) .social-fill {
+@media (hover: hover) and (pointer: fine) {
+  .social-item:is(:hover, :focus-within) a {
+    border-color: var(--fg);
+    transform: translateY(-3px);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.14);
+  }
+}
+
+.social-item:is(:focus-within) .social-fill {
   height: 100%;
 }
 
-.social-item:is(:hover, :focus-within) a i {
+@media (hover: hover) and (pointer: fine) {
+  .social-item:is(:hover, :focus-within) .social-fill {
+    height: 100%;
+  }
+}
+
+.social-item:is(:focus-within) a i {
   color: var(--bg);
   transform: scale(1.08);
 }
 
-.social-item:is(:hover, :focus-within) .social-tooltip {
+@media (hover: hover) and (pointer: fine) {
+  .social-item:is(:hover, :focus-within) a i {
+    color: var(--bg);
+    transform: scale(1.08);
+  }
+}
+
+.social-item:is(:focus-within) .social-tooltip {
   opacity: 1;
   visibility: visible;
   transform: translate(-50%, 0);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .social-item:is(:hover, :focus-within) .social-tooltip {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+  }
 }
 
 .social-item a:focus-visible {

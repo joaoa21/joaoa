@@ -612,17 +612,36 @@ h1 {
     color .3s ease;
 }
 
-.btn:is(:hover, :focus-visible) {
+.btn:is(:focus-visible) {
   background: var(--bg);
 }
 
-.btn:is(:hover, :focus-visible) span {
+@media (hover: hover) and (pointer: fine) {
+  .btn:is(:hover, :focus-visible) {
+    background: var(--bg);
+  }
+}
+
+.btn:is(:focus-visible) span {
   color: var(--fg);
 }
 
-.btn:is(:hover, :focus-visible) i {
+@media (hover: hover) and (pointer: fine) {
+  .btn:is(:hover, :focus-visible) span {
+    color: var(--fg);
+  }
+}
+
+.btn:is(:focus-visible) i {
   background: var(--fg);
   color: var(--bg);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn:is(:hover, :focus-visible) i {
+    background: var(--fg);
+    color: var(--bg);
+  }
 }
 
 /* ---------- Sem JavaScript ---------- */
@@ -812,8 +831,14 @@ h1 {
   color: var(--fg);
 }
 
-.btn--ghost:is(:hover, :focus-visible) {
+.btn--ghost:is(:focus-visible) {
   border-color: var(--fg);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn--ghost:is(:hover, :focus-visible) {
+    border-color: var(--fg);
+  }
 }
 
 /* máscara das palavras do título (SplitText): não corta acentos nem descendentes */

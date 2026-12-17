@@ -64,7 +64,6 @@
     height: .9rem;
   }
 
-  .nav-proj:hover .proj-menu,
   .nav-proj:focus-within .proj-menu {
     opacity: 1;
     visibility: visible;
@@ -72,9 +71,23 @@
     transition-delay: 0s;
   }
 
-  .nav-proj:hover > a::after,
+  @media (hover: hover) and (pointer: fine) {
+    .nav-proj:hover .proj-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translate(-50%, 0);
+      transition-delay: 0s;
+    }
+  }
+
   .nav-proj:focus-within > a::after {
     transform: translateY(1px) rotate(-135deg);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .nav-proj:hover > a::after {
+      transform: translateY(1px) rotate(-135deg);
+    }
   }
 }
 

@@ -60,8 +60,6 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transform: scale(1.01);
-  transition: transform .7s cubic-bezier(.22, 1, .36, 1), filter .4s ease;
 }
 
 .home-blog-meta {
@@ -81,13 +79,12 @@
   line-height: 1.25;
 }
 
-/* sublinhado que se desenha no hover, linha por linha (como nos títulos do blog) */
+/* sublinhado que aparece suavemente no hover, em todas as linhas (igual ao blog) */
 .home-blog-card strong span {
-  padding-bottom: 2px;
-  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-  transition: background-size .5s cubic-bezier(.22, 1, .36, 1);
+  text-decoration: underline 1.5px;
+  text-decoration-color: transparent;
+  text-underline-offset: .2em;
+  transition: text-decoration-color .4s ease;
 }
 
 .home-blog-card time {
@@ -98,17 +95,16 @@
 
 @media (hover: hover) and (pointer: fine) {
   .home-blog-card:hover .home-blog-cover {
-    border-color: var(--soft);
-  }
-
-  .home-blog-card:hover .home-blog-cover img {
-    transform: scale(1.06);
-    filter: brightness(1.08);
+    border-color: var(--muted);
   }
 
   .home-blog-card:hover strong span {
-    background-size: 100% 1.5px;
+    text-decoration-color: currentColor;
   }
+}
+
+.home-blog-card:focus-visible strong span {
+  text-decoration-color: currentColor;
 }
 
 .home-blog-card:focus-visible {
@@ -133,6 +129,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .home-blog-cover img,
+  .home-blog-cover,
   .home-blog-card strong span { transition: none; }
 }

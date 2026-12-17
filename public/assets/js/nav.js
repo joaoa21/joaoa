@@ -1,5 +1,5 @@
 /* ============================================================
-   JOÃO ALBERTO — MENU MOBILE
+   JOÃO ALBERTO - MENU MOBILE
    Compartilhado pela home (main.js) e pelas páginas de projeto (hub.js).
    ============================================================ */
 

@@ -7,7 +7,13 @@
 .sm-head .mono { display: block; margin-bottom: 1rem; color: var(--muted); font-size: var(--fs-small, .8rem); letter-spacing: .08em; }
 .sm-arrows { display: flex; gap: .75rem; }
 .sm-arrow { width: 3.5rem; height: 3.5rem; display: grid; place-items: center; border-radius: 50%; background: transparent; color: var(--fg); border: 1px solid var(--line); cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
-.sm-arrow:hover { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+@media (hover: hover) and (pointer: fine) {
+  .sm-arrow:hover {
+    background: var(--fg);
+    color: var(--bg);
+    border-color: var(--fg);
+  }
+}
 .sm-arrow:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
 
 /* ---------- Feed rolando ---------- */

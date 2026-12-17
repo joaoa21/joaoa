@@ -1,5 +1,5 @@
 /* ============================================================
-   JOÃO ALBERTO — HUB DE PORTFÓLIO
+   JOÃO ALBERTO - HUB DE PORTFÓLIO
    Navegação, HUD, Lenis e reveals.
    ============================================================ */
 

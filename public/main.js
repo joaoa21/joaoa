@@ -1,5 +1,5 @@
 /* ============================================================
-   JOÃO ALBERTO — HOME
+   JOÃO ALBERTO - HOME
    Interações essenciais, navegação, temas e animações de interface.
    ============================================================ */
 

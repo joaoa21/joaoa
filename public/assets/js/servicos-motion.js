@@ -1,5 +1,5 @@
 /* ============================================================
-   JOÃO ALBERTO — ANIMAÇÕES DA PÁGINA "CRIAÇÃO DE SITES"
+   JOÃO ALBERTO - ANIMAÇÕES DA PÁGINA "CRIAÇÃO DE SITES"
    A navegação, a abertura, os cards de projeto e o CTA já são animados
    pelo hub.js. Aqui ficam as seções próprias da página: cada uma entra
    uma vez, quando chega na tela. Os passos do processo se montam em

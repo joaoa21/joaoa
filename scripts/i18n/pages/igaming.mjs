@@ -165,7 +165,7 @@ export default {
     'Prévia do email da missão Aviator com duas tarefas e recompensas em voos': 'Preview of the Aviator mission email with two tasks and flight rewards',
     'Prévia do email de giros extras com três ofertas de recarga': 'Preview of the extra spins email with three top-up offers',
     'Fechar Clube de Ouro': 'Close Clube de Ouro',
-    'Clube de Ouro — apresentação interativa': 'Clube de Ouro — interactive presentation',
+    'Clube de Ouro, apresentação interativa': 'Clube de Ouro, interactive presentation',
   },
   jsonDict: {
     'Criativos para iGaming | João Alberto': 'iGaming Creatives | João Alberto',

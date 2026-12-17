@@ -210,12 +210,24 @@ button:focus-visible {
   transition: transform .35s ease;
 }
 
-.toolbar-portfolio:is(:hover, :focus-visible) .toolbar-portfolio-icon {
+.toolbar-portfolio:is(:focus-visible) .toolbar-portfolio-icon {
   width: calc(100% - 8px);
 }
 
-.toolbar-portfolio:is(:hover, :focus-visible) .toolbar-portfolio-icon i {
+@media (hover: hover) and (pointer: fine) {
+  .toolbar-portfolio:is(:hover, :focus-visible) .toolbar-portfolio-icon {
+    width: calc(100% - 8px);
+  }
+}
+
+.toolbar-portfolio:is(:focus-visible) .toolbar-portfolio-icon i {
   transform: translateX(3px);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .toolbar-portfolio:is(:hover, :focus-visible) .toolbar-portfolio-icon i {
+    transform: translateX(3px);
+  }
 }
 
 .toolbar-portfolio:active .toolbar-portfolio-icon {
@@ -247,9 +259,11 @@ button:focus-visible {
     transform .25s ease;
 }
 
-.toolbar-print:hover {
-  background: transparent;
-  color: var(--ink);
+@media (hover: hover) and (pointer: fine) {
+  .toolbar-print:hover {
+    background: transparent;
+    color: var(--ink);
+  }
 }
 
 .toolbar-print:active {
@@ -342,8 +356,10 @@ button:focus-visible {
   transition: background-color .25s ease;
 }
 
-.contact-grid a:hover {
-  background: var(--chip);
+@media (hover: hover) and (pointer: fine) {
+  .contact-grid a:hover {
+    background: var(--chip);
+  }
 }
 
 .contact-grid a span:last-child {
@@ -769,8 +785,14 @@ button:focus-visible {
     height: 38px;
   }
 
-  .toolbar-portfolio:is(:hover, :focus-visible) .toolbar-portfolio-icon {
+  .toolbar-portfolio:is(:focus-visible) .toolbar-portfolio-icon {
     width: 38px;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .toolbar-portfolio:is(:hover, :focus-visible) .toolbar-portfolio-icon {
+      width: 38px;
+    }
   }
 
   .toolbar-print {
@@ -990,10 +1012,16 @@ button:focus-visible {
   font-size: .62rem;
 }
 
-.skill-group .project-link:hover,
 .skill-group .project-link:focus-visible {
   border-color: var(--ink);
   gap: .65rem;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .skill-group .project-link:hover {
+    border-color: var(--ink);
+    gap: .65rem;
+  }
 }
 
 /* ============ ANIMAÇÕES (GSAP) ============ */

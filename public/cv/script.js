@@ -1,5 +1,5 @@
 /* ============================================================
-   JOÃO ALBERTO — CURRÍCULO
+   JOÃO ALBERTO - CURRÍCULO
    Scroll suave, impressão ATS e entradas discretas com GSAP.
    É um documento: o movimento acompanha a leitura, sem chamar
    mais atenção que o conteúdo. A impressão usa a versão ATS,

@@ -34,7 +34,7 @@ export const URLS = {
 /* Textos que ficam iguais nas duas línguas (nomes, endereços): não são avisados como "sem tradução". */
 export const KEEP = [
   'João Alberto',
-  '© João Alberto — 2026',
+  '© João Alberto · 2026',
   'joaoams6@gmail.com',
   'linkedin.com/in/joaoa210',
   'joaoa.com.br',
@@ -215,15 +215,15 @@ export const COMMON = {
   'Fale comigo': "Let's talk",
   'Navegação principal': 'Main navigation',
   'Abrir menu': 'Open menu',
-  'João Alberto — página inicial': 'João Alberto — home page',
-  'João Alberto — voltar ao topo': 'João Alberto — back to top',
+  'João Alberto, página inicial': 'João Alberto, home page',
+  'João Alberto, voltar ao topo': 'João Alberto, back to top',
   'Ir para o conteúdo': 'Skip to content',
   'Pular para o conteúdo': 'Skip to content',
   // rodapé e contato
   'Voltar ao topo': 'Back to top',
-  'João Alberto © 2026 — Design digital & web': 'João Alberto © 2026 — Digital design & web',
-  'João Alberto © 2026 — Design digital &amp; web': 'João Alberto © 2026 — Digital design &amp; web',
-  'RECIFE — PE / BRASIL': 'RECIFE — PE / BRAZIL',
+  'João Alberto © 2026 · Design digital & web': 'João Alberto © 2026 · Digital design & web',
+  'João Alberto © 2026 · Design digital &amp; web': 'João Alberto © 2026 · Digital design &amp; web',
+  'RECIFE · PE / BRASIL': 'RECIFE · PE / BRAZIL',
   'Redes sociais': 'Social networks',
   'Vamos trabalhar juntos': "Let's work together",
   'Entre em contato': 'Get in touch',
@@ -235,5 +235,5 @@ export const COMMON = {
   'Ver projeto': 'View project',
   'PORTFÓLIO': 'PORTFOLIO',
   'Foto de João Alberto': 'Photo of João Alberto',
-  'João Alberto — design digital e web: interfaces, sites, marcas e campanhas': 'João Alberto — digital design and web: interfaces, websites, brands and campaigns',
+  'João Alberto, design digital e web: interfaces, sites, marcas e campanhas': 'João Alberto, digital design and web: interfaces, websites, brands and campaigns',
 };

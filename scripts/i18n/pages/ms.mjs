@@ -24,7 +24,7 @@ export default {
     'Site institucional para uma corretora de seguros: apresenta as coberturas e as seguradoras parceiras e leva o visitante do interesse à cotação pelo WhatsApp.': 'Corporate website for an insurance brokerage: it presents the coverage options and partner insurers and takes visitors from interest to a WhatsApp quote.',
     'Acessar o site': 'Visit the website',
     'Página inicial · mscorretoraseguros.com.br': 'Home page · mscorretoraseguros.com.br',
-    '01 — O PROJETO': '01 — THE PROJECT',
+    'O PROJETO': 'THE PROJECT',
     'Solidez que vira contato.': 'Credibility that turns into contact.',
     'A MS Corretora atua há mais de 15 anos com seguros de vida, auto, residencial, moto, viagem e empresarial. O site precisava fazer duas coisas: transmitir a solidez de uma corretora consolidada e transformar o interesse em contato. As cores da marca, azul-marinho e laranja, guiaram a interface: fundo escuro no topo, cartões claros nas coberturas e o laranja reservado para as ações.': 'MS Corretora has worked for over 15 years with life, auto, home, motorcycle, travel and business insurance. The website had two jobs: convey the credibility of an established brokerage and turn interest into contact. The brand colors, navy and orange, guided the interface: a dark top, light cards for the coverage options and orange reserved for the calls to action.',
     'Do design ao código: HTML, CSS e JavaScript, com animações de rolagem (GSAP e Lenis), página de produtos, perguntas frequentes, dados para compartilhamento nas redes e páginas de erro próprias, publicado no Netlify.': 'From design to code: HTML, CSS and JavaScript, with scroll animations (GSAP and Lenis), a products page, an FAQ, social sharing metadata and custom error pages, deployed on Netlify.',
@@ -33,7 +33,7 @@ export default {
     'Desenvolvimento': 'Development',
     'Cliente': 'Client',
     'MS Corretora de Seguros': 'MS Corretora de Seguros',
-    '02 — A EXPERIÊNCIA': '02 — THE EXPERIENCE',
+    'A EXPERIÊNCIA': 'THE EXPERIENCE',
     'Do interesse à cotação em três passos.': 'From interest to a quote in three steps.',
     'Conhecer': 'Explore',
     'Oito coberturas apresentadas em cartões, com uma página de produtos para quem quer os detalhes.': 'Eight coverage options presented as cards, with a products page for those who want the details.',
@@ -50,7 +50,7 @@ export default {
     'Página inicial do site da MS Corretora de Seguros: título, chamada para cotação e fotos de clientes': 'MS Corretora de Seguros home page: headline, quote call to action and customer photos',
     'Navegação para a página anterior': 'Navigation to the previous page',
     // seção "O site em telas"
-    '03 — O SITE EM TELAS': '03 — THE SITE IN SCREENS',
+    'O SITE EM TELAS': 'THE SITE IN SCREENS',
     'Cada tela, na ordem em que o visitante vê.': 'Every screen, in the order visitors see it.',
     'Coberturas: oito tipos de seguro em cartões': 'Coverage: eight insurance types as cards',
     'Seguradoras parceiras': 'Partner insurers',
@@ -67,7 +67,7 @@ export default {
     'Propostaria': 'Propostaria',
     // style guide e design final
     'A identidade em código.': 'The identity, in code.',
-    '04 — DESIGN FINAL': '04 — FINAL DESIGN',
+    'DESIGN FINAL': 'FINAL DESIGN',
     'Design final.': 'Final design.',
     'Tipografia': 'Typography',
     'Cores': 'Colors',
@@ -97,9 +97,9 @@ export default {
     'Cotação pelo WhatsApp, no computador e no celular': 'WhatsApp quote, on desktop and mobile',
     'Sobre a corretora': 'About the brokerage',
     // style guide e design final
-    '04 — DESIGN FINAL · LANDING PAGE': '04 — FINAL DESIGN · LANDING PAGE',
+    'DESIGN FINAL · LANDING PAGE': 'FINAL DESIGN · LANDING PAGE',
     'A landing page.': 'The landing page.',
-    '05 — DESIGN FINAL · APLICAÇÃO': '05 — FINAL DESIGN · THE APP',
+    'DESIGN FINAL · APLICAÇÃO': 'FINAL DESIGN · THE APP',
     'A aplicação.': 'The app.',
     // style guide e design final
 

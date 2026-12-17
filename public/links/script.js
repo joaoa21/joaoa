@@ -1,5 +1,5 @@
 /* ============================================================
-   JOÃO ALBERTO — LINKS
+   JOÃO ALBERTO - LINKS
    Tema, acessibilidade e animações essenciais.
    ============================================================ */
 

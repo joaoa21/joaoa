@@ -1,0 +1,20 @@
+/* Base comum a todas as páginas: toque no celular e quebra de linha.
+   Carregada antes dos estilos de cada página, que podem sobrescrever. */
+html {
+  -webkit-tap-highlight-color: transparent; /* sem o flash ao tocar */
+  -webkit-text-size-adjust: 100%;           /* sem a fonte inflar com o celular deitado */
+  text-size-adjust: 100%;
+}
+
+/* títulos equilibrados e parágrafos sem palavra sozinha na última linha */
+h1, h2, h3, h4, .lead { text-wrap: balance; }
+p, li, figcaption { text-wrap: pretty; }
+
+/* toque sem atraso e sem selecionar o texto do botão num toque longo */
+a, button, label, [role="button"] { touch-action: manipulation; }
+button, [role="button"] { -webkit-user-select: none; user-select: none; }
+
+/* palavras longas não estouram nas telas mais estreitas */
+@media (max-width: 480px) {
+  p { hyphens: auto; }
+}

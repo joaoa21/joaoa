@@ -79,10 +79,16 @@ html.light .lang-menu {
   transform: translateY(1px) rotate(-135deg);
 }
 
-.lang-menu > summary:hover,
 .lang-menu[open] > summary {
   background: var(--lm-line);
   color: var(--lm-fg);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lang-menu > summary:hover {
+    background: var(--lm-line);
+    color: var(--lm-fg);
+  }
 }
 
 .lang-menu > summary:focus-visible {
@@ -135,11 +141,17 @@ html.light .lang-menu {
   transition: color .2s ease, background-color .2s ease;
 }
 
-.lang-list a:hover,
-.lang-list a:focus-visible,
-.nav-links .lang-list a:hover {
+.lang-list a:focus-visible {
   background: var(--lm-hover);
   color: var(--lm-fg);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lang-list a:hover,
+  .nav-links .lang-list a:hover {
+    background: var(--lm-hover);
+    color: var(--lm-fg);
+  }
 }
 
 /* idioma atual: em destaque e com um ✓ */
@@ -202,10 +214,16 @@ html.light .lang-menu {
   letter-spacing: .04em;
 }
 
-.cv-toolbar .lang-menu > summary:hover,
 .cv-toolbar .lang-menu[open] > summary {
   background: var(--lm-fg);
   color: #f2f0eb;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cv-toolbar .lang-menu > summary:hover {
+    background: var(--lm-fg);
+    color: #f2f0eb;
+  }
 }
 
 /* é o primeiro botão da barra: a lista abre para a direita, sem sair da tela no celular */

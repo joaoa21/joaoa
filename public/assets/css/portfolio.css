@@ -6,9 +6,20 @@
 .art-viewer img { display:block; max-width:100%; max-height:75dvh; object-fit:contain; margin:auto; }
 .art-viewer p { text-align:center; padding:1rem 0 0; font:14px/1.5 'Instrument Sans',sans-serif; }
 .art-viewer-close { position:absolute; right:.85rem; top:.85rem; display:grid; place-items:center; width:44px; height:44px; padding:0; border:1px solid rgba(242,240,235,.16); border-radius:50%; background:rgba(242,240,235,.06); color:#f2f0eb; cursor:pointer; transition:background .25s, color .25s, border-color .25s, transform .35s cubic-bezier(.2,.8,.2,1); }
-.art-viewer-close:hover { background:#f2f0eb; border-color:#f2f0eb; color:#0f0f0f; transform:rotate(90deg); }
+@media (hover: hover) and (pointer: fine) {
+  .art-viewer-close:hover {
+    background:#f2f0eb;
+    border-color:#f2f0eb;
+    color:#0f0f0f;
+    transform:rotate(90deg);
+  }
+}
 .art-viewer-close:focus-visible { outline:2px solid #f2f0eb; outline-offset:3px; }
-@media (prefers-reduced-motion: reduce) { .art-viewer-close:hover { transform:none; } }
+@media (prefers-reduced-motion: reduce) { @media (hover: hover) and (pointer: fine) {
+    .art-viewer-close:hover {
+      transform:none;
+    }
+  } }
 body:has(.art-viewer[open]) { overflow:hidden; }
 @media(max-width:480px){ .case-title { overflow-wrap:anywhere; } }
 

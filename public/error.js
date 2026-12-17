@@ -1,5 +1,5 @@
 /* ============================================================
-   JOÃO ALBERTO — INTERFACE DAS PÁGINAS DE ERRO
+   JOÃO ALBERTO - INTERFACE DAS PÁGINAS DE ERRO
    404, 403 e a página "em obras" da identidade visual.
    - A TV liga como um tubo antigo: a tela abre de uma linha
      de luz e a estática aparece.

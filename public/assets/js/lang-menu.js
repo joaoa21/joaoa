@@ -1,5 +1,5 @@
 /* ============================================================
-   JOÃO ALBERTO — SELETOR DE IDIOMA
+   JOÃO ALBERTO - SELETOR DE IDIOMA
    A lista abre e fecha sozinha (<details>). Aqui só o que o HTML não faz:
    fechar ao clicar fora e com a tecla Esc (devolvendo o foco ao botão).
    ============================================================ */
