@@ -75,7 +75,7 @@ function preloadNearViewport(items) {
   mm.add('(prefers-reduced-motion: no-preference)', () => {
     try {
       window.clearTimeout(window.__igamingMotionFallback);
-      const mobile = window.matchMedia('(max-width: 760px)').matches;
+      const mobile = window.matchMedia('(max-width: 767px)').matches;
       galleryNav(gsap);
       sectionHeads(gsap, SplitText);
       pieces(gsap, ScrollTrigger, mobile);

@@ -1,0 +1,150 @@
+/* ============================================================
+   JOÃO ALBERTO - TOKENS
+   Fonte única de cores, tipografia, espaços, containers, raios,
+   bordas, sombras, ícones e movimento. Nenhum outro arquivo define
+   esses valores: as páginas só usam as variáveis daqui.
+   Documentação: DESIGN.md. Tudo renderizado em /style-guide/.
+   ============================================================ */
+
+:root {
+  /* ---------- cor: rampa de neutros (matiz 88, o tom quente do papel) ---------- */
+  --ink:     oklch(0.168 0 0);          /* #0f0f0f  fundo escuro */
+  --ink-2:   oklch(0.182 0 0);          /* #121212  texto sobre o claro */
+  --ink-3:   oklch(0.200 0.002 107);    /* #161615  superfícies sobre o escuro */
+  --stone-1: oklch(0.479 0.008 89);     /* #5f5d58  texto secundário sobre branco */
+  --stone-2: oklch(0.641 0.011 88);     /* #8f8c85  texto discreto sobre branco */
+  --stone-3: oklch(0.910 0.010 88);     /* #e4e1da  fios sobre branco */
+  --paper:   oklch(0.955 0.007 89);     /* #f2f0eb  fundo claro e texto sobre o escuro */
+  --paper-2: oklch(0.967 0.007 89);     /* #f6f4ef  superfície clara */
+  --white:   oklch(1 0 0);
+  --black:   oklch(0 0 0);              /* só para sombras e véus */
+  --ink-4:   oklch(0.269 0 0);          /* #262626  moldura de celular nos mockups */
+
+  /* ---------- cor: ilustrações (TV das páginas de erro e placas em obras) ---------- */
+  --illus-stone:    oklch(0.789 0.014 93); /* #bdbab0 */
+  --illus-graphite: oklch(0.562 0.011 94); /* #77756e */
+
+  /* ---------- cor: status ---------- */
+  --success:    oklch(0.468 0.108 152); /* #1d6b3a */
+  --success-bg: oklch(0.955 0.027 154);
+  --caution:    oklch(0.791 0.134 80);  /* #e8b04a */
+  --caution-bg: oklch(0.959 0.045 90);
+  --caution-ink: oklch(0.508 0.108 73); /* #8a5a00  texto sobre --caution-bg */
+  --error:      oklch(0.500 0.182 30);  /* #b42318 */
+
+  /* ---------- tipografia ---------- */
+  --font-sans: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "DM Mono", "JetBrains Mono", monospace; /* só rótulos, dados e medidas */
+
+  /*                celular (360px) → desktop (1440px)                        */
+  --fs-display: clamp(3.2rem, 1.6rem + 7.111vw, 8rem);         /* 51 → 128px  título da hero */
+  --fs-h1:      clamp(2.5rem, 1.833rem + 2.963vw, 4.5rem);     /* 40 → 72px   título da página */
+  --fs-h2:      clamp(2.25rem, 1.75rem + 2.222vw, 3.75rem);    /* 36 → 60px   título de seção */
+  --fs-h3:      clamp(1.25rem, 1.125rem + 0.556vw, 1.625rem);  /* 20 → 26px   título de card */
+  --fs-h4:      clamp(1.125rem, 1.083rem + 0.185vw, 1.25rem);  /* 18 → 20px   título pequeno */
+  --fs-lead:    clamp(1.15rem, 1rem + 0.6vw, 1.375rem);        /* 18 → 22px   linha de apoio */
+  --fs-body:    clamp(1.0625rem, 0.95rem + 0.45vw, 1.1875rem); /* 17 → 19px   texto corrido */
+  --fs-small:   clamp(0.875rem, 0.854rem + 0.093vw, 0.9375rem);/* 14 → 15px   metadados, legendas */
+  --fs-label:   clamp(0.75rem, 0.729rem + 0.093vw, 0.8125rem); /* 12 → 13px   rótulos mono */
+
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600; /* ênfase rara: títulos */
+
+  --lh-display: 0.95;
+  --lh-heading: 1.08;
+  --lh-snug: 1.3;
+  --lh-body: 1.6;
+
+  --ls-display: -0.045em;
+  --ls-heading: -0.025em;
+  --ls-snug: -0.01em;
+  --ls-label: 0.08em;
+
+  /* ---------- espaço (grade de 4px) ---------- */
+  --space-1: 4px;   --space-2: 8px;   --space-3: 12px;  --space-4: 16px;
+  --space-5: 20px;  --space-6: 24px;  --space-8: 32px;  --space-10: 40px;
+  --space-12: 48px; --space-16: 64px; --space-20: 80px; --space-24: 96px;
+  --space-32: 128px;
+
+  --space-inline: 8px;                                    /* ícone e texto */
+  --space-tight: 12px;                                    /* rótulo e campo, botões lado a lado */
+  --space-stack: 16px;                                    /* título e parágrafo */
+  --space-group: clamp(24px, 1.333rem + 0.741vw, 32px);   /* entre grupos, cards de um grid */
+  --space-block: clamp(40px, 2rem + 2.222vw, 64px);       /* cabeçalho da seção e conteúdo */
+  --space-section: clamp(80px, 3.667rem + 5.926vw, 144px);/* padding vertical de seção */
+  --space-section-sm: clamp(48px, 2.333rem + 2.963vw, 80px); /* seção de transição */
+  --space-page-top: 144px;                                /* topo das páginas internas, abaixo do menu fixo */
+
+  --gutter: clamp(20px, 0.333rem + 4.074vw, 64px);        /* padding lateral da página */
+  --pad-card: clamp(20px, 1rem + 1.111vw, 32px);
+  --pad-control-y: 12px;
+  --pad-control-x: 20px;
+  --control-h: 48px;                                      /* botões e campos */
+
+  /* ---------- containers ---------- */
+  --container: 72rem;         /* 1152px  conteúdo geral */
+  --container-wide: 76rem;    /* 1216px  cases */
+  --container-narrow: 58rem;  /* 928px   cabeçalhos de case */
+  --container-text: 42.5rem;  /* 680px   texto corrido */
+
+  /* ---------- raios, bordas, sombras ---------- */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 22px;
+  --radius-pill: 999px;
+
+  --border-w: 1px;
+
+  --shadow-sm: 0 14px 30px oklch(0 0 0 / 0.14);  /* card elevado sobre o claro */
+  --shadow-md: 0 18px 40px oklch(0 0 0 / 0.45);  /* menus sobre o escuro */
+  --shadow-lg: 0 40px 120px oklch(0 0 0 / 0.35); /* modais e visualizadores */
+  --shadow-hard: 12px 12px 0 oklch(0 0 0 / 0.35);   /* card de projeto no hover */
+  --shadow-hard-sm: 8px 8px 0 oklch(0 0 0 / 0.35);  /* card compacto no hover */
+
+  /* ---------- ícones ---------- */
+  --icon-sm: 16px;
+  --icon-md: 18px;
+
+  /* ---------- movimento ---------- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1); /* curva única do site */
+  --dur-fast: 180ms;   /* hover, foco, troca de cor */
+  --dur-base: 300ms;   /* abrir menus, borda, sublinhado */
+  --dur-slow: 600ms;   /* entradas e revelações */
+  --stagger: 50ms;
+
+  /* ---------- foco ---------- */
+  --focus-w: 2px;
+  --focus-offset: 3px;
+}
+
+/* ---------- temas: o padrão é o escuro; seções e páginas claras usam data-theme="light" ---------- */
+:root,
+[data-theme="dark"] {
+  --bg: var(--ink);
+  --fg: var(--paper);
+  --soft: color-mix(in oklch, var(--fg) 72%, transparent);  /* texto secundário */
+  --muted: color-mix(in oklch, var(--fg) 50%, transparent); /* texto discreto */
+  --line: color-mix(in oklch, var(--fg) 14%, transparent);  /* fios e bordas */
+  --chip: color-mix(in oklch, var(--fg) 7%, transparent);   /* superfície sutil */
+  --surface: var(--ink-3);
+  --glass: color-mix(in oklch, var(--ink) 92%, transparent);
+  --accent: var(--fg);     /* o destaque da marca é o próprio contraste */
+  --on-accent: var(--bg);
+}
+
+[data-theme="light"],
+html.light { /* html.light: tema claro escolhido na página de links */
+  --bg: var(--paper);
+  --fg: var(--ink-2);
+  --soft: color-mix(in oklch, var(--fg) 70%, transparent);
+  --muted: color-mix(in oklch, var(--fg) 60%, transparent); /* era 48%: 3,2:1, abaixo do mínimo */
+  --line: color-mix(in oklch, var(--fg) 14%, transparent);
+  --chip: color-mix(in oklch, var(--fg) 6%, transparent);
+  --surface: var(--white);
+  --glass: color-mix(in oklch, var(--paper) 92%, transparent);
+  --accent: var(--fg);
+  --on-accent: var(--bg);
+}

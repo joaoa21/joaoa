@@ -1,0 +1,398 @@
+---
+// Style guide do site: mostra, renderizado de verdade, tudo o que está em public/assets/css/tokens.css
+// e os componentes que as páginas usam. Fora do Google (noindex), do sitemap e do menu.
+import Base from '../../layouts/Base.astro';
+import Hud from '../../components/Hud.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import SiteNav from '../../components/SiteNav.astro';
+
+export const page = {
+  title: 'Style guide | João Alberto',
+  description: 'Tokens e componentes do site joaoa.com.br.',
+  robots: 'noindex, follow',
+  alternates: false,
+};
+
+// tamanho de cada token de fonte no celular (360px) e no desktop (1440px), lido da própria fórmula
+const px = (clamp, w) => {
+  const [min, mid, max] = clamp.slice(6, -1).split(/,\s*/);
+  const rem = (s) => parseFloat(s) * 16;
+  const [a, b] = mid.split('+').map((s) => s.trim());
+  const fluid = rem(a) + (parseFloat(b) * w) / 100;
+  return Math.round(Math.min(rem(max), Math.max(rem(min), fluid)));
+};
+const type = [
+  ['--fs-display', 'clamp(3.2rem, 1.6rem + 7.111vw, 8rem)', 'Título de abertura: hero da home, hubs e cases', 'Design digital & web', 'display'],
+  ['--fs-h1', 'clamp(2.5rem, 1.833rem + 2.963vw, 4.5rem)', 'Título da página (um por página)', 'Projetos', 'heading'],
+  ['--fs-h2', 'clamp(2.25rem, 1.75rem + 2.222vw, 3.75rem)', 'Título de seção', 'Do layout ao código', 'heading'],
+  ['--fs-h3', 'clamp(1.25rem, 1.125rem + 0.556vw, 1.625rem)', 'Título de card e de item', 'Identidade visual', 'snug'],
+  ['--fs-h4', 'clamp(1.125rem, 1.083rem + 0.185vw, 1.25rem)', 'Título pequeno em cards densos e formulários', 'Conte um pouco mais', 'snug'],
+  ['--fs-lead', 'clamp(1.15rem, 1rem + 0.6vw, 1.375rem)', 'Linha de apoio abaixo de títulos', 'Interfaces, sites, emails e campanhas para marcas e produtos digitais.', 'body'],
+  ['--fs-body', 'clamp(1.0625rem, 0.95rem + 0.45vw, 1.1875rem)', 'Texto corrido, botões e campos', 'Sou designer e desenvolvedor front-end: desenho a interface e escrevo o código que coloca o site no ar.', 'body'],
+  ['--fs-small', 'clamp(0.875rem, 0.854rem + 0.093vw, 0.9375rem)', 'Metadados, legendas e links do rodapé', '29 set. 2026 · 3 min de leitura', 'body'],
+  ['--fs-label', 'clamp(0.75rem, 0.729rem + 0.093vw, 0.8125rem)', 'Rótulos em mono (seções, kickers, HUD)', 'Sobre o projeto', 'label'],
+].map(([token, value, role, sample, kind]) => ({ token, role, sample, kind, m: px(value, 360), d: px(value, 1440) }));
+
+const neutrals = [
+  ['--ink', '#0f0f0f', 'Fundo escuro'],
+  ['--ink-2', '#121212', 'Texto sobre o claro'],
+  ['--ink-3', '#161615', 'Superfície sobre o escuro'],
+  ['--stone-1', '#5f5d58', 'Texto secundário sobre branco'],
+  ['--stone-2', '#8f8c85', 'Texto discreto sobre branco'],
+  ['--stone-3', '#e4e1da', 'Fios sobre branco'],
+  ['--paper', '#f2f0eb', 'Fundo claro, texto sobre o escuro'],
+  ['--paper-2', '#f6f4ef', 'Superfície clara'],
+  ['--white', '#ffffff', 'Campos e cards claros'],
+  ['--ink-4', '#262626', 'Moldura de celular nos mockups'],
+  ['--black', '#000000', 'Só sombras e véus'],
+  ['--illus-stone', '#bdbab0', 'Ilustração: TV e placas'],
+  ['--illus-graphite', '#77756e', 'Ilustração: TV e placas'],
+];
+const status = [
+  ['--success', 'Sucesso', '--success-bg'],
+  ['--caution', 'Atenção (páginas em obras)', '--caution-bg'],
+  ['--caution-ink', 'Texto sobre o fundo de atenção', '--caution-bg'],
+  ['--error', 'Erro de formulário', null],
+];
+const roles = [
+  ['--fg', 'Texto primário'],
+  ['--soft', 'Texto secundário'],
+  ['--muted', 'Texto discreto'],
+  ['--line', 'Fios e bordas'],
+  ['--chip', 'Superfície sutil'],
+];
+const spaces = [
+  ['--space-inline', '8px', 'Ícone e texto'],
+  ['--space-tight', '12px', 'Rótulo e campo, botões lado a lado'],
+  ['--space-stack', '16px', 'Título e parágrafo'],
+  ['--space-group', '24 → 32px', 'Entre grupos, cards de um grid'],
+  ['--space-block', '40 → 64px', 'Cabeçalho da seção e o conteúdo'],
+  ['--space-section-sm', '48 → 80px', 'Seção de transição'],
+  ['--space-section', '80 → 144px', 'Padding vertical de cada seção'],
+  ['--space-page-top', '144px', 'Topo das páginas internas, abaixo do menu fixo'],
+  ['--gutter', '20 → 64px', 'Padding lateral da página'],
+  ['--pad-card', '20 → 32px', 'Padding interno de card'],
+];
+const radii = [['--radius-xs', '4px'], ['--radius-sm', '8px'], ['--radius-md', '12px'], ['--radius-lg', '16px'], ['--radius-xl', '22px'], ['--radius-pill', '999px']];
+const shadows = [['--shadow-sm', 'Card elevado sobre o claro'], ['--shadow-md', 'Menus sobre o escuro'], ['--shadow-lg', 'Modais e visualizadores'], ['--shadow-hard', 'Card de projeto no hover'], ['--shadow-hard-sm', 'Card compacto no hover']];
+const motion = [['--dur-fast', '180ms', 'Hover, foco, troca de cor'], ['--dur-base', '300ms', 'Abrir menus, bordas, sublinhado'], ['--dur-slow', '600ms', 'Entradas e revelações']];
+---
+<Base {...page} bodyClass="guia-page">
+<Fragment slot="head">
+<link href="/assets/css/icons.css" rel="stylesheet"/>
+<link href="/assets/css/hub.css" rel="stylesheet"/>
+<link href="/assets/css/nav-projects.css" rel="stylesheet"/>
+<link href="/assets/css/brief.css" rel="stylesheet"/>
+<style is:global>
+  /* layout do próprio style guide: só tokens */
+  .guia { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-section); width: min(100% - 2 * var(--gutter), var(--container)); margin-inline: auto; padding-block: calc(var(--space-section) + var(--space-16)) var(--space-section); }
+  .guia-intro { display: grid; gap: var(--space-stack); max-width: var(--container-text); }
+  .guia-intro h1 { font-size: var(--fs-h1); font-weight: var(--fw-semibold); line-height: var(--lh-heading); letter-spacing: var(--ls-heading); }
+  .guia-intro p { color: var(--soft); font-size: var(--fs-lead); line-height: var(--lh-body); }
+  .guia-sec { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-block); }
+  .guia-sec > header { display: grid; gap: var(--space-stack); max-width: var(--container-text); }
+  .guia-sec h2 { font-size: var(--fs-h2); font-weight: var(--fw-semibold); line-height: var(--lh-heading); letter-spacing: var(--ls-heading); }
+  .guia-sec header p, .guia-note { color: var(--soft); font-size: var(--fs-body); line-height: var(--lh-body); }
+  .guia-sub { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-group); }
+  .guia-sub h3 { font-size: var(--fs-h3); font-weight: var(--fw-semibold); line-height: var(--lh-snug); letter-spacing: var(--ls-snug); }
+  .guia-label { color: var(--muted); font-family: var(--font-mono); font-size: var(--fs-label); letter-spacing: var(--ls-label); text-transform: uppercase; }
+  .guia-code { color: var(--soft); font-family: var(--font-mono); font-size: var(--fs-small); }
+
+  .guia-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: var(--space-tight); }
+  .guia-swatch, .guia-shape { min-width: 0; grid-template-columns: minmax(0, 1fr); }
+  .guia-swatch { display: grid; align-content: start; gap: var(--space-2); }
+  .guia-chip, .guia-role i, .guia-shape i { display: block; }
+  .guia-chip { aspect-ratio: 16 / 10; border: var(--border-w) solid var(--line); border-radius: var(--radius-md); }
+  .guia-swatch b { font-size: var(--fs-small); font-weight: var(--fw-medium); }
+  .guia-swatch span { color: var(--soft); font-size: var(--fs-small); line-height: var(--lh-snug); }
+
+  .guia-themes { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--space-group); }
+  .guia-theme { display: grid; gap: var(--space-tight); padding: var(--pad-card); border: var(--border-w) solid var(--line); border-radius: var(--radius-lg); background: var(--bg); color: var(--fg); }
+  .guia-role { display: grid; grid-template-columns: 40px 1fr auto; align-items: center; gap: var(--space-tight); }
+  .guia-role i { width: 40px; height: 40px; border: var(--border-w) solid var(--line); border-radius: var(--radius-sm); }
+  .guia-role span { font-size: var(--fs-small); }
+  .guia-role output { font-family: var(--font-mono); font-size: var(--fs-label); color: var(--soft); font-variant-numeric: tabular-nums; }
+
+  .guia-type { display: grid; }
+  .guia-type-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2); padding-block: var(--space-group); border-top: var(--border-w) solid var(--line); }
+  .guia-type-row:last-child { border-bottom: var(--border-w) solid var(--line); }
+  .guia-type-meta { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-group); }
+  .guia-t-display { font-size: var(--fs-display); font-weight: var(--fw-semibold); line-height: var(--lh-display); letter-spacing: var(--ls-display); }
+  .guia-t-heading { font-weight: var(--fw-semibold); line-height: var(--lh-heading); letter-spacing: var(--ls-heading); }
+  .guia-t-snug { font-weight: var(--fw-semibold); line-height: var(--lh-snug); letter-spacing: var(--ls-snug); }
+  .guia-t-body { line-height: var(--lh-body); max-width: var(--container-text); }
+  .guia-t-label { font-family: var(--font-mono); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--soft); }
+
+  .guia-spaces { display: grid; gap: var(--space-tight); }
+  .guia-space { display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; gap: var(--space-2) var(--space-group); }
+  @media (min-width: 768px) { .guia-space { grid-template-columns: 22.5rem minmax(0, 1fr); } }
+  .guia-space i { display: block; height: 16px; border-radius: var(--radius-xs); background: var(--fg); }
+  .guia-space div { display: grid; gap: var(--space-1); }
+
+  .guia-grid-demo { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-group); }
+  @media (min-width: 768px) { .guia-grid-demo { grid-template-columns: repeat(8, minmax(0, 1fr)); } }
+  @media (min-width: 1024px) { .guia-grid-demo { grid-template-columns: repeat(12, minmax(0, 1fr)); } }
+  .guia-grid-demo i { height: 96px; border-radius: var(--radius-xs); background: var(--chip); outline: var(--border-w) dashed var(--line); outline-offset: -1px; }
+  .guia-containers { display: grid; gap: var(--space-tight); }
+  .guia-containers div { padding: var(--space-tight) var(--space-stack); border: var(--border-w) solid var(--line); border-radius: var(--radius-sm); font-size: var(--fs-small); }
+
+  .guia-shapes { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--space-group); }
+  .guia-shape { display: grid; gap: var(--space-2); }
+  .guia-shape i { aspect-ratio: 1; border: var(--border-w) solid var(--line); background: var(--chip); }
+  .guia-shadows { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--space-group); padding: var(--space-block) var(--pad-card); border-radius: var(--radius-lg); background: var(--bg); color: var(--fg); }
+  .guia-shadows div { display: grid; gap: var(--space-2); padding: var(--pad-card); border-radius: var(--radius-md); background: var(--surface); }
+  .guia-icons { display: flex; flex-wrap: wrap; gap: var(--space-group); font-size: var(--icon-md); }
+
+  .guia-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-tight) var(--space-group); }
+  .guia-demo { display: grid; gap: var(--space-group); padding: var(--pad-card); border: var(--border-w) solid var(--line); border-radius: var(--radius-lg); background: var(--bg); color: var(--fg); }
+  .guia-demo .pcard { max-width: 360px; }
+  .guia-demo .hub-cta { padding: 0; }
+  .guia-link { color: var(--fg); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.2em; }
+  .guia-brief { position: static; display: block; width: 100%; max-width: 42rem; max-height: none; margin: 0; }
+  .guia-brief .brief-field input[aria-invalid="true"] { border-color: var(--error); }
+
+  .guia-motion { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--space-group); }
+  .guia-motion-box { display: grid; gap: var(--space-2); padding: var(--pad-card); border: var(--border-w) solid var(--line); border-radius: var(--radius-md); }
+  .guia-motion-box i { display: block; width: 32px; height: 32px; border-radius: var(--radius-sm); background: var(--fg); transition: transform var(--dur, 300ms) var(--ease-out); }
+  @media (hover: hover) and (pointer: fine) { .guia-motion-box:hover i { transform: translateX(120px); } }
+
+  .guia-copy { display: grid; gap: var(--space-stack); max-width: var(--container-text); }
+  .guia-copy li { color: var(--soft); font-size: var(--fs-body); line-height: var(--lh-body); margin-left: var(--space-6); }
+  .guia-copy dl { display: grid; gap: var(--space-tight); }
+  .guia-copy dt { font-size: var(--fs-small); color: var(--muted); }
+  .guia-copy dd { font-size: var(--fs-body); }
+</style>
+</Fragment>
+<a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+<Hud />
+<SiteNav />
+<main class="guia" id="conteudo">
+
+<header class="guia-intro">
+  <span class="guia-label">Documentação</span>
+  <h1>Style guide</h1>
+  <p>Os tokens de <code class="guia-code">tokens.css</code> e os componentes do site, renderizados como aparecem nas páginas. Mudou um valor no token, o site inteiro acompanha.</p>
+</header>
+
+<!-- ============ CORES ============ -->
+<section class="guia-sec" aria-labelledby="guia-cores">
+  <header>
+    <h2 id="guia-cores">Cores</h2>
+    <p>Uma rampa de neutros com o tom quente do papel, três papéis de texto e o contraste preto e off-white como destaque. Cores de status só onde significam algo.</p>
+  </header>
+  <div class="guia-sub">
+    <h3>Rampa de neutros</h3>
+    <div class="guia-swatches">
+      {neutrals.map(([t, hex, role]) => (
+        <div class="guia-swatch"><i class="guia-chip" style={`background: var(${t})`}></i><b>{t}</b><span>{hex} · {role}</span></div>
+      ))}
+    </div>
+  </div>
+  <div class="guia-sub">
+    <h3>Papéis de texto nos dois temas</h3>
+    <p class="guia-note">O contraste é medido ao vivo contra o fundo de cada tema (mínimo 4,5:1 para texto).</p>
+    <div class="guia-themes">
+      {['dark', 'light'].map((th) => (
+        <div class="guia-theme" data-theme={th}>
+          <span class="guia-label">{th === 'dark' ? 'Escuro (padrão)' : 'Claro (data-theme="light")'}</span>
+          {roles.map(([t, role]) => (
+            <div class="guia-role"><i style={`background: var(${t})`}></i><span><b>{t}</b> · {role}</span><output data-contrast={t}></output></div>
+          ))}
+        </div>
+      ))}
+    </div>
+  </div>
+  <div class="guia-sub">
+    <h3>Status</h3>
+    <div class="guia-swatches">
+      {status.map(([t, role, bg]) => (
+        <div class="guia-swatch"><i class="guia-chip" style={`background: var(${t})`}></i><b>{t}</b><span>{role}{bg ? ` · fundo ${bg}` : ''}</span></div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- ============ TIPOGRAFIA ============ -->
+<section class="guia-sec" aria-labelledby="guia-tipo">
+  <header>
+    <h2 id="guia-tipo">Tipografia</h2>
+    <p>Instrument Sans em tudo; DM Mono só em rótulos curtos. Tamanhos fluidos de 360 a 1440px, pesos 400, 500 e 600.</p>
+  </header>
+  <div class="guia-type">
+    {type.map((t) => (
+      <div class="guia-type-row">
+        <div class="guia-type-meta"><span class="guia-label">{t.token}</span><span class="guia-code">{t.m}px no celular · {t.d}px no desktop</span><span class="guia-code">{t.role}</span></div>
+        <p class={`guia-t-${t.kind}`} style={`font-size: var(${t.token})`}>{t.sample}</p>
+      </div>
+    ))}
+  </div>
+</section>
+
+<!-- ============ ESPAÇO ============ -->
+<section class="guia-sec" aria-labelledby="guia-espaco">
+  <header>
+    <h2 id="guia-espaco">Espaçamento</h2>
+    <p>Grade de 4px. Cada nível existe para uma relação, do mais próximo ao mais distante, e é visivelmente maior que o anterior.</p>
+  </header>
+  <div class="guia-spaces">
+    {spaces.map(([t, v, role]) => (
+      <div class="guia-space"><div><b class="guia-code">{t}</b><span class="guia-code">{v} · {role}</span></div><i style={`width: var(${t})`}></i></div>
+    ))}
+  </div>
+</section>
+
+<!-- ============ GRID ============ -->
+<section class="guia-sec" aria-labelledby="guia-grid">
+  <header>
+    <h2 id="guia-grid">Grid e containers</h2>
+    <p>12 colunas no desktop, 8 no tablet e 4 no celular, com <code class="guia-code">--space-group</code> entre elas.</p>
+  </header>
+  <div class="guia-grid-demo" aria-hidden="true">{Array.from({ length: 12 }, () => <i></i>)}</div>
+  <div class="guia-containers">
+    <div style="max-width: var(--container-text)">--container-text · 680px · texto corrido</div>
+    <div style="max-width: var(--container-narrow)">--container-narrow · 928px · cabeçalhos de case</div>
+    <div style="max-width: var(--container)">--container · 1152px · conteúdo geral</div>
+    <div style="max-width: var(--container-wide)">--container-wide · 1216px · cases</div>
+  </div>
+</section>
+
+<!-- ============ FORMAS ============ -->
+<section class="guia-sec" aria-labelledby="guia-formas">
+  <header>
+    <h2 id="guia-formas">Raios, sombras e ícones</h2>
+    <p>Borda para estrutura, sombra para elevação. Ícones de um só conjunto, em 16 ou 18px, na cor do texto ao lado.</p>
+  </header>
+  <div class="guia-shapes">
+    {radii.map(([t, v]) => (<div class="guia-shape"><i style={`border-radius: var(${t})`}></i><span class="guia-code">{t} · {v}</span></div>))}
+  </div>
+  <div class="guia-shadows" data-theme="light">
+    {shadows.map(([t, role]) => (<div style={`box-shadow: var(${t})`}><b class="guia-code">{t}</b><span class="guia-code">{role}</span></div>))}
+  </div>
+  <div class="guia-icons" aria-label="Ícones em uso">
+    <i class="fa-solid fa-arrow-right" aria-hidden="true"></i><i class="fa-solid fa-arrow-left" aria-hidden="true"></i><i class="fa-solid fa-user" aria-hidden="true"></i><i class="fa-solid fa-layer-group" aria-hidden="true"></i><i class="fa-solid fa-globe" aria-hidden="true"></i><i class="fa-solid fa-envelope-open-text" aria-hidden="true"></i>
+  </div>
+</section>
+
+<!-- ============ COMPONENTES ============ -->
+<section class="guia-sec" aria-labelledby="guia-comp">
+  <header>
+    <h2 id="guia-comp">Componentes</h2>
+    <p>Os mesmos componentes das páginas. Passe o mouse para ver o hover e use Tab para ver o foco.</p>
+  </header>
+
+  <div class="guia-sub">
+    <h3>Botões e links</h3>
+    <div class="guia-demo">
+      <div class="guia-row">
+        <a class="btn" href="#guia-comp"><span>Fale comigo</span><i aria-hidden="true" class="fa-solid fa-arrow-right"></i></a>
+        <a class="btn-sweep" href="#guia-comp"><span>Ver todos os projetos</span><span aria-hidden="true" class="sweep-ic"><i class="fa-solid fa-arrow-right"></i></span></a>
+        <a class="btn-sweep btn-sweep-back" href="#guia-comp"><span>Voltar aos sites</span><span aria-hidden="true" class="sweep-ic"><i class="fa-solid fa-arrow-left"></i></span></a>
+      </div>
+      <p class="guia-note">Link no texto: veja os <a class="guia-link" href="#guia-comp">criativos para iGaming</a>.</p>
+    </div>
+    <div class="guia-demo" data-theme="light">
+      <div class="guia-row">
+        <a class="btn" href="#guia-comp"><span>Fale comigo</span><i aria-hidden="true" class="fa-solid fa-arrow-right"></i></a>
+        <a class="btn-sweep" href="#guia-comp"><span>Ver todos os projetos</span><span aria-hidden="true" class="sweep-ic"><i class="fa-solid fa-arrow-right"></i></span></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="guia-sub">
+    <h3>Rótulo de seção e cabeçalho</h3>
+    <div class="guia-demo">
+      <div class="hub-label mono"><span></span>PORTFÓLIO</div>
+      <p class="hub-title">Projetos<span class="dot">.</span></p>
+      <p class="hub-desc">Trabalhos selecionados em design e web.</p>
+    </div>
+  </div>
+
+  <div class="guia-sub">
+    <h3>Card de projeto</h3>
+    <div class="guia-demo">
+      <a class="pcard" href="#guia-comp">
+        <div class="pcard-preview"><img alt="" decoding="async" height="480" loading="lazy" src="/assets/projetos/3.webp?v=2026102901" width="720"/></div>
+        <div class="pcard-body">
+          <p class="pcard-title">Sites</p>
+          <p class="pcard-desc">Landing pages, sites institucionais e ferramentas web.</p>
+          <span class="pcard-link">Ver categoria <i aria-hidden="true" class="fa-solid fa-arrow-right"></i></span>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <div class="guia-sub">
+    <h3>Formulário (briefing)</h3>
+    <div class="brief guia-brief">
+      <div class="brief-inner">
+        <fieldset class="brief-options is-4 brief-group"><legend>Tem prazo?</legend>
+          <label class="brief-option"><input name="guia-prazo" type="radio" value="urgente"/><span>Urgente</span></label>
+          <label class="brief-option"><input checked name="guia-prazo" type="radio" value="1-2"/><span>1 a 2 semanas</span></label>
+          <label class="brief-option"><input name="guia-prazo" type="radio" value="mes"/><span>1 mês</span></label>
+          <label class="brief-option"><input name="guia-prazo" type="radio" value="sem"/><span>Sem pressa</span></label>
+        </fieldset>
+        <label class="brief-field">Qual é o objetivo principal?<input autocomplete="off" placeholder="Ex.: receber mais contatos" type="text"/></label>
+        <label class="brief-field">Seu nome<input aria-invalid="true" autocomplete="off" type="text" value=""/></label>
+        <p class="brief-error" role="status">Escreva seu nome para eu saber com quem estou falando.</p>
+        <label class="brief-field">Campo desabilitado<input disabled type="text" value="Indisponível"/></label>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MOVIMENTO ============ -->
+<section class="guia-sec" aria-labelledby="guia-mov">
+  <header>
+    <h2 id="guia-mov">Movimento</h2>
+    <p>Uma curva só, <code class="guia-code">--ease-out</code>, e três durações. Movimento só quando explica algo; com "reduzir movimento" ativo, as transições somem.</p>
+  </header>
+  <div class="guia-motion">
+    {motion.map(([t, v, role]) => (
+      <div class="guia-motion-box" style={`--dur: var(${t})`}><i></i><b class="guia-code">{t} · {v}</b><span class="guia-code">{role}</span></div>
+    ))}
+  </div>
+</section>
+
+<!-- ============ COPY ============ -->
+<section class="guia-sec" aria-labelledby="guia-copy">
+  <header>
+    <h2 id="guia-copy">Tom do texto</h2>
+  </header>
+  <div class="guia-copy">
+    <ul>
+      <li>Primeira pessoa, direto e concreto: o que foi feito, para quem e com quais ferramentas.</li>
+      <li>Sem travessão nem meia-risca. Separadores: hífen, barra vertical ou ponto médio.</li>
+      <li>Sem ponto de exclamação e sem palavras de hype. Números só com fonte.</li>
+      <li>Títulos, botões e rótulos sem ponto final; o ponto da marca é parte do logo.</li>
+    </ul>
+    <dl>
+      <dt>Título</dt><dd>Do layout ao código</dd>
+      <dt>Botão</dt><dd>Fale comigo</dd>
+      <dt>Erro</dt><dd>Escreva seu nome para eu saber com quem estou falando.</dd>
+    </dl>
+  </div>
+</section>
+
+</main>
+<SiteFooter />
+<script is:inline>
+  // contraste de cada papel de texto contra o fundo do tema, lido das cores calculadas
+  (() => {
+    const cv = document.createElement('canvas'); cv.width = cv.height = 1;
+    const cx = cv.getContext('2d', { willReadFrequently: true });
+    const paint = (bg, fg) => { cx.clearRect(0, 0, 1, 1); cx.fillStyle = bg; cx.fillRect(0, 0, 1, 1); if (fg) { cx.fillStyle = fg; cx.fillRect(0, 0, 1, 1); } return [...cx.getImageData(0, 0, 1, 1).data].slice(0, 3); };
+    const lum = (rgb) => { const [r, g, b] = rgb.map((v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+    document.querySelectorAll('.guia-theme').forEach((box) => {
+      const bg = getComputedStyle(box).backgroundColor;
+      const base = paint(bg);
+      box.querySelectorAll('output[data-contrast]').forEach((out) => {
+        const fg = getComputedStyle(out.parentElement.querySelector('i')).backgroundColor;
+        const a = lum(paint(bg, fg)), b = lum(base);
+        const ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+        out.textContent = ratio.toFixed(1).replace('.', ',') + ':1';
+      });
+    });
+  })();
+</script>
+<script is:inline type="module">import { initMobileMenu } from '/assets/js/nav.js'; initMobileMenu();</script>
+</Base>

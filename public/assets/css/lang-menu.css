@@ -1,5 +1,5 @@
 /* ============================================================
-   JOÃO ALBERTO — SELETOR DE IDIOMA (PT / EN)
+   JOÃO ALBERTO · SELETOR DE IDIOMA (PT / EN)
    Mostra o idioma atual (bandeira + sigla); ao clicar, abre a lista
    com os dois idiomas. Feito com <details>: abre e fecha mesmo sem
    JavaScript; assets/js/lang-menu.js só fecha ao clicar fora / Esc.
@@ -8,55 +8,55 @@
    ============================================================ */
 
 .lang-menu {
-  --lm-bg: rgba(22, 22, 21, .97);
-  --lm-fg: #f2f0eb;
-  --lm-soft: rgba(242, 240, 235, .72);
-  --lm-line: rgba(242, 240, 235, .14);
-  --lm-chip: rgba(242, 240, 235, .07);
-  --lm-hover: rgba(242, 240, 235, .1);
-  --lm-shadow: 0 18px 40px rgba(0, 0, 0, .45);
+  --lm-bg: color-mix(in oklch, var(--ink-3) 97%, transparent);
+  --lm-fg: var(--paper);
+  --lm-soft: color-mix(in oklch, var(--paper) 72%, transparent);
+  --lm-line: color-mix(in oklch, var(--paper) 14%, transparent);
+  --lm-chip: color-mix(in oklch, var(--paper) 7%, transparent);
+  --lm-hover: color-mix(in oklch, var(--paper) 10%, transparent);
+  --lm-shadow: var(--shadow-md);
 
   position: relative;
 }
 
 /* no menu: usa as mesmas cores dos outros itens */
 .nav-lang .lang-menu {
-  --lm-bg: var(--bg, #0f0f0f);
-  --lm-fg: var(--fg, #f2f0eb);
-  --lm-soft: var(--soft, rgba(242, 240, 235, .72));
-  --lm-line: var(--line, rgba(242, 240, 235, .14));
-  --lm-chip: var(--chip, rgba(242, 240, 235, .07));
-  --lm-hover: var(--line, rgba(242, 240, 235, .1));
+  --lm-bg: var(--bg, var(--ink));
+  --lm-fg: var(--fg, var(--paper));
+  --lm-soft: var(--soft, color-mix(in oklch, var(--paper) 72%, transparent));
+  --lm-line: var(--line, color-mix(in oklch, var(--paper) 14%, transparent));
+  --lm-chip: var(--chip, color-mix(in oklch, var(--paper) 7%, transparent));
+  --lm-hover: var(--line, color-mix(in oklch, var(--paper) 10%, transparent));
 }
 
 /* temas claros: barra do currículo e tema claro da página de links */
 .cv-toolbar .lang-menu,
 html.light .lang-menu {
-  --lm-bg: rgba(250, 248, 244, .98);
-  --lm-fg: #0f0f0f;
-  --lm-soft: rgba(15, 15, 15, .7);
-  --lm-line: rgba(15, 15, 15, .14);
-  --lm-chip: rgba(15, 15, 15, .05);
-  --lm-hover: rgba(15, 15, 15, .07);
-  --lm-shadow: 0 18px 40px rgba(0, 0, 0, .16);
+  --lm-bg: color-mix(in oklch, var(--paper-2) 98%, transparent);
+  --lm-fg: var(--ink);
+  --lm-soft: color-mix(in oklch, var(--ink) 70%, transparent);
+  --lm-line: color-mix(in oklch, var(--ink) 14%, transparent);
+  --lm-chip: color-mix(in oklch, var(--ink) 5%, transparent);
+  --lm-hover: color-mix(in oklch, var(--ink) 7%, transparent);
+  --lm-shadow: var(--shadow-sm);
 }
 
 /* ---------- botão (idioma atual) ---------- */
 .lang-menu > summary {
   display: inline-flex;
   align-items: center;
-  gap: .5rem;
-  padding: .6rem .9rem;
-  border-radius: 10px;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-sm);
   background: var(--lm-chip);
   color: var(--lm-soft);
-  font-size: .9rem;
-  line-height: 1.2;
+  font-size: var(--fs-small);
+  line-height: var(--lh-snug);
   list-style: none;
   cursor: pointer;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
-  transition: color .25s ease, background-color .25s ease;
+  transition: color var(--dur-base) var(--ease-out), background-color var(--dur-base) var(--ease-out);
 }
 
 .lang-menu > summary::-webkit-details-marker {
@@ -72,7 +72,7 @@ html.light .lang-menu {
   border-right: 1.5px solid currentColor;
   border-bottom: 1.5px solid currentColor;
   transform: translateY(-2px) rotate(45deg);
-  transition: transform .3s cubic-bezier(.22, 1, .36, 1);
+  transition: transform var(--dur-base) var(--ease-out);
 }
 
 .lang-menu[open] > summary::after {
@@ -104,10 +104,10 @@ html.light .lang-menu {
   z-index: 60;
   min-width: 11.5rem;
   margin: 0;
-  padding: .35rem;
+  padding: var(--space-1);
   list-style: none;
   border: 1px solid var(--lm-line);
-  border-radius: 12px;
+  border-radius: var(--radius-md);
   background: var(--lm-bg);
   box-shadow: var(--lm-shadow);
   -webkit-backdrop-filter: blur(14px);
@@ -127,18 +127,18 @@ html.light .lang-menu {
 .nav-links .lang-list a {
   display: flex;
   align-items: center;
-  gap: .65rem;
-  padding: .6rem .7rem;
-  border-radius: 8px;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
   background: transparent;
   color: var(--lm-soft);
   font-family: inherit;
-  font-size: .88rem;
+  font-size: var(--fs-small);
   letter-spacing: 0;
   text-transform: none;
   text-decoration: none;
   white-space: nowrap;
-  transition: color .2s ease, background-color .2s ease;
+  transition: color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
 }
 
 .lang-list a:focus-visible {
@@ -178,7 +178,7 @@ html.light .lang-menu {
   height: 12px;
   border-radius: 2px;
   background: center / cover no-repeat;
-  box-shadow: 0 0 0 1px var(--lm-line, rgba(255, 255, 255, .18));
+  box-shadow: 0 0 0 1px var(--lm-line, color-mix(in oklch, var(--white) 18%, transparent));
 }
 
 .flag-us { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16'%3E%3Crect width='24' height='16' fill='%23fff'/%3E%3Cg fill='%23b22234'%3E%3Crect y='0.00' width='24' height='1.23'/%3E%3Crect y='2.46' width='24' height='1.23'/%3E%3Crect y='4.92' width='24' height='1.23'/%3E%3Crect y='7.38' width='24' height='1.23'/%3E%3Crect y='9.85' width='24' height='1.23'/%3E%3Crect y='12.31' width='24' height='1.23'/%3E%3Crect y='14.77' width='24' height='1.23'/%3E%3C/g%3E%3Crect width='10' height='8.62' fill='%233c3b6e'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='1.6' cy='1.5' r='.5'/%3E%3Ccircle cx='4.2' cy='1.5' r='.5'/%3E%3Ccircle cx='6.8' cy='1.5' r='.5'/%3E%3Ccircle cx='2.9' cy='3.4' r='.5'/%3E%3Ccircle cx='5.5' cy='3.4' r='.5'/%3E%3Ccircle cx='8.1' cy='3.4' r='.5'/%3E%3Ccircle cx='1.6' cy='5.3' r='.5'/%3E%3Ccircle cx='4.2' cy='5.3' r='.5'/%3E%3Ccircle cx='6.8' cy='5.3' r='.5'/%3E%3Ccircle cx='2.9' cy='7.1' r='.5'/%3E%3Ccircle cx='5.5' cy='7.1' r='.5'/%3E%3Ccircle cx='8.1' cy='7.1' r='.5'/%3E%3C/g%3E%3C/svg%3E"); }
@@ -187,7 +187,7 @@ html.light .lang-menu {
 /* ============ CONTEXTOS ============ */
 
 /* menu no celular (tela cheia, itens centralizados): a lista abre embaixo, no fluxo */
-@media (max-width: 860px) {
+@media (max-width: 1023px) {
   .nav-lang .lang-menu {
     display: flex;
     flex-direction: column;
@@ -196,7 +196,7 @@ html.light .lang-menu {
 
   .nav-lang .lang-list {
     position: static;
-    margin-top: .5rem;
+    margin-top: var(--space-2);
     animation: none;
   }
 }
@@ -204,25 +204,25 @@ html.light .lang-menu {
 /* barra do currículo: mesmo formato dos botões "Portfólio" e "Imprimir" */
 .cv-toolbar .lang-menu > summary {
   min-height: 42px;
-  padding: 0 .85rem;
+  padding: 0 var(--space-3);
   border: 1px solid var(--lm-fg);
-  border-radius: 9px;
+  border-radius: var(--radius-sm);
   background: transparent;
   color: var(--lm-fg);
-  font-size: .75rem;
-  font-weight: 600;
-  letter-spacing: .04em;
+  font-size: var(--fs-label);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-label);
 }
 
 .cv-toolbar .lang-menu[open] > summary {
   background: var(--lm-fg);
-  color: #f2f0eb;
+  color: var(--paper);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .cv-toolbar .lang-menu > summary:hover {
     background: var(--lm-fg);
-    color: #f2f0eb;
+    color: var(--paper);
   }
 }
 
@@ -236,13 +236,13 @@ html.light .lang-menu {
 .lang-menu.lang-switch {
   display: block;
   width: fit-content;
-  margin: .8rem auto 0;
+  margin: var(--space-3) auto 0;
 }
 
 .lang-menu.lang-switch > summary {
   border: 1px solid var(--lm-line);
-  border-radius: 11px;
-  font-size: .82rem;
+  border-radius: var(--radius-md);
+  font-size: var(--fs-small);
 }
 
 .lang-menu.lang-switch .lang-list {

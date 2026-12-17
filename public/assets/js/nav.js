@@ -10,7 +10,7 @@ const menuLabels = document.documentElement.lang.startsWith('en')
 
 const focusableSelector = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
-export function initMobileMenu({ lenis = null, query = '(max-width: 860px)' } = {}) {
+export function initMobileMenu({ lenis = null, query = '(max-width: 1023px)' } = {}) {
   const navToggle = document.getElementById('navToggle');
   const navMenu = document.getElementById('navMenu');
   const mobileMenuQuery = window.matchMedia(query);

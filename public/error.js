@@ -39,7 +39,7 @@ if (gsap && !reducedMotion) {
 }
 
 function animate() {
-  const mobile = window.matchMedia('(max-width: 760px)').matches;
+  const mobile = window.matchMedia('(max-width: 767px)').matches;
   const timeline = gsap.timeline({ defaults: { ease: 'power3.out' }, delay: 0.1 });
 
   /* ---------- moldura: marca e HUD ---------- */

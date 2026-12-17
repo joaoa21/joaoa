@@ -1,11 +1,11 @@
 /* ============================================================
-   JOÃO ALBERTO — "DO BLOG" NA HOME
+   JOÃO ALBERTO · "DO BLOG" NA HOME
    Três posts mais recentes (capa, tema, tempo de leitura, título e data).
    Os dados vêm de /blog/posts.json via assets/js/home-blog.js.
    ============================================================ */
 
 .home-blog {
-  padding-bottom: 9rem;
+  padding-bottom: var(--space-page-top);
 }
 
 .home-blog-head {
@@ -13,12 +13,12 @@
   flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 1.5rem 3rem;
-  margin-bottom: 3rem;
+  gap: var(--space-6) var(--space-12);
+  margin-bottom: var(--space-12);
 }
 
 .home-blog-head .projects-title {
-  margin-bottom: 1.2rem;
+  margin-bottom: var(--space-5);
 }
 
 .home-blog-head .services-lead {
@@ -28,7 +28,7 @@
 .home-blog-list {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.5rem;
+  gap: var(--space-6);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -47,11 +47,11 @@
   display: block;
   overflow: hidden;
   aspect-ratio: 16 / 10;
-  margin-bottom: 1.2rem;
+  margin-bottom: var(--space-5);
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-radius: var(--radius-lg);
   background: var(--chip);
-  transition: border-color .45s ease;
+  transition: border-color var(--dur-base) var(--ease-out);
 }
 
 .home-blog-cover img,
@@ -64,19 +64,19 @@
 
 .home-blog-meta {
   color: var(--muted);
-  font-size: .72rem;
-  letter-spacing: .08em;
+  font-size: var(--fs-label);
+  letter-spacing: var(--ls-label);
   text-transform: uppercase;
 }
 
 .home-blog-card strong {
   display: block;
-  margin: .65rem 0 .9rem;
+  margin: var(--space-3) 0 var(--space-4);
 
-  font-size: clamp(1.15rem, 1.5vw, 1.35rem);
-  font-weight: 600;
-  letter-spacing: -.02em;
-  line-height: 1.25;
+  font-size: var(--fs-h4);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-heading);
+  line-height: var(--lh-snug);
 }
 
 /* sublinhado que aparece suavemente no hover, em todas as linhas (igual ao blog) */
@@ -84,13 +84,13 @@
   text-decoration: underline 1.5px;
   text-decoration-color: transparent;
   text-underline-offset: .2em;
-  transition: text-decoration-color .4s ease;
+  transition: text-decoration-color var(--dur-base) var(--ease-out);
 }
 
 .home-blog-card time {
   margin-top: auto;
   color: var(--soft);
-  font-size: .9rem;
+  font-size: var(--fs-small);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -110,17 +110,17 @@
 .home-blog-card:focus-visible {
   outline: 2px solid var(--fg);
   outline-offset: 6px;
-  border-radius: 16px;
+  border-radius: var(--radius-lg);
 }
 
 .home-blog .projects-more {
-  margin-top: 4rem;
+  margin-top: var(--space-16);
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1023px) {
   .home-blog-list {
     grid-template-columns: 1fr;
-    gap: 2.2rem;
+    gap: var(--space-8);
   }
 
   .home-blog-cover {

@@ -1,5 +1,5 @@
 /* ============================================================
-   JOÃO ALBERTO — CRIAÇÃO DE SITES (página de serviço)
+   JOÃO ALBERTO · CRIAÇÃO DE SITES (página de serviço)
    Usa a base das páginas internas (hub.css + sites.css) e acrescenta
    as seções: serviços, processo em passos, lista do que todo site
    inclui, projetos e perguntas frequentes.
@@ -8,8 +8,8 @@
 .svc-section {
   position: relative;
   z-index: 3;
-  padding-block: clamp(4rem, 8vw, 7rem);
-  padding-inline: max(var(--pad), calc((100vw - var(--container)) / 2));
+  padding-block: var(--space-section-sm);
+  padding-inline: max(var(--gutter), calc((100vw - var(--container)) / 2));
 }
 
 /* ---------- Abertura em CSS ----------
@@ -40,21 +40,21 @@ html.js:not(.reduce-motion) .svc-page .svc-actions { animation: svc-rise .9s var
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 1.25rem 2rem;
-  margin-top: 2.2rem;
+  gap: var(--space-5) var(--space-8);
+  margin-top: var(--space-8);
 }
 
 .svc-link {
   display: inline-flex;
   align-items: center;
-  gap: .6rem;
+  gap: var(--space-2);
   color: var(--fg);
   text-decoration: none;
-  transition: color .25s ease;
+  transition: color var(--dur-base) var(--ease-out);
 }
 
 .svc-link i {
-  transition: transform .35s var(--ease-out);
+  transition: transform var(--dur-base) var(--ease-out);
 }
 
 .svc-link--down i {
@@ -78,14 +78,14 @@ html.js:not(.reduce-motion) .svc-page .svc-actions { animation: svc-rise .9s var
 /* ---------- Cabeçalho das seções ---------- */
 .svc-head {
   max-width: 46rem;
-  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  margin-bottom: var(--space-block);
 }
 
 .svc-label {
   display: flex;
   align-items: center;
-  gap: 1rem;
-  margin-bottom: 1.4rem;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
   color: var(--muted);
 }
 
@@ -96,37 +96,37 @@ html.js:not(.reduce-motion) .svc-page .svc-actions { animation: svc-rise .9s var
 }
 
 .svc-title {
-  font-size: clamp(2.1rem, 5vw, 4rem);
-  font-weight: 600;
-  letter-spacing: -.035em;
-  line-height: 1.02;
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-display);
+  line-height: var(--lh-heading);
 }
 
 .svc-lead {
   max-width: 52ch;
-  margin-top: 1.2rem;
+  margin-top: var(--space-5);
   color: var(--soft);
-  font-size: clamp(1rem, 1.3vw, 1.08rem);
-  line-height: 1.6;
+  font-size: var(--fs-small);
+  line-height: var(--lh-body);
 }
 
 /* ---------- O que eu faço ---------- */
 .svc-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.25rem;
+  gap: var(--space-5);
 }
 
 .svc-card {
   display: flex;
   flex-direction: column;
-  gap: .8rem;
+  gap: var(--space-3);
   min-width: 0;
-  padding: 1.8rem;
+  padding: var(--space-8);
   border: 1px solid var(--line);
-  border-radius: 18px;
+  border-radius: var(--radius-lg);
   background: var(--chip);
-  transition: border-color .3s ease, transform .4s var(--ease-out);
+  transition: border-color var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out);
 }
 
 .svc-card-i {
@@ -134,17 +134,17 @@ html.js:not(.reduce-motion) .svc-page .svc-actions { animation: svc-rise .9s var
 }
 
 .svc-card h3 {
-  margin-top: 1.6rem;
-  font-size: clamp(1.25rem, 2vw, 1.5rem);
-  font-weight: 500;
-  letter-spacing: -.02em;
-  line-height: 1.15;
+  margin-top: var(--space-6);
+  font-size: var(--fs-lead);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-heading);
+  line-height: var(--lh-heading);
 }
 
 .svc-card p:not(.svc-card-i) {
   color: var(--soft);
-  font-size: .95rem;
-  line-height: 1.6;
+  font-size: var(--fs-small);
+  line-height: var(--lh-body);
 }
 
 .svc-card a {
@@ -164,7 +164,7 @@ html.js:not(.reduce-motion) .svc-page .svc-actions { animation: svc-rise .9s var
   position: relative;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 2rem;
+  gap: var(--space-8);
   list-style: none;
 }
 
@@ -194,26 +194,26 @@ html.js:not(.reduce-motion) .svc-page .svc-actions { animation: svc-rise .9s var
   width: 44px;
   height: 44px;
   place-items: center;
-  margin-bottom: 1.8rem;
+  margin-bottom: var(--space-8);
   border: 1px solid var(--line);
   border-radius: 50%;
   background: var(--bg);
   color: var(--fg);
-  font-size: .78rem;
+  font-size: var(--fs-label);
 }
 
 .svc-step h3 {
-  font-size: 1.35rem;
-  font-weight: 500;
-  letter-spacing: -.02em;
-  line-height: 1.2;
+  font-size: var(--fs-lead);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-heading);
+  line-height: var(--lh-snug);
 }
 
 .svc-step p {
-  margin-top: .7rem;
+  margin-top: var(--space-3);
   color: var(--soft);
-  font-size: .95rem;
-  line-height: 1.6;
+  font-size: var(--fs-small);
+  line-height: var(--lh-body);
 }
 
 .svc-step-visual {
@@ -221,20 +221,20 @@ html.js:not(.reduce-motion) .svc-page .svc-actions { animation: svc-rise .9s var
   align-items: center;
   min-height: 72px;
   margin-top: auto;
-  padding-top: 1.6rem;
+  padding-top: var(--space-6);
 }
 
 .svc-chips {
   flex-wrap: wrap;
-  gap: .4rem;
+  gap: var(--space-2);
 }
 
 .svc-chips span {
-  padding: .4rem .7rem;
+  padding: var(--space-2) var(--space-3);
   border: 1px solid var(--line);
-  border-radius: 99px;
+  border-radius: var(--radius-pill);
   color: var(--soft);
-  font-size: .76rem;
+  font-size: var(--fs-label);
 }
 
 .svc-chips .is-on {
@@ -244,11 +244,11 @@ html.js:not(.reduce-motion) .svc-page .svc-actions { animation: svc-rise .9s var
 }
 
 .svc-pill {
-  padding: .55rem .8rem;
+  padding: var(--space-2) var(--space-3);
   border: 1px dashed var(--muted);
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   color: var(--soft);
-  font-size: .62rem;
+  font-size: var(--fs-label);
   white-space: nowrap;
 }
 
@@ -257,16 +257,16 @@ html.js:not(.reduce-motion) .svc-page .svc-actions { animation: svc-rise .9s var
   display: grid;
   grid-template-columns: 1fr 1fr;
   grid-template-rows: 8px 26px 10px;
-  gap: 5px;
+  gap: var(--space-1);
   width: 112px;
-  padding: 8px;
+  padding: var(--space-2);
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
 }
 
 .svc-wire i {
-  border-radius: 3px;
-  background: rgba(242, 240, 235, .16);
+  border-radius: var(--radius-xs);
+  background: color-mix(in oklch, var(--paper) 16%, transparent);
 }
 
 .svc-wire i:nth-child(1),
@@ -275,18 +275,18 @@ html.js:not(.reduce-motion) .svc-page .svc-actions { animation: svc-rise .9s var
 }
 
 .svc-wire i:nth-child(2) {
-  background: rgba(242, 240, 235, .28);
+  background: color-mix(in oklch, var(--paper) 28%, transparent);
 }
 
 .svc-status {
   display: inline-flex;
   align-items: center;
-  gap: .55rem;
-  padding: .55rem .9rem;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
   border: 1px solid var(--line);
-  border-radius: 99px;
+  border-radius: var(--radius-pill);
   color: var(--fg);
-  font-size: .64rem;
+  font-size: var(--fs-label);
 }
 
 .svc-status b {
@@ -294,13 +294,13 @@ html.js:not(.reduce-motion) .svc-page .svc-actions { animation: svc-rise .9s var
   height: 7px;
   border-radius: 50%;
   background: var(--fg);
-  box-shadow: 0 0 0 0 rgba(242, 240, 235, .45);
+  box-shadow: 0 0 0 0 color-mix(in oklch, var(--paper) 45%, transparent);
   animation: svc-pulse 2.2s ease-out infinite;
 }
 
 @keyframes svc-pulse {
-  0% { box-shadow: 0 0 0 0 rgba(242, 240, 235, .45); }
-  70%, 100% { box-shadow: 0 0 0 9px rgba(242, 240, 235, 0); }
+  0% { box-shadow: 0 0 0 0 color-mix(in oklch, var(--paper) 45%, transparent); }
+  70%, 100% { box-shadow: 0 0 0 9px transparent; }
 }
 
 /* ---------- O que todo site inclui ---------- */
@@ -312,27 +312,27 @@ html.js:not(.reduce-motion) .svc-page .svc-actions { animation: svc-rise .9s var
 .svc-list li {
   display: grid;
   grid-template-columns: minmax(0, 18rem) minmax(0, 1fr);
-  gap: 1.5rem;
+  gap: var(--space-6);
   align-items: baseline;
-  padding: 1.15rem 0;
+  padding: var(--space-5) 0;
   border-bottom: 1px solid var(--line);
-  transition: padding-left .3s ease;
+  transition: padding-left var(--dur-base) var(--ease-out);
 }
 
 .svc-list strong {
   color: var(--fg);
-  font-weight: 500;
+  font-weight: var(--fw-medium);
 }
 
 .svc-list span {
   color: var(--soft);
-  font-size: .98rem;
-  line-height: 1.55;
+  font-size: var(--fs-small);
+  line-height: var(--lh-body);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .svc-list li:hover {
-    padding-left: .4rem;
+    padding-left: var(--space-2);
   }
 }
 
@@ -340,30 +340,30 @@ html.js:not(.reduce-motion) .svc-page .svc-actions { animation: svc-rise .9s var
 .svc-cards {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.25rem;
+  gap: var(--space-5);
 }
 
 /* três por linha: cards mais compactos que os do hub */
 .svc-cards .pcard-body {
-  gap: .55rem;
-  padding: 1.25rem 1.25rem 1.35rem;
+  gap: var(--space-2);
+  padding: var(--space-5) var(--space-5) var(--space-5);
 }
 
 .svc-cards .pcard-title {
-  font-size: clamp(1.25rem, 1.55vw, 1.5rem);
-  letter-spacing: -.025em;
+  font-size: var(--fs-lead);
+  letter-spacing: var(--ls-heading);
 }
 
 .svc-cards .pcard-desc {
-  font-size: .88rem;
-  line-height: 1.5;
+  font-size: var(--fs-small);
+  line-height: var(--lh-body);
 }
 
 
 .svc-more {
   display: flex;
   justify-content: center;
-  margin-top: 2.5rem;
+  margin-top: var(--space-10);
 }
 
 /* ---------- Perguntas frequentes ---------- */
@@ -380,8 +380,8 @@ html.js:not(.reduce-motion) .svc-page .svc-actions { animation: svc-rise .9s var
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1.5rem;
-  padding: 1.4rem 0;
+  gap: var(--space-6);
+  padding: var(--space-6) 0;
   cursor: pointer;
   list-style: none;
 }
@@ -391,10 +391,10 @@ html.js:not(.reduce-motion) .svc-page .svc-actions { animation: svc-rise .9s var
 }
 
 .svc-faq-list h3 {
-  font-size: clamp(1.05rem, 1.6vw, 1.25rem);
-  font-weight: 500;
-  letter-spacing: -.01em;
-  line-height: 1.35;
+  font-size: var(--fs-body);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-snug);
+  line-height: var(--lh-snug);
 }
 
 /* sinal de "+" que vira "−" ao abrir */
@@ -414,7 +414,7 @@ html.js:not(.reduce-motion) .svc-page .svc-actions { animation: svc-rise .9s var
   width: 100%;
   height: 1.5px;
   background: currentColor;
-  transition: transform .35s var(--ease-out);
+  transition: transform var(--dur-base) var(--ease-out);
 }
 
 .svc-faq-list summary i::after {
@@ -427,9 +427,9 @@ html.js:not(.reduce-motion) .svc-page .svc-actions { animation: svc-rise .9s var
 
 .svc-faq-list details p {
   max-width: 62ch;
-  padding-bottom: 1.5rem;
+  padding-bottom: var(--space-6);
   color: var(--soft);
-  line-height: 1.7;
+  line-height: var(--lh-body);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -439,14 +439,14 @@ html.js:not(.reduce-motion) .svc-page .svc-actions { animation: svc-rise .9s var
 }
 
 /* ---------- Responsivo ---------- */
-@media (max-width: 1000px) {
+@media (max-width: 1023px) {
   .svc-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .svc-steps {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    row-gap: 3rem;
+    row-gap: var(--space-12);
   }
 
   .svc-steps::before {
@@ -454,47 +454,47 @@ html.js:not(.reduce-motion) .svc-page .svc-actions { animation: svc-rise .9s var
   }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1023px) {
   .svc-cards {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 767px) {
   .svc-grid,
   .svc-cards {
     grid-template-columns: 1fr;
   }
 
   .svc-card {
-    padding: 1.5rem;
+    padding: var(--space-6);
   }
 
   .svc-card h3 {
-    margin-top: 1rem;
+    margin-top: var(--space-4);
   }
 
   .svc-steps {
     grid-template-columns: 1fr;
-    gap: 2.5rem;
+    gap: var(--space-10);
   }
 
   .svc-step-n {
-    margin-bottom: 1.2rem;
+    margin-bottom: var(--space-5);
   }
 
   .svc-step-visual {
     min-height: 0;
-    padding-top: 1.2rem;
+    padding-top: var(--space-5);
   }
 
   .svc-list li {
     grid-template-columns: 1fr;
-    gap: .35rem;
+    gap: var(--space-1);
   }
 
   .svc-actions {
-    gap: 1.25rem;
+    gap: var(--space-5);
   }
 }
 
@@ -507,7 +507,7 @@ html.js:not(.reduce-motion) .svc-page .svc-actions { animation: svc-rise .9s var
 /* escala de texto: parágrafos maiores (variáveis em hub.css) */
 .svc-lead {
   font-size: var(--fs-lead);
-  line-height: 1.55;
+  line-height: var(--lh-body);
 }
 
 .svc-step p {
@@ -520,16 +520,16 @@ html.js:not(.reduce-motion) .svc-page .svc-actions { animation: svc-rise .9s var
 
 .svc-faq-list details p {
   font-size: var(--fs-body);
-  line-height: 1.7;
+  line-height: var(--lh-body);
 }
 
 .svc-cards .pcard-desc {
   font-size: var(--fs-small);
-  line-height: 1.55;
+  line-height: var(--lh-body);
 }
 
 /* links para outros serviços, lado a lado */
 .svc-more {
   flex-wrap: wrap;
-  gap: .75rem 2rem;
+  gap: var(--space-3) var(--space-8);
 }

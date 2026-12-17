@@ -1,5 +1,5 @@
 /* ============================================================
-   JOÃO ALBERTO — MENU SUSPENSO DE PROJETOS
+   JOÃO ALBERTO · MENU SUSPENSO DE PROJETOS
    Painel com as quatro categorias (capa, nome e resumo) que abre ao passar
    o mouse ou focar "Projetos" no menu. Só CSS: :hover e :focus-within.
    No celular (menu em tela cheia) o painel não aparece: "Projetos" é só o link.
@@ -10,7 +10,7 @@
 }
 
 /* setinha ao lado de "Projetos" (só no computador, onde o painel abre) */
-@media (max-width: 860px) {
+@media (max-width: 1023px) {
   .nav-proj > a::after {
     content: none;
   }
@@ -24,18 +24,18 @@
   border-right: 1.5px solid currentColor;
   border-bottom: 1.5px solid currentColor;
   transform: translateY(-2px) rotate(45deg);
-  transition: transform .3s cubic-bezier(.22, 1, .36, 1);
+  transition: transform var(--dur-base) var(--ease-out);
 }
 
 .proj-menu {
   display: none;
 }
 
-@media (min-width: 861px) {
+@media (min-width: 1024px) {
   .proj-menu {
-    --pm-ink: #121212;
-    --pm-soft: #66635c;
-    --pm-line: #e6e3dc;
+    --pm-ink: var(--ink-2);
+    --pm-soft: var(--stone-1);
+    --pm-line: var(--stone-3);
 
     position: absolute;
     top: calc(100% + .7rem);
@@ -43,15 +43,15 @@
     z-index: 20;
     display: block;
     width: min(48rem, calc(100vw - 2rem));
-    padding: 1.2rem 1.2rem .4rem;
-    border-radius: 22px;
-    background: #fff;
+    padding: var(--space-5) var(--space-5) var(--space-2);
+    border-radius: var(--radius-xl);
+    background: var(--white);
     color: var(--pm-ink);
-    box-shadow: 0 30px 80px rgba(0, 0, 0, .35);
+    box-shadow: var(--shadow-lg);
     opacity: 0;
     visibility: hidden;
     transform: translate(-50%, -8px);
-    transition: opacity .25s ease, transform .35s cubic-bezier(.22, 1, .36, 1), visibility 0s linear .35s;
+    transition: opacity var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out), visibility 0s linear var(--dur-base);
   }
 
   /* ponte invisível entre o menu e o painel: o mouse não "cai" no espaço entre os dois */
@@ -94,7 +94,7 @@
 .proj-menu-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: .9rem;
+  gap: var(--space-4);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -103,7 +103,7 @@
 .proj-menu-card {
   display: block;
   padding: 0;
-  border-radius: 14px;
+  border-radius: var(--radius-md);
   background: none !important;
   color: var(--pm-ink) !important;
   text-decoration: none;
@@ -114,26 +114,26 @@
   width: 100%;
   height: auto;
   aspect-ratio: 3 / 2;
-  border-radius: 14px;
+  border-radius: var(--radius-md);
   object-fit: cover;
-  background: #ece9e2;
-  transition: transform .45s cubic-bezier(.22, 1, .36, 1);
+  background: var(--paper);
+  transition: transform var(--dur-base) var(--ease-out);
 }
 
 .proj-menu-card strong {
   display: block;
-  margin: .85rem .2rem .25rem;
-  font-size: 1.02rem;
-  font-weight: 600;
-  letter-spacing: -.01em;
+  margin: var(--space-3) var(--space-1) var(--space-1);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-snug);
 }
 
 .proj-menu-card span {
   display: block;
-  margin: 0 .2rem;
+  margin: 0 var(--space-1);
   color: var(--pm-soft);
-  font-size: .85rem;
-  line-height: 1.4;
+  font-size: var(--fs-small);
+  line-height: var(--lh-snug);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -155,8 +155,8 @@
 .proj-menu-foot {
   display: flex;
   justify-content: flex-end;
-  margin-top: 1.1rem;
-  padding: .9rem .2rem;
+  margin-top: var(--space-4);
+  padding: var(--space-4) var(--space-1);
   border-top: 1px solid var(--pm-line);
 }
 
@@ -164,7 +164,7 @@
   padding: 0 !important;
   background: none !important;
   color: var(--pm-ink) !important;
-  font-size: .9rem;
+  font-size: var(--fs-small);
   text-decoration: underline;
   text-underline-offset: 4px;
 }
@@ -182,7 +182,7 @@
   display: block;
   gap: 0;
   padding: 0;
-  border-radius: 14px;
+  border-radius: var(--radius-md);
   font-size: inherit;
   white-space: normal;
 }
@@ -198,38 +198,38 @@
 }
 
 /* ---------- ajustes: painel mais compacto e hover sem sublinhado ---------- */
-@media (min-width: 861px) {
+@media (min-width: 1024px) {
   .proj-menu {
     width: min(56rem, calc(100vw - 2rem));
-    padding: .7rem .7rem 0;
-    border-radius: 20px;
+    padding: var(--space-3) var(--space-3) 0;
+    border-radius: var(--radius-xl);
   }
 }
 
 .proj-menu-grid {
-  gap: .35rem;
+  gap: var(--space-1);
 }
 
 .nav-links .proj-menu-card {
-  padding: .45rem .45rem .7rem;
-  border-radius: 14px;
-  transition: background-color .25s ease;
+  padding: var(--space-2) var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  transition: background-color var(--dur-base) var(--ease-out);
 }
 
 .proj-menu-card img {
   aspect-ratio: 16 / 10;
-  border-radius: 10px;
-  transition: filter .3s ease;
+  border-radius: var(--radius-sm);
+  transition: filter var(--dur-base) var(--ease-out);
 }
 
 .proj-menu-card strong {
-  margin: .65rem .15rem .15rem;
-  font-size: .92rem;
+  margin: var(--space-3) .15rem .15rem;
+  font-size: var(--fs-small);
 }
 
 .proj-menu-card span {
   margin: 0 .15rem;
-  font-size: .78rem;
+  font-size: var(--fs-label);
 }
 
 /* hover: o card ganha um fundo suave, sem sublinhado nem movimento */
@@ -244,36 +244,36 @@
   }
 
   .nav-links .proj-menu-card:hover {
-    background-color: #f2f0ea !important;
+    background-color: var(--paper) !important;
   }
 }
 
 /* "Ver todos os projetos": seta que anda no hover */
 .proj-menu-foot {
-  margin-top: .45rem;
-  padding: .75rem .6rem .85rem;
+  margin-top: var(--space-2);
+  padding: var(--space-3) var(--space-2) var(--space-3);
 }
 
 .nav-links .proj-menu-foot a {
   display: inline-flex;
   align-items: center;
-  gap: .5rem;
-  padding: .45rem .75rem !important;
-  border-radius: 999px;
-  font-size: .85rem;
-  font-weight: 500;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3) !important;
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-medium);
   text-decoration: none;
-  transition: background-color .25s ease;
+  transition: background-color var(--dur-base) var(--ease-out);
 }
 
 .nav-links .proj-menu-foot a::after {
   content: "→";
-  transition: transform .3s cubic-bezier(.22, 1, .36, 1);
+  transition: transform var(--dur-base) var(--ease-out);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .nav-links .proj-menu-foot a:hover {
-    background-color: #f2f0ea !important;
+    background-color: var(--paper) !important;
   }
 
   .nav-links .proj-menu-foot a:hover::after {

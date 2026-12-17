@@ -92,7 +92,7 @@ function splitWords(gsap, SplitText, element, vars = {}) {
   mm.add('(prefers-reduced-motion: no-preference)', () => {
     try {
       window.clearTimeout(window.__caseMotionFallback);
-      const mobile = window.matchMedia('(max-width: 760px)').matches;
+      const mobile = window.matchMedia('(max-width: 767px)').matches;
       const handled = new Set();
 
       intro(gsap, SplitText, mobile);
@@ -325,7 +325,7 @@ function galleries(gsap, ScrollTrigger, mobile) {
 
 // No celular o vídeo 4:5 só carrega e toca quando aparece; no desktop toca o 8:5.
 (function () {
-  var mq = window.matchMedia("(max-width: 760px)");
+  var mq = window.matchMedia("(max-width: 767px)");
   var calmo = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   document.querySelectorAll(".bc-board-video").forEach(function (fig) {
     var d = fig.querySelector(".bc-board-d"), m = fig.querySelector(".bc-board-m");

@@ -47,7 +47,7 @@ export function initHomeMotion() {
   mm.add(
     {
       motion: '(prefers-reduced-motion: no-preference)',
-      desktop: '(min-width: 761px)',
+      desktop: '(min-width: 768px)',
     },
     (context) => {
       const { motion, desktop } = context.conditions;

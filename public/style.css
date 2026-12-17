@@ -1,5 +1,5 @@
 /* ============================================================
-   JOÃO ALBERTO — HOME
+   JOÃO ALBERTO · HOME
    Estilos globais, componentes, seções e responsividade
    ============================================================ */
 
@@ -11,33 +11,11 @@
 
 :root {
   color-scheme: dark;
-  --ink: #0f0f0f;
-  --paper: #f2f0eb;
-  --bg: var(--ink);
-  --fg: var(--paper);
-  --muted: rgba(242,240,235,.5);
-  --soft: rgba(242,240,235,.72);
-  --line: rgba(242,240,235,.14);
-  --chip: rgba(242,240,235,.07);
-  --glass: rgba(15,15,15,.92);
-  --font-sans: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
-  --font-mono: "DM Mono", "JetBrains Mono", monospace;
-  --r: 10px;
-  /* raio padrão (referência) */
-  --pad: clamp(1.25rem, 4vw, 4rem);
-  /* espaço entre o limite de uma seção e o conteúdo */
-  --sec-y: clamp(5rem, 12vw, 9rem);
 }
 
 /* Cada seção tem a própria cor, fixa: nada muda na página enquanto se rola. */
 [data-theme="light"] {
   color-scheme: light;
-  --bg: var(--paper);
-  --fg: #121212;
-  --muted: rgba(18,18,18,.48);
-  --soft: rgba(18,18,18,.7);
-  --line: rgba(18,18,18,.14);
-  --chip: rgba(18,18,18,.06);
   background: var(--bg);
   color: var(--fg);
 }
@@ -59,7 +37,7 @@ body {
   background: var(--bg);
   color: var(--fg);
   font-family: var(--font-sans);
-  font-weight: 400;
+  font-weight: var(--fw-regular);
   min-width: 320px;
 }
 
@@ -80,8 +58,8 @@ body::before {
 
 .mono {
   font-family: var(--font-mono);
-  font-size: .68rem;
-  letter-spacing: .14em;
+  font-size: var(--fs-label);
+  letter-spacing: var(--ls-label);
   text-transform: uppercase;
 }
 
@@ -99,14 +77,14 @@ body::before {
   top: .75rem;
   left: .75rem;
   z-index: 100;
-  padding: .75rem 1rem;
-  border-radius: 8px;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-sm);
   background: var(--fg);
   color: var(--bg);
-  font-weight: 600;
+  font-weight: var(--fw-semibold);
   text-decoration: none;
   transform: translateY(calc(-100% - 1rem));
-  transition: transform .2s ease;
+  transition: transform var(--dur-fast) var(--ease-out);
 }
 
 .skip-link:focus {
@@ -233,26 +211,26 @@ main, .site-nav {
 
 /* sobre seção clara: só a HUD troca de cor, sem recalcular a página inteira */
 .hud.on-light {
-  --muted: rgba(18,18,18,.48);
+  --muted: color-mix(in oklch, var(--ink-2) 60%, transparent);
 }
 
 .hud-corner {
   position: fixed;
   display: flex;
   flex-direction: column;
-  gap: .3rem;
-  font-size: .6rem;
+  gap: var(--space-1);
+  font-size: var(--fs-label);
   color: var(--muted);
-  transition: color .3s ease;
+  transition: color var(--dur-base) var(--ease-out);
 }
 
 .hud-bl {
-  left: var(--pad);
+  left: var(--gutter);
   bottom: 1.4rem;
 }
 
 .hud-br {
-  right: var(--pad);
+  right: var(--gutter);
   bottom: 1.4rem;
   text-align: right;
 }
@@ -265,9 +243,9 @@ main, .site-nav {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: .45rem;
+  gap: var(--space-2);
   color: var(--muted);
-  transition: color .3s ease;
+  transition: color var(--dur-base) var(--ease-out);
 }
 
 .hud-deg i {
@@ -277,7 +255,7 @@ main, .site-nav {
   background: linear-gradient(to bottom, var(--muted), transparent);
 }
 
-@media (max-width: 760px) {
+@media (max-width: 767px) {
   .hud-bl, .hud-br {
     display: none;
   }
@@ -298,47 +276,47 @@ main, .site-nav {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1.2rem;
-  padding: 1.2rem var(--pad);
+  gap: var(--space-5);
+  padding: var(--space-5) var(--gutter);
   border: 1px solid transparent;
   border-radius: 0;
-  transition: max-width .55s cubic-bezier(.22,1,.36,1), top .55s cubic-bezier(.22,1,.36,1), padding .55s cubic-bezier(.22,1,.36,1), border-radius .55s cubic-bezier(.22,1,.36,1), background-color .45s ease, border-color .45s ease;
+  transition: max-width var(--dur-slow) var(--ease-out), top var(--dur-slow) var(--ease-out), padding var(--dur-slow) var(--ease-out), border-radius var(--dur-slow) var(--ease-out), background-color var(--dur-base) var(--ease-out), border-color var(--dur-base) var(--ease-out);
 }
 
 .site-nav.scrolled {
   top: 1rem;
   max-width: min(96%, 56rem);
-  padding: .8rem .6rem .8rem 1.25rem;
-  border-radius: 14px;
+  padding: var(--space-3) var(--space-2) var(--space-3) var(--space-5);
+  border-radius: var(--radius-md);
   background: var(--glass);
   border-color: var(--line);
 }
 
 /* telas um pouco acima do menu de celular: na cápsula rolada, itens mais juntos para caber tudo */
-@media (min-width: 861px) and (max-width: 1000px) {
+@media (min-width: 1024px) and (max-width: 1279px) {
   .site-nav.scrolled .nav-links {
-    gap: .4rem;
+    gap: var(--space-2);
   }
 
   .site-nav.scrolled .nav-links > li > a {
-    padding-inline: .75rem;
+    padding-inline: var(--space-3);
   }
 }
 
 .nav-logo {
-  font-weight: 700;
-  font-size: 1.4rem;
-  letter-spacing: -.02em;
+  font-weight: var(--fw-semibold);
+  font-size: var(--fs-h3);
+  letter-spacing: var(--ls-heading);
   color: var(--fg);
   text-decoration: none;
   white-space: nowrap;
-  transition: color .9s ease;
+  transition: color var(--dur-slow) var(--ease-out);
 }
 
 .nav-menu {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: var(--space-4);
 }
 
 /* menu suspenso de Projetos: escondido até o nav-projects.css (carregado sem bloquear)
@@ -349,22 +327,22 @@ main, .site-nav {
 
 .nav-links {
   display: flex;
-  gap: .65rem;
+  gap: var(--space-3);
   list-style: none;
 }
 
 .nav-links a {
   display: inline-flex;
   align-items: center;
-  gap: .4rem;
+  gap: var(--space-2);
   color: var(--soft);
   text-decoration: none;
-  font-size: .9rem;
-  font-weight: 400;
-  padding: .6rem .9rem;
+  font-size: var(--fs-small);
+  font-weight: var(--fw-regular);
+  padding: var(--space-2) var(--space-4);
   background: var(--chip);
-  border-radius: var(--r);
-  transition: color .25s ease, background-color .25s ease;
+  border-radius: var(--radius-md);
+  transition: color var(--dur-base) var(--ease-out), background-color var(--dur-base) var(--ease-out);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -386,26 +364,26 @@ main, .site-nav {
 .nav-cta {
   display: inline-flex;
   align-items: center;
-  gap: .5rem;
-  font-size: .9rem;
-  font-weight: 600;
-  letter-spacing: .04em;
+  gap: var(--space-2);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-label);
   color: var(--bg);
   background: var(--fg);
   border: 1px solid var(--fg);
   text-decoration: none;
-  padding: .55rem 1.05rem;
-  border-radius: var(--r);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-md);
   white-space: nowrap;
-  transition: background-color .3s ease, color .3s ease, border-color .3s ease, transform .3s cubic-bezier(.22,1,.36,1);
+  transition: background-color var(--dur-base) var(--ease-out), color var(--dur-base) var(--ease-out), border-color var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out);
 }
 
 .nav-cta i {
-  font-size: .7rem;
+  font-size: var(--fs-label);
   line-height: 0;
   display: inline-flex;
   align-items: center;
-  transition: transform .3s ease;
+  transition: transform var(--dur-base) var(--ease-out);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -425,8 +403,8 @@ main, .site-nav {
   border: 0;
   cursor: pointer;
   flex-direction: column;
-  gap: 6px;
-  padding: .5rem;
+  gap: var(--space-2);
+  padding: var(--space-2);
   position: relative;
   z-index: 12;
 }
@@ -435,7 +413,7 @@ main, .site-nav {
   width: 24px;
   height: 1.5px;
   background: var(--fg);
-  transition: transform .3s ease;
+  transition: transform var(--dur-base) var(--ease-out);
 }
 
 .nav-mobile-toggle.open span:nth-child(1) {
@@ -448,7 +426,7 @@ main, .site-nav {
 
 /* --- menu mobile: overlay sólido, sem truques de z negativo --- */
 
-@media (max-width: 860px) {
+@media (max-width: 1023px) {
   .nav-mobile-toggle {
     display: flex;
   }
@@ -460,12 +438,12 @@ main, .site-nav {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 2.6rem;
+    gap: var(--space-10);
     background: var(--bg);
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
-    transition: opacity .35s ease, visibility .35s ease, background-color .9s ease;
+    transition: opacity var(--dur-base) var(--ease-out), visibility var(--dur-base) var(--ease-out), background-color var(--dur-slow) var(--ease-out);
   }
 
   .nav-menu.open {
@@ -477,17 +455,17 @@ main, .site-nav {
   .nav-links {
     flex-direction: column;
     align-items: center;
-    gap: 1rem;
+    gap: var(--space-4);
   }
 
   .nav-links a {
-    font-size: 1.05rem;
-    padding: .7rem 1.3rem;
+    font-size: var(--fs-body);
+    padding: var(--space-3) var(--space-5);
   }
 
   .nav-cta {
-    font-size: .9rem;
-    padding: .8rem 1.5rem;
+    font-size: var(--fs-small);
+    padding: var(--space-3) var(--space-6);
   }
 }
 
@@ -497,24 +475,24 @@ main, .site-nav {
   display: inline-flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1.2rem;
+  gap: var(--space-5);
   min-height: 54px;
   background: var(--fg);
   border: 1px solid var(--fg);
-  border-radius: 12px;
-  padding: 4px 4px 4px 1.4rem;
+  border-radius: var(--radius-md);
+  padding: var(--space-1) var(--space-1) var(--space-1) var(--space-6);
   text-decoration: none;
-  transition: background-color .3s ease, border-color .3s ease, transform .35s cubic-bezier(.22,1,.36,1);
+  transition: background-color var(--dur-base) var(--ease-out), border-color var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out);
 }
 
 .btn span {
   color: var(--bg);
-  font-size: .82rem;
-  font-weight: 600;
-  letter-spacing: .05em;
+  font-size: var(--fs-small);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-label);
   text-transform: uppercase;
   white-space: nowrap;
-  transition: color .3s ease;
+  transition: color var(--dur-base) var(--ease-out);
 }
 
 .btn i {
@@ -525,9 +503,9 @@ main, .site-nav {
   place-items: center;
   background: var(--bg);
   color: var(--fg);
-  border-radius: 8px;
-  font-size: .9rem;
-  transition: transform .35s cubic-bezier(.22,1,.36,1), background-color .3s ease, color .3s ease;
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-small);
+  transition: transform var(--dur-base) var(--ease-out), background-color var(--dur-base) var(--ease-out), color var(--dur-base) var(--ease-out);
 }
 
 /* hover: inversão total, sem movimento */
@@ -572,25 +550,25 @@ main, .site-nav {
   height: 54px;
   padding: 0;
   border: 0;
-  border-radius: 12px;
+  border-radius: var(--radius-md);
   font-family: var(--font-sans);
-  font-size: .82rem;
-  font-weight: 600;
-  letter-spacing: .05em;
+  font-size: var(--fs-small);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-label);
   text-transform: uppercase;
   color: var(--fg);
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
-  transition: transform .25s cubic-bezier(.22,1,.36,1);
+  transition: transform var(--dur-base) var(--ease-out);
 }
 
 .btn-reveal .rv-txt {
   position: relative;
   z-index: 1;
-  margin-left: 60px;
+  margin-left: var(--space-16);
   /* seta inicial + respiro */
-  transition: color .35s ease, transform .45s cubic-bezier(.65,0,.076,1);
+  transition: color var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out);
 }
 
 .btn-reveal::before {
@@ -601,9 +579,9 @@ main, .site-nav {
   z-index: 0;
   width: 44px;
   height: 44px;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   background: var(--fg);
-  transition: left .45s cubic-bezier(.65,0,.076,1), top .45s cubic-bezier(.65,0,.076,1), width .45s cubic-bezier(.65,0,.076,1), height .45s cubic-bezier(.65,0,.076,1), border-radius .45s cubic-bezier(.65,0,.076,1);
+  transition: left var(--dur-base) var(--ease-out), top var(--dur-base) var(--ease-out), width var(--dur-base) var(--ease-out), height var(--dur-base) var(--ease-out), border-radius var(--dur-base) var(--ease-out);
 }
 
 .btn-reveal::after {
@@ -619,7 +597,7 @@ main, .site-nav {
   background-color: currentColor;
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 512'%3E%3Cpath d='M310.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L242.7 256 73.4 86.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l192 192z'/%3E%3C/svg%3E") center / .72rem .72rem no-repeat;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 512'%3E%3Cpath d='M310.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L242.7 256 73.4 86.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l192 192z'/%3E%3C/svg%3E") center / .72rem .72rem no-repeat;
-  transition: left .45s cubic-bezier(.65,0,.076,1);
+  transition: left var(--dur-base) var(--ease-out);
 }
 
 .btn-reveal:is(:focus-visible) .rv-txt {
@@ -641,7 +619,7 @@ main, .site-nav {
   top: 0;
   width: 100%;
   height: 100%;
-  border-radius: 12px;
+  border-radius: var(--radius-md);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -650,7 +628,7 @@ main, .site-nav {
     top: 0;
     width: 100%;
     height: 100%;
-    border-radius: 12px;
+    border-radius: var(--radius-md);
   }
 }
 
@@ -668,10 +646,10 @@ main, .site-nav {
   transform: scale(.97);
 }
 
-/* ============ BOTÃO "VER TODOS" (sweep — caixa preenche) ============ */
+/* ============ BOTÃO "VER TODOS" (sweep · caixa preenche) ============ */
 
 .projects-more {
-  margin-top: 5.5rem;
+  margin-top: var(--space-24);
   display: flex;
   justify-content: center;
 }
@@ -682,11 +660,11 @@ main, .site-nav {
   display: inline-flex;
   align-items: center;
   min-height: 54px;
-  padding: 4px 62px 4px 1.4rem;
+  padding: var(--space-1) var(--space-16) var(--space-1) var(--space-6);
   /* espaço à direita p/ a caixa */
   background: var(--fg);
   border: 1px solid var(--fg);
-  border-radius: 12px;
+  border-radius: var(--radius-md);
   text-decoration: none;
   cursor: pointer;
 }
@@ -695,9 +673,9 @@ main, .site-nav {
   position: relative;
   z-index: 1;
   color: var(--bg);
-  font-size: .82rem;
-  font-weight: 600;
-  letter-spacing: .05em;
+  font-size: var(--fs-small);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-label);
   text-transform: uppercase;
   white-space: nowrap;
 }
@@ -714,13 +692,13 @@ main, .site-nav {
   place-items: center;
   background: var(--bg);
   color: var(--fg);
-  border-radius: 8px;
-  transition: width .4s cubic-bezier(.22,1,.36,1);
+  border-radius: var(--radius-sm);
+  transition: width var(--dur-base) var(--ease-out);
 }
 
 .btn-sweep .sweep-ic i {
-  font-size: .9rem;
-  transition: transform .35s ease;
+  font-size: var(--fs-small);
+  transition: transform var(--dur-base) var(--ease-out);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -740,28 +718,28 @@ main, .site-nav {
 /* ============ SEÇÕES ============ */
 
 section {
-  padding-inline: max(var(--pad), calc((100vw - 72rem) / 2));
+  padding-inline: max(var(--gutter), calc((100vw - var(--container)) / 2));
 }
 
 .sec-head {
   display: flex;
   align-items: center;
-  gap: .8rem;
+  gap: var(--space-3);
   color: var(--muted);
-  padding-top: 9rem;
-  margin-bottom: 3.2rem;
-  transition: color .9s ease;
+  padding-top: var(--space-page-top);
+  margin-bottom: var(--space-12);
+  transition: color var(--dur-slow) var(--ease-out);
 }
 
 h1, h2 {
-  letter-spacing: -.035em;
+  letter-spacing: var(--ls-display);
 }
 
 /* ============ HERO ============ */
 
 .hero {
   min-height: 100svh;
-  padding-top: 5rem;
+  padding-top: var(--space-20);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -769,10 +747,10 @@ h1, h2 {
 }
 
 .hero-title {
-  font-weight: 600;
+  font-weight: var(--fw-semibold);
   /* acompanha a largura e a altura da tela: cresce em monitores grandes sem colar no topo em telas baixas */
-  font-size: clamp(3.2rem, min(7.4vw, 14vh), 8rem);
-  line-height: .98;
+  font-size: var(--fs-display);
+  line-height: var(--lh-display);
 }
 
 .hero-title .line {
@@ -787,28 +765,28 @@ h1, h2 {
   font-style: normal;
 }
 
-/* perfil no hero — foto no mesmo padrão da página de links */
+/* perfil no hero · foto no mesmo padrão da página de links */
 
 .hero-profile {
   display: flex;
   align-items: center;
-  gap: 1.1rem;
-  margin-top: 2rem;
+  gap: var(--space-4);
+  margin-top: var(--space-8);
 }
 
 .hero-avatar {
   width: 64px;
   height: 64px;
-  border-radius: 16px;
+  border-radius: var(--radius-lg);
   object-fit: cover;
   border: 1px solid var(--line);
-  transition: border-color .9s ease;
+  transition: border-color var(--dur-slow) var(--ease-out);
 }
 
 .hero-profile .mono {
   color: var(--soft);
-  font-size: .74rem;
-  transition: color .9s ease;
+  font-size: var(--fs-label);
+  transition: color var(--dur-slow) var(--ease-out);
 }
 
 .hero-cta {
@@ -818,8 +796,8 @@ h1, h2 {
   /* Sobre mim */
   display: flex;
   align-items: center;
-  gap: 2rem;
-  margin-top: 2.8rem;
+  gap: var(--space-8);
+  margin-top: var(--space-12);
   flex-wrap: wrap;
 }
 
@@ -827,36 +805,36 @@ h1, h2 {
 
 .about {
   min-height: 100svh;
-  padding-bottom: 9rem;
+  padding-bottom: var(--space-page-top);
 }
 
 .about-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
-  gap: clamp(3rem, 6vw, 6rem);
+  gap: var(--space-section-sm);
   align-items: start;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1023px) {
   .about-grid {
     grid-template-columns: 1fr;
   }
 }
 
 .about-copy h2 {
-  font-weight: 600;
-  font-size: clamp(2.4rem, 5vw, 4.2rem);
-  line-height: 1.02;
-  margin-bottom: 2rem;
+  font-weight: var(--fw-semibold);
+  font-size: var(--fs-h2);
+  line-height: var(--lh-heading);
+  margin-bottom: var(--space-8);
 }
 
 .about-copy p {
   color: var(--soft);
-  line-height: 1.75;
-  margin-bottom: 1.1rem;
+  line-height: var(--lh-body);
+  margin-bottom: var(--space-4);
   max-width: 46ch;
-  font-size: 1.02rem;
-  transition: color .9s ease;
+  font-size: var(--fs-body);
+  transition: color var(--dur-slow) var(--ease-out);
 }
 
 .stack {
@@ -866,10 +844,10 @@ h1, h2 {
 .stack li {
   display: flex;
   justify-content: space-between;
-  gap: 1.5rem;
-  padding: 1rem 0;
+  gap: var(--space-6);
+  padding: var(--space-4) 0;
   border-bottom: 1px solid var(--line);
-  transition: border-color .9s ease, padding-left .3s ease;
+  transition: border-color var(--dur-slow) var(--ease-out), padding-left var(--dur-base) var(--ease-out);
 }
 
 .stack li:first-child {
@@ -878,34 +856,34 @@ h1, h2 {
 
 @media (hover: hover) and (pointer: fine) {
   .stack li:hover {
-    padding-left: .4rem;
+    padding-left: var(--space-2);
   }
 }
 
 .stack strong {
   color: var(--fg);
-  font-weight: 500;
-  transition: color .9s ease;
+  font-weight: var(--fw-medium);
+  transition: color var(--dur-slow) var(--ease-out);
 }
 
 .stack span {
   color: var(--muted);
   text-align: right;
-  transition: color .9s ease;
+  transition: color var(--dur-slow) var(--ease-out);
 }
 
 /* ============ PROJETOS ============ */
 
 .projects {
   min-height: 100svh;
-  padding-bottom: 10rem;
+  padding-bottom: calc(var(--space-32) + var(--space-8));
 }
 
 .projects-title {
-  font-weight: 600;
-  font-size: clamp(2.4rem, 5vw, 4.2rem);
-  line-height: 1.02;
-  margin-bottom: 3.5rem;
+  font-weight: var(--fw-semibold);
+  font-size: var(--fs-h2);
+  line-height: var(--lh-heading);
+  margin-bottom: var(--space-16);
 }
 
 .proj-list {
@@ -916,32 +894,32 @@ h1, h2 {
   display: grid;
   grid-template-columns: 4rem clamp(11rem, 22vw, 16rem) minmax(0, 1fr) auto;
   align-items: center;
-  gap: 2rem;
-  padding: 1.7rem 0;
+  gap: var(--space-8);
+  padding: var(--space-6) 0;
   border-bottom: 1px solid var(--line);
   text-decoration: none;
   color: var(--fg);
-  transition: padding-left .35s ease, color .9s ease, border-color .9s ease;
+  transition: padding-left var(--dur-base) var(--ease-out), color var(--dur-slow) var(--ease-out), border-color var(--dur-slow) var(--ease-out);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .proj:hover {
-    padding-left: 1rem;
+    padding-left: var(--space-4);
   }
 }
 
 .proj-i {
   color: var(--muted);
-  transition: color .9s ease;
+  transition: color var(--dur-slow) var(--ease-out);
 }
 
 .proj-thumb {
   width: 100%;
   aspect-ratio: 16/10;
   overflow: hidden;
-  border-radius: var(--r);
+  border-radius: var(--radius-md);
   border: 1px solid var(--line);
-  transition: border-color .9s ease;
+  transition: border-color var(--dur-slow) var(--ease-out);
 }
 
 .proj-thumb img {
@@ -949,7 +927,7 @@ h1, h2 {
   height: 100%;
   object-fit: cover;
   transform: scale(1.04);
-  transition: filter .45s ease, transform .45s ease;
+  transition: filter var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -963,16 +941,16 @@ h1, h2 {
 }
 
 .proj-info h3 {
-  font-weight: 600;
-  font-size: clamp(1.4rem, 3vw, 2.2rem);
-  letter-spacing: -.02em;
+  font-weight: var(--fw-semibold);
+  font-size: var(--fs-h3);
+  letter-spacing: var(--ls-heading);
   line-height: 1;
 }
 
 .proj-info p {
   color: var(--muted);
-  margin-top: .5rem;
-  transition: color .9s ease;
+  margin-top: var(--space-2);
+  transition: color var(--dur-slow) var(--ease-out);
 }
 
 .proj-arrow {
@@ -981,10 +959,10 @@ h1, h2 {
   display: grid;
   place-items: center;
   border: 1px solid var(--line);
-  border-radius: var(--r);
-  font-size: .9rem;
+  border-radius: var(--radius-md);
+  font-size: var(--fs-small);
   color: var(--muted);
-  transition: background-color .3s ease, color .3s ease, border-color .3s ease, transform .35s cubic-bezier(.22,1,.36,1);
+  transition: background-color var(--dur-base) var(--ease-out), color var(--dur-base) var(--ease-out), border-color var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -996,17 +974,17 @@ h1, h2 {
   }
 }
 
-@media (max-width: 980px) and (min-width: 761px) {
+@media (max-width: 1023px) and (min-width: 768px) {
   .proj {
     grid-template-columns: 3rem clamp(9rem, 24vw, 12rem) minmax(0, 1fr) auto;
-    gap: 1.25rem;
+    gap: var(--space-5);
   }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 767px) {
   .proj {
     grid-template-columns: minmax(0, 1fr) auto;
-    gap: 1rem;
+    gap: var(--space-4);
   }
 
   .proj-i, .proj-thumb {
@@ -1020,43 +998,43 @@ h1, h2 {
   min-height: 88svh;
   display: flex;
   align-items: center;
-  padding-block: 8rem 6rem;
+  padding-block: var(--space-32) var(--space-24);
 }
 
 .contact-grid {
   width: 100%;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 24rem);
-  gap: clamp(3rem, 7vw, 8rem);
+  gap: var(--space-section-sm);
   align-items: start;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1023px) {
   .contact-grid {
     grid-template-columns: 1fr;
   }
 }
 
 .contact-copy h2 {
-  font-weight: 600;
-  font-size: clamp(2.4rem, 5.5vw, 4.4rem);
-  line-height: 1.06;
-  margin-bottom: 1.6rem;
+  font-weight: var(--fw-semibold);
+  font-size: var(--fs-h2);
+  line-height: var(--lh-heading);
+  margin-bottom: var(--space-6);
   max-width: 16ch;
 }
 
 .contact-copy p {
   color: var(--soft);
-  line-height: 1.7;
-  font-size: 1.05rem;
-  transition: color .9s ease;
+  line-height: var(--lh-body);
+  font-size: var(--fs-body);
+  transition: color var(--dur-slow) var(--ease-out);
 }
 
 .contact-side {
   display: flex;
   flex-direction: column;
-  gap: 1.8rem;
-  padding-top: .5rem;
+  gap: var(--space-8);
+  padding-top: var(--space-2);
 }
 
 .contact-side .btn {
@@ -1066,23 +1044,23 @@ h1, h2 {
 .contact-lines {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: var(--space-4);
 }
 
 .contact-lines a {
   display: flex;
   align-items: center;
-  gap: .7rem;
+  gap: var(--space-3);
   color: var(--soft);
   text-decoration: none;
-  font-size: .98rem;
-  transition: color .25s ease;
+  font-size: var(--fs-small);
+  transition: color var(--dur-base) var(--ease-out);
 }
 
 .contact-lines a i {
-  font-size: 1.05rem;
+  font-size: var(--fs-body);
   color: var(--muted);
-  transition: color .25s ease;
+  transition: color var(--dur-base) var(--ease-out);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -1096,7 +1074,7 @@ h1, h2 {
   border: 0;
   height: 1px;
   background: var(--line);
-  transition: background-color .9s ease;
+  transition: background-color var(--dur-slow) var(--ease-out);
 }
 
 /* Redes sociais do contato: /assets/css/contact-socials.css */
@@ -1110,21 +1088,21 @@ footer {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 2rem;
-  padding-block: 2.8rem;
-  padding-inline: max(var(--pad), calc((100vw - 72rem) / 2));
+  gap: var(--space-8);
+  padding-block: var(--space-12);
+  padding-inline: max(var(--gutter), calc((100vw - var(--container)) / 2));
   background: var(--ink);
-  color: rgba(242,240,235,.85);
+  color: color-mix(in oklch, var(--paper) 85%, transparent);
 }
 
 .footer-info p:first-child {
-  font-size: .95rem;
-  font-weight: 500;
+  font-size: var(--fs-small);
+  font-weight: var(--fw-medium);
 }
 
 .footer-info .mono {
-  color: rgba(242,240,235,.4);
-  margin-top: .4rem;
+  color: color-mix(in oklch, var(--paper) 40%, transparent);
+  margin-top: var(--space-2);
 }
 
 .to-top {
@@ -1132,11 +1110,11 @@ footer {
   height: 48px;
   display: grid;
   place-items: center;
-  border: 1px solid rgba(242,240,235,.2);
-  border-radius: var(--r);
-  color: rgba(242,240,235,.85);
+  border: 1px solid color-mix(in oklch, var(--paper) 20%, transparent);
+  border-radius: var(--radius-md);
+  color: color-mix(in oklch, var(--paper) 85%, transparent);
   text-decoration: none;
-  transition: background-color .3s ease, color .3s ease, transform .3s ease;
+  transition: background-color var(--dur-base) var(--ease-out), color var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -1147,72 +1125,69 @@ footer {
   }
 }
 
-@media (max-width: 600px) {
-  :root {
-    --pad: 1.15rem;
-  }
+@media (max-width: 479px) {
 
   .site-nav {
-    padding-block: 1rem;
+    padding-block: var(--space-4);
   }
 
   .site-nav.scrolled {
     top: .65rem;
     max-width: calc(100% - 1rem);
-    padding: .65rem .55rem .65rem 1rem;
+    padding: var(--space-3) var(--space-2) var(--space-3) var(--space-4);
   }
 
   .nav-logo {
-    font-size: 1.15rem;
+    font-size: var(--fs-lead);
   }
 
   .hero {
     min-height: 100svh;
-    padding-top: 5rem;
-    padding-bottom: 4rem;
+    padding-top: var(--space-20);
+    padding-bottom: var(--space-16);
   }
 
   .hero-title {
-    font-size: clamp(3rem, 17vw, 5.2rem);
+    font-size: var(--fs-display);
   }
 
   .hero-profile {
-    margin-top: 1.6rem;
+    margin-top: var(--space-6);
   }
 
   .hero-avatar {
     width: 56px;
     height: 56px;
-    border-radius: 14px;
+    border-radius: var(--radius-md);
   }
 
   .hero-cta {
     align-items: flex-start;
-    gap: .65rem;
-    margin-top: 2.2rem;
+    gap: var(--space-3);
+    margin-top: var(--space-8);
   }
 
   .sec-head {
-    padding-top: 7rem;
-    margin-bottom: 2.5rem;
+    padding-top: var(--space-32);
+    margin-bottom: var(--space-10);
   }
 
   .about, .projects {
-    padding-bottom: 7rem;
+    padding-bottom: var(--space-32);
   }
 
   .stack li {
     flex-direction: column;
-    gap: .55rem;
+    gap: var(--space-2);
   }
 
   .stack span {
     text-align: left;
-    line-height: 1.55;
+    line-height: var(--lh-body);
   }
 
   .projects-more {
-    margin-top: 3.5rem;
+    margin-top: var(--space-16);
   }
 
   .btn-sweep {
@@ -1221,11 +1196,11 @@ footer {
 
   .contact {
     min-height: auto;
-    padding-block: 7rem 5rem;
+    padding-block: var(--space-32) var(--space-20);
   }
 
   .contact-grid {
-    gap: 2.5rem;
+    gap: var(--space-10);
   }
 
   .contact-copy p br {
@@ -1234,16 +1209,16 @@ footer {
 
   footer {
     align-items: flex-end;
-    padding-block: 2.2rem;
+    padding-block: var(--space-8);
   }
 
   .footer-info p:first-child {
     max-width: 22ch;
-    line-height: 1.45;
+    line-height: var(--lh-body);
   }
 }
 
-@media (max-width: 420px) {
+@media (max-width: 479px) {
   .hero-cta {
     width: 100%;
     flex-direction: column;
@@ -1265,34 +1240,34 @@ footer {
 
 /* ============ HOME · REFINAMENTO MOBILE V2 ============
    Ajustes exclusivos para celular. O desktop permanece intacto. */
-@media (max-width: 760px) {
+@media (max-width: 767px) {
   .hero {
     min-height: 88svh;
     justify-content: flex-start;
-    padding-top: clamp(7.25rem, 14svh, 8.5rem);
-    padding-bottom: clamp(2.5rem, 5svh, 3.5rem);
+    padding-top: clamp(var(--space-24), 14svh, var(--space-32));
+    padding-bottom: clamp(var(--space-10), 5svh, var(--space-12));
   }
 
   .hero-title {
     max-width: 5.8ch;
-    font-size: clamp(3.65rem, 18.5vw, 5.15rem);
-    line-height: .93;
+    font-size: var(--fs-display);
+    line-height: var(--lh-display);
   }
 
   .hero-profile {
-    gap: .9rem;
-    margin-top: 1.45rem;
+    gap: var(--space-4);
+    margin-top: var(--space-6);
   }
 
   .hero-avatar {
     width: 54px;
     height: 54px;
-    border-radius: 13px;
+    border-radius: var(--radius-md);
   }
 
   .hero-profile .mono {
-    font-size: .69rem;
-    letter-spacing: .13em;
+    font-size: var(--fs-label);
+    letter-spacing: var(--ls-label);
   }
 
   .hero-cta {
@@ -1300,8 +1275,8 @@ footer {
     flex-direction: column;
     flex-wrap: nowrap;
     align-items: flex-start;
-    gap: .7rem;
-    margin-top: 1.65rem;
+    gap: var(--space-3);
+    margin-top: var(--space-6);
   }
 
   .hero-cta .btn,
@@ -1312,11 +1287,11 @@ footer {
 
   .hero-cta .btn span,
   .hero-cta .btn-reveal {
-    font-size: .76rem;
+    font-size: var(--fs-label);
   }
 
   .hero-cta .btn-reveal .rv-txt {
-    margin-left: 56px;
+    margin-left: var(--space-16);
   }
 
   .about,
@@ -1326,56 +1301,56 @@ footer {
 
   .about {
     /* Reserva um espaço depois das competências. */
-    padding-bottom: 11.5rem;
+    padding-bottom: calc(var(--space-32) + var(--space-12) + var(--space-2));
   }
 
   .projects {
-    padding-bottom: 6.5rem;
+    padding-bottom: var(--space-24);
   }
 
   .sec-head {
-    padding-top: 5.75rem;
-    margin-bottom: 2.25rem;
+    padding-top: var(--space-24);
+    margin-bottom: var(--space-10);
   }
 
   .about-grid {
-    gap: 2.25rem;
+    gap: var(--space-10);
   }
 
   .about-copy h2 {
-    font-size: clamp(2.35rem, 10vw, 3rem);
-    line-height: 1.01;
-    margin-bottom: 1.65rem;
+    font-size: var(--fs-h2);
+    line-height: var(--lh-display);
+    margin-bottom: var(--space-6);
   }
 
   .about-copy p {
     max-width: none;
-    font-size: 1rem;
-    line-height: 1.68;
-    margin-bottom: 1.25rem;
+    font-size: var(--fs-body);
+    line-height: var(--lh-body);
+    margin-bottom: var(--space-5);
   }
 
   .stack li {
-    padding-block: .95rem;
+    padding-block: var(--space-4);
   }
 
   .projects-title {
     max-width: 9ch;
-    font-size: clamp(2.45rem, 10vw, 3rem);
-    margin-bottom: 2.6rem;
+    font-size: var(--fs-h1);
+    margin-bottom: var(--space-10);
   }
 
   .proj {
-    padding-block: 1.55rem;
+    padding-block: var(--space-6);
   }
 
   .proj-info h3 {
-    font-size: clamp(1.55rem, 7vw, 1.85rem);
+    font-size: var(--fs-h3);
   }
 
   .proj-info p {
-    font-size: .62rem;
-    line-height: 1.55;
+    font-size: var(--fs-label);
+    line-height: var(--lh-body);
   }
 
   .proj-arrow {
@@ -1384,42 +1359,42 @@ footer {
   }
 
   .projects-more {
-    margin-top: 3.25rem;
+    margin-top: var(--space-12);
   }
 
   .contact {
     min-height: auto;
     align-items: flex-start;
-    padding-top: 5.75rem;
-    padding-bottom: 4.5rem;
+    padding-top: var(--space-24);
+    padding-bottom: var(--space-20);
   }
 
   .contact-grid {
-    gap: 2rem;
+    gap: var(--space-8);
   }
 
   .contact-copy h2 {
     max-width: 13ch;
-    font-size: clamp(2.15rem, 9.4vw, 2.7rem);
-    line-height: 1.02;
-    margin-bottom: 1.35rem;
+    font-size: var(--fs-h2);
+    line-height: var(--lh-heading);
+    margin-bottom: var(--space-5);
   }
 
   .contact-copy p {
     max-width: 29ch;
-    font-size: 1rem;
-    line-height: 1.65;
+    font-size: var(--fs-body);
+    line-height: var(--lh-body);
   }
 
   /* O <br> havia sido ocultado no mobile e juntava “conversão.Cada”. */
   .contact-copy p br {
     display: block;
     content: "";
-    margin-bottom: .3rem;
+    margin-bottom: var(--space-1);
   }
 
   .contact-side {
-    gap: 1.45rem;
+    gap: var(--space-6);
     padding-top: 0;
   }
 
@@ -1429,7 +1404,7 @@ footer {
   }
 
   .contact-lines {
-    gap: .9rem;
+    gap: var(--space-4);
   }
 
   .contact-divider {
@@ -1437,14 +1412,14 @@ footer {
   }
 }
 
-@media (max-width: 380px) {
+@media (max-width: 479px) {
   .hero {
     min-height: 92svh;
-    padding-top: 6.75rem;
+    padding-top: var(--space-24);
   }
 
   .hero-title {
-    font-size: clamp(3.3rem, 18.5vw, 4.15rem);
+    font-size: var(--fs-display);
   }
 
   .hero-cta .btn,
@@ -1453,7 +1428,7 @@ footer {
   }
 
   .contact-copy h2 {
-    font-size: 2.05rem;
+    font-size: var(--fs-h2);
   }
 }
 
@@ -1473,9 +1448,9 @@ footer {
 .nav-logo { position: relative; }
 .nav-logo::after { content: ""; position: absolute; inset: -12px -8px; }
 
-@media (max-width: 760px) {
-  .mono { font-size: .72rem; }
-  .proj-info p { font-size: .68rem; }
+@media (max-width: 767px) {
+  .mono { font-size: var(--fs-label); }
+  .proj-info p { font-size: var(--fs-label); }
 }
 
 /* ============ ANIMAÇÕES DE ROLAGEM (assets/js/home-motion.js) ============ */
@@ -1515,7 +1490,7 @@ footer {
   height: 1px;
   background: var(--line);
   transform-origin: 0% 50%;
-  transition: background-color .9s ease;
+  transition: background-color var(--dur-slow) var(--ease-out);
 }
 
 /* parallax das miniaturas: --py é animado pelo GSAP; "translate" é separado
@@ -1538,20 +1513,20 @@ footer {
   width: 1.9rem;
   height: 1.9rem;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   background: var(--chip);
   color: var(--fg);
-  font-size: .72rem;
+  font-size: var(--fs-label);
   letter-spacing: 0;
   overflow: hidden;
-  transition: color .9s ease, background-color .9s ease, border-color .9s ease;
+  transition: color var(--dur-slow) var(--ease-out), background-color var(--dur-slow) var(--ease-out), border-color var(--dur-slow) var(--ease-out);
 }
 
 /* Sobre → Projetos: sem altura mínima de uma tela e com respiro menor.
    (No celular vale o ajuste de mobile-home.css.) */
 .about {
   min-height: auto;
-  padding-bottom: 2rem;
+  padding-bottom: var(--space-8);
 }
 
 /* ============ HERO · APRESENTAÇÃO ============
@@ -1563,23 +1538,23 @@ footer {
 .hero-intro {
   display: flex;
   flex-direction: column;
-  gap: .5rem;
+  gap: var(--space-2);
   min-width: 0;
 }
 
 .hero-lead {
   max-width: 29rem;
   color: var(--soft);
-  font-size: clamp(.98rem, 1.1vw, 1.08rem);
-  line-height: 1.5;
+  font-size: var(--fs-small);
+  line-height: var(--lh-body);
   text-wrap: balance;
-  transition: color .9s ease;
+  transition: color var(--dur-slow) var(--ease-out);
 }
 
-@media (max-width: 760px) {
+@media (max-width: 767px) {
   .hero-profile {
     flex-direction: column;
-    gap: .85rem;
+    gap: var(--space-3);
     text-align: center;
   }
 
@@ -1589,7 +1564,7 @@ footer {
 
   .hero-lead {
     max-width: 21rem;
-    font-size: .98rem;
+    font-size: var(--fs-body);
   }
 }
 
@@ -1615,7 +1590,7 @@ footer {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
-  transition: opacity .25s ease;
+  transition: opacity var(--dur-base) var(--ease-out);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -1624,7 +1599,7 @@ footer {
   }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 767px) {
   .contact-copy p {
     max-width: 16rem;
   }
@@ -1647,14 +1622,14 @@ footer {
 .build-badge {
   display: inline-flex;
   align-items: center;
-  gap: .55rem;
+  gap: var(--space-2);
   width: fit-content;
-  padding: .45rem .75rem;
+  padding: var(--space-2) var(--space-3);
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--chip);
   color: var(--soft);
-  font-size: .64rem;
+  font-size: var(--fs-label);
   line-height: 1;
   white-space: nowrap;
 }
@@ -1664,7 +1639,7 @@ footer {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #e8b04a;
+  background: var(--caution);
 }
 
 .build-badge i::after {
@@ -1672,7 +1647,7 @@ footer {
   position: absolute;
   inset: -3px;
   border-radius: 50%;
-  border: 1px solid #e8b04a;
+  border: 1px solid var(--caution);
   opacity: 0;
   animation: build-pulse 2s ease-out infinite;
 }
@@ -1687,7 +1662,7 @@ footer {
 }
 
 .proj-info .build-badge {
-  margin-top: .75rem;
+  margin-top: var(--space-3);
 }
 
 /* Projetos → Contato: mesmo ritmo das outras seções (~184px), sem altura mínima
@@ -1695,34 +1670,34 @@ footer {
    (No celular vale o ajuste de mobile-home.css.) */
 .projects {
   min-height: auto;
-  padding-bottom: 4rem;
+  padding-bottom: var(--space-16);
 }
 
 .contact {
   min-height: auto;
   align-items: flex-start;
-  padding-top: 9rem;
+  padding-top: var(--space-page-top);
 }
 
 /* ============ SERVIÇOS (resumo na home) ============ */
 .services {
-  padding-bottom: 9rem;
+  padding-bottom: var(--space-page-top);
 }
 
 .services-title {
-  margin-bottom: 1.2rem;
+  margin-bottom: var(--space-5);
 }
 
 .services-lead {
   max-width: 38rem;
-  margin: 0 0 3rem;
+  margin: 0 0 var(--space-12);
   color: var(--soft);
-  font-size: clamp(1.05rem, 1.6vw, 1.25rem);
-  line-height: 1.5;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
 }
 
 .services-build {
-  margin-top: 7rem;
+  margin-top: var(--space-32);
 }
 
 /* ============ SOBRE: só o texto (a lista de ferramentas foi para "Como eu faço")
@@ -1731,11 +1706,11 @@ footer {
   grid-template-columns: 1fr;
 }
 
-@media (min-width: 901px) {
+@media (min-width: 1024px) {
   .about-copy {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 36rem);
-    column-gap: clamp(3rem, 6vw, 6rem);
+    column-gap: var(--space-section-sm);
     align-items: start;
   }
 
@@ -1756,14 +1731,14 @@ footer {
   width: clamp(7.5rem, 13vw, 11rem);
   height: auto;
   aspect-ratio: 1;
-  margin-top: 2.4rem;
-  border-radius: 22px;
+  margin-top: var(--space-10);
+  border-radius: var(--radius-xl);
   object-fit: cover;
   border: 1px solid var(--line);
-  transition: border-color .9s ease;
+  transition: border-color var(--dur-slow) var(--ease-out);
 }
 
-@media (min-width: 901px) {
+@media (min-width: 1024px) {
   .about-copy h2 {
     grid-row: 1;
   }
@@ -1775,53 +1750,50 @@ footer {
   }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1023px) {
   .about-photo {
     width: 7.5rem;
-    margin: 0 0 2rem;
-    border-radius: 18px;
+    margin: 0 0 var(--space-8);
+    border-radius: var(--radius-lg);
   }
 }
 
 /* "Como eu faço" virou uma seção própria (tema claro): sem a margem de quando ficava dentro dos serviços */
 .services--build .services-build {
   margin-top: 0;
-  padding-top: 9rem;
+  padding-top: var(--space-page-top);
 }
 
 /* ============ ESCALA DE TEXTO: parágrafos maiores (home) ============ */
 :root {
   /* escala de texto corrido do site (cresce com a largura da tela) */
-  --fs-body: clamp(1.0625rem, .95rem + .45vw, 1.1875rem);
-  --fs-lead: clamp(1.15rem, 1rem + .6vw, 1.375rem);
-  --fs-small: clamp(.95rem, .9rem + .2vw, 1.03rem);
 }
 
 .about-copy p,
 .contact-copy p {
   font-size: var(--fs-body);
-  line-height: 1.7;
+  line-height: var(--lh-body);
 }
 
 .hero-lead {
-  font-size: clamp(1.05rem, .95rem + .45vw, 1.25rem);
-  line-height: 1.5;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
 }
 
 .hero-profile .mono {
-  font-size: clamp(.74rem, .7rem + .15vw, .82rem);
+  font-size: var(--fs-label);
 }
 
 /* cargo: linha menor no topo do H1 */
 .hero-role {
   display: block;
-  margin-bottom: clamp(.9rem, 2vh, 1.4rem);
+  margin-bottom: var(--space-5);
   color: var(--soft);
-  font-size: clamp(.74rem, .7rem + .15vw, .82rem);
-  font-weight: 400;
-  line-height: 1.4;
+  font-size: var(--fs-label);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-snug);
   translate: 0 calc(var(--hero-out, 0) * -10rem);
-  transition: color .9s ease;
+  transition: color var(--dur-slow) var(--ease-out);
 }
 
 .services-lead {
@@ -1834,19 +1806,25 @@ footer {
    Serviços), o espaço de baixo cai pela metade, porque os dois se somam sem corte. */
 main .sec-head,
 main > .services--build .services-build {
-  padding-top: var(--sec-y);
+  padding-top: var(--space-section);
 }
 
 main > .about,
 main > .services,
 main > .home-blog {
-  padding-bottom: var(--sec-y);
+  padding-bottom: var(--space-section);
 }
 
 main > .projects {
-  padding-bottom: calc(var(--sec-y) / 2);
+  padding-bottom: calc(var(--space-section) / 2);
 }
 
 main > .contact {
-  padding-block: var(--sec-y);
+  padding-block: var(--space-section);
+}
+
+/* Rótulos longos (ex.: versão em inglês) quebram linha em vez de vazar no celular pequeno. */
+@media (max-width: 479px) {
+  .btn { max-width: 100%; }
+  .btn span { white-space: normal; }
 }

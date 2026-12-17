@@ -13,7 +13,7 @@ const $$ = (selector, context = document) => [...context.querySelectorAll(select
 const root = document.documentElement;
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const isCrawler = /bot|crawl|spider|slurp|facebookexternalhit/i.test(navigator.userAgent);
-const isMobile = window.matchMedia('(max-width: 760px)').matches;
+const isMobile = window.matchMedia('(max-width: 767px)').matches;
 
 const onEnter = (trigger, start = 'top 82%') => ({ trigger, start, once: true });
 

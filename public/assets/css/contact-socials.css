@@ -8,13 +8,13 @@
   flex-wrap: wrap;
   justify-content: flex-start;
   align-items: flex-start;
-  gap: 1.5rem;
+  gap: var(--space-6);
 }
 
 .hub-cta .contact-networks,
 .case-cta .contact-networks {
   justify-content: center;
-  margin-top: 1rem;
+  margin-top: var(--space-4);
 }
 
 .contact-social-item {
@@ -34,16 +34,14 @@
 
   background: var(--chip);
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: var(--radius-md);
 
   color: var(--soft);
   text-decoration: none;
-  font-size: 1.3rem;
+  font-size: var(--fs-lead);
 
   transition:
-    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.3s ease,
-    box-shadow 0.3s ease;
+    transform var(--dur-base) var(--ease-out), border-color var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out);
 }
 
 /* preenchimento que sobe */
@@ -57,7 +55,7 @@
   height: 0;
   background: var(--fg);
 
-  transition: height 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: height var(--dur-base) var(--ease-out);
 }
 
 .contact-social-item a i {
@@ -65,8 +63,7 @@
   z-index: 1;
 
   transition:
-    color 0.3s ease,
-    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    color var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out);
 }
 
 /* tooltip: só existe em dispositivos com mouse (no toque ele ficaria preso) */
@@ -83,7 +80,7 @@
 @media (hover: hover) and (pointer: fine) {
   .contact-networks {
     /* reserva espaço para os tooltips sem mover o conteúdo */
-    padding-bottom: 2.8rem;
+    padding-bottom: var(--space-12);
   }
 
   .contact-social-tooltip {
@@ -93,15 +90,15 @@
     z-index: 5;
 
     display: block;
-    padding: 0.45rem 0.7rem;
+    padding: var(--space-2) var(--space-3);
 
     background: var(--fg);
     color: var(--bg);
-    border-radius: 7px;
+    border-radius: var(--radius-sm);
 
     font-family: var(--font-sans);
-    font-size: 0.75rem;
-    font-weight: 600;
+    font-size: var(--fs-label);
+    font-weight: var(--fw-semibold);
     line-height: 1;
     white-space: nowrap;
 
@@ -111,15 +108,13 @@
     transform: translate(-50%, -0.4rem);
 
     transition:
-      opacity 0.3s ease,
-      visibility 0.25s ease,
-      transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      opacity var(--dur-base) var(--ease-out), visibility var(--dur-base) var(--ease-out), transform var(--dur-slow) var(--ease-out);
   }
 
   .contact-social-item:is(:hover, :has(a:focus-visible)) a {
     border-color: var(--fg);
     transform: translateY(-3px);
-    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.14);
+    box-shadow: var(--shadow-sm);
   }
 
   .contact-social-item:is(:hover, :has(a:focus-visible)) .contact-social-fill {

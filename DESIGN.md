@@ -1,0 +1,145 @@
+---
+name: joaoa.com.br
+source: public/assets/css/tokens.css
+style_guide: /style-guide/
+colors:
+  ink: "oklch(0.168 0 0)"         # #0f0f0f
+  ink-2: "oklch(0.182 0 0)"       # #121212
+  ink-3: "oklch(0.200 0.002 107)" # #161615
+  stone-1: "oklch(0.479 0.008 89)" # #5f5d58
+  stone-2: "oklch(0.641 0.011 88)" # #8f8c85
+  stone-3: "oklch(0.910 0.010 88)" # #e4e1da
+  paper: "oklch(0.955 0.007 89)"  # #f2f0eb
+  paper-2: "oklch(0.967 0.007 89)" # #f6f4ef
+  white: "oklch(1 0 0)"
+  ink-4: "oklch(0.269 0 0)"       # #262626 moldura de celular nos mockups
+  black: "oklch(0 0 0)"           # só sombras e véus
+  illus-stone: "oklch(0.789 0.014 93)"    # #bdbab0 ilustração
+  illus-graphite: "oklch(0.562 0.011 94)" # #77756e ilustração
+  success: "oklch(0.468 0.108 152)"
+  caution: "oklch(0.791 0.134 80)"
+  caution-ink: "oklch(0.508 0.108 73)"
+  error: "oklch(0.500 0.182 30)"
+  roles:
+    dark:  { bg: ink, fg: paper, soft: "fg 72%", muted: "fg 50%", line: "fg 14%", chip: "fg 7%" }
+    light: { bg: paper, fg: ink-2, soft: "fg 70%", muted: "fg 60%", line: "fg 14%", chip: "fg 6%" }
+typography:
+  families: { sans: "Instrument Sans", mono: "DM Mono" }
+  sizes:            # celular 360px -> desktop 1440px
+    display: "51 -> 128px"
+    h1: "40 -> 72px"
+    h2: "36 -> 60px"
+    h3: "20 -> 26px"
+    h4: "18 -> 20px"
+    lead: "18 -> 22px"
+    body: "17 -> 19px"
+    small: "14 -> 15px"
+    label: "12 -> 13px"
+  weights: [400, 500, 600]
+  line_height: { display: 0.95, heading: 1.08, snug: 1.3, body: 1.6 }
+  tracking: { display: "-0.045em", heading: "-0.025em", snug: "-0.01em", label: "0.08em" }
+rounded: { xs: 4px, sm: 8px, md: 12px, lg: 16px, xl: 22px, pill: 999px }
+spacing:
+  scale: [4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80, 96, 128]
+  inline: 8px
+  tight: 12px
+  stack: 16px
+  group: "24 -> 32px"
+  block: "40 -> 64px"
+  section: "80 -> 144px"
+  section-sm: "48 -> 80px"
+  page-top: 144px
+  gutter: "20 -> 64px"
+  pad-card: "20 -> 32px"
+  control-height: 48px
+layout:
+  containers: { text: 680px, narrow: 928px, default: 1152px, wide: 1216px }
+  grid: { desktop: 12, tablet: 8, mobile: 4, gap: group }
+  breakpoints: [480, 768, 1024, 1280, 1536, 1920, 2560]
+shadows:
+  sm: "0 14px 30px / 14%"
+  md: "0 18px 40px / 45%"
+  lg: "0 40px 120px / 35%"
+  hard: "12px 12px 0 / 35%"
+  hard-sm: "8px 8px 0 / 35%"
+motion:
+  ease: "cubic-bezier(0.22, 1, 0.36, 1)"
+  durations: { fast: 180ms, base: 300ms, slow: 600ms }
+  stagger: 50ms
+components: [btn, btn-sweep, link, hub-label, pcard, brief-field, brief-option, site-nav, site-footer]
+---
+
+# DESIGN.md
+
+## Overview
+
+Portfólio de João Alberto, web designer e desenvolvedor front-end. Identidade em preto e off-white: o contraste entre os dois é o destaque, sem cor de marca. Superfícies quietas, tipografia grande nos títulos e um tom quente e discreto nos neutros, vindo do papel.
+
+Os valores vivem só em `public/assets/css/tokens.css`. Este arquivo descreve os mesmos valores para quem for trabalhar no site; a página `/style-guide/` mostra tudo renderizado. Mudou um token, muda este arquivo junto.
+
+## Colors
+
+- Rampa de neutros no matiz 88 (o tom do papel), com croma quase zero nos escuros.
+- O tema escuro é o padrão. Seções e páginas claras usam `data-theme="light"`.
+- Três papéis de texto: `--fg` (primário), `--soft` (secundário) e `--muted` (discreto), todos derivados de `--fg` com `color-mix`. Contraste conferido: no escuro 16,8 / 9,0 / 4,8:1; no claro 16,4 / 6,6 / 4,7:1.
+- `--line` para fios e bordas, `--chip` para superfícies sutis.
+- Status só onde significa algo: `--success`, `--caution` (páginas em obras), `--error` (formulário).
+
+## Typography
+
+- Instrument Sans em tudo. DM Mono só em rótulos curtos, dados e medidas.
+- Nove tamanhos fluidos (360 a 1440px). Nenhum componente define `font-size` fora deles.
+- `--fs-display` é o título de abertura: hero da home, hubs e cases.
+- `--fs-label` só para o que é rótulo; texto corrido nunca fica abaixo de `--fs-small` (14px).
+- Pesos 400, 500 e 600. Hierarquia por tamanho e cor.
+- Rótulos mono a 12px no mínimo, em caixa alta com `--ls-label`.
+
+## Layout
+
+- Espaço por `gap`, nos níveis `inline < tight < stack < group < block < section`.
+- Toda seção usa `--space-section` em cima e embaixo, ou `--space-section-sm` em seções de transição.
+- O topo das páginas internas usa `--space-page-top`, que já desconta o menu fixo.
+- Containers: `--container-text` para texto corrido, `--container` para o geral, `--container-wide` nos cases.
+- Grid de 12, 8 e 4 colunas. Breakpoints fixos: 480, 768, 1024, 1280, 1536, 1920 e 2560px, escritos como `max-width: 767px` / `min-width: 768px`.
+- O menu vira o menu de celular abaixo de 1024px (`nav.js` usa a mesma media query). Entre 1024 e 1279px ele fica compacto.
+
+## Elevation & Depth
+
+- Borda para estrutura, sombra para elevação.
+- `--shadow-sm` em cards sobre o claro, `--shadow-md` em menus sobre o escuro, `--shadow-lg` em modais.
+- `--shadow-hard` e `--shadow-hard-sm`: sombra dura deslocada do card de projeto no hover.
+- As ilustrações das páginas de erro e em obras (TV e placas) têm sombras duras próprias.
+- Anéis de foco e de borda (`0 0 0 Npx`) não são elevação e ficam fora dessa escala.
+
+## Shapes
+
+- Raios `--radius-xs` a `--radius-xl` e `--radius-pill`. Raio interno = externo menos o padding, nunca abaixo de 4px.
+
+## Components
+
+- `.btn`: botão principal, sólido, com ícone de seta.
+- `.btn-sweep`: botão secundário com o ícone num quadrado.
+- Links no texto: sublinhado de 1,5px com `text-underline-offset: 0.2em`.
+- `.hub-label`: rótulo mono com fio antes do texto.
+- `.pcard`: card de projeto com prévia, título, descrição e link.
+- `.brief-field` e `.brief-option`: campos e opções do formulário de briefing, em superfície branca.
+- `SiteNav`, `SiteFooter` e `Hud`: componentes Astro em `src/components/`.
+
+## Exceções
+
+Ficam fora dos tokens, de propósito:
+- ilustrações: os números grandes da TV da 404/403 e as placas das páginas em obras, com tamanhos e cores próprias;
+- conteúdo de cliente: a miniatura de style guide no case de sites (`.sg-*`) e a cor da marca no case da OAB;
+- ajustes ópticos de 1 a 2px (fios, alinhamento de ícone);
+- `env(safe-area-inset-*)`, sempre dentro de `max()` com um token;
+- a folha de impressão do currículo, em `pt`;
+- `0.01ms` nas regras de "reduzir movimento".
+
+## Do's and Don'ts
+
+- Usar só os tokens. Nada de `font-size`, cor, espaço ou raio solto.
+- Hover só dentro de `(hover: hover) and (pointer: fine)`; foco de teclado sempre visível.
+- Sem travessão nem meia-risca em nenhum texto. Separadores: `-`, `|` ou `·`.
+- Sem gradiente entre cores, brilho, blob ou sombra colorida.
+- Sem `scale` em cards no hover; a capa fica parada.
+- Movimento com `--ease-out` e as três durações, respeitando "reduzir movimento".

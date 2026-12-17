@@ -1,5 +1,5 @@
 /* ============================================================
-   JOÃO ALBERTO — CURRÍCULO
+   JOÃO ALBERTO · CURRÍCULO
    Identidade clara · preto × off-white
    ============================================================ */
 
@@ -13,21 +13,6 @@
 
 :root {
   color-scheme: light;
-
-  --ink: #0f0f0f;
-  --paper: #f2f0eb;
-  --surface: #fbfaf7;
-  --muted: rgba(15, 15, 15, .52);
-  --soft: rgba(15, 15, 15, .72);
-  --line: rgba(15, 15, 15, .14);
-  --chip: rgba(15, 15, 15, .055);
-  --shadow: 0 28px 80px rgba(15, 15, 15, .13);
-
-  --font-sans: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
-  --font-mono: "DM Mono", "JetBrains Mono", monospace;
-
-  --radius: 12px;
-  --page-pad: clamp(1.25rem, 3.2vw, 3rem);
 }
 
 html {
@@ -46,15 +31,15 @@ html.lenis body {
 body {
   min-width: 320px;
   min-height: 100vh;
-  padding: 7rem 1.25rem 4rem;
+  padding: var(--space-32) var(--space-5) var(--space-16);
   overflow-x: hidden;
 
   background: var(--paper);
   color: var(--ink);
   font-family: var(--font-sans);
-  font-size: .94rem;
-  font-weight: 400;
-  line-height: 1.55;
+  font-size: var(--fs-small);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-body);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -78,8 +63,8 @@ body::before {
 
 .mono {
   font-family: var(--font-mono);
-  font-size: .68rem;
-  letter-spacing: .13em;
+  font-size: var(--fs-label);
+  letter-spacing: var(--ls-label);
   text-transform: uppercase;
 }
 
@@ -89,15 +74,15 @@ body::before {
   left: .75rem;
   z-index: 100;
 
-  padding: .75rem 1rem;
-  border-radius: 8px;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-sm);
   background: var(--ink);
   color: var(--paper);
-  font-weight: 600;
+  font-weight: var(--fw-semibold);
   text-decoration: none;
 
   transform: translateY(calc(-100% - 1rem));
-  transition: transform .2s ease;
+  transition: transform var(--dur-fast) var(--ease-out);
 }
 
 .skip-link:focus {
@@ -119,17 +104,17 @@ button:focus-visible {
 
   width: min(calc(100% - 2rem), 48rem);
   min-height: 56px;
-  padding: .45rem .45rem .45rem 1.15rem;
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-5);
 
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  gap: var(--space-4);
 
   border: 1px solid var(--line);
-  border-radius: 14px;
-  background: rgba(242, 240, 235, .78);
-  box-shadow: 0 14px 38px rgba(15, 15, 15, .08);
+  border-radius: var(--radius-md);
+  background: color-mix(in oklch, var(--paper) 78%, transparent);
+  box-shadow: var(--shadow-sm);
   -webkit-backdrop-filter: blur(18px);
   backdrop-filter: blur(18px);
 
@@ -138,9 +123,9 @@ button:focus-visible {
 
 .toolbar-brand {
   color: var(--ink);
-  font-size: 1.3rem;
-  font-weight: 700;
-  letter-spacing: -.035em;
+  font-size: var(--fs-lead);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-display);
   line-height: 1;
   text-decoration: none;
   white-space: nowrap;
@@ -149,22 +134,22 @@ button:focus-visible {
 .toolbar-actions {
   display: flex;
   align-items: center;
-  gap: .6rem;
+  gap: var(--space-2);
 }
 
-/* Portfólio — mesma animação do botão “Ver tudo” da home */
+/* Portfólio · mesma animação do botão “Ver tudo” da home */
 .toolbar-portfolio {
   position: relative;
   overflow: hidden;
 
   min-height: 42px;
-  padding: 4px 48px 4px .9rem;
+  padding: var(--space-1) var(--space-12) var(--space-1) var(--space-4);
 
   display: inline-flex;
   align-items: center;
 
   border: 1px solid var(--ink);
-  border-radius: 9px;
+  border-radius: var(--radius-sm);
   background: var(--paper);
   color: var(--ink);
   text-decoration: none;
@@ -175,9 +160,9 @@ button:focus-visible {
   position: relative;
   z-index: 1;
 
-  font-size: .75rem;
-  font-weight: 600;
-  letter-spacing: .04em;
+  font-size: var(--fs-label);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-label);
   text-transform: uppercase;
   white-space: nowrap;
 }
@@ -194,20 +179,19 @@ button:focus-visible {
   display: grid;
   place-items: center;
 
-  border-radius: 6px;
+  border-radius: var(--radius-xs);
   background: var(--ink);
   color: var(--paper);
   line-height: 1;
 
   transform: translateY(-50%);
   transition:
-    width .4s cubic-bezier(.22, 1, .36, 1),
-    transform .25s ease;
+    width var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out);
 }
 
 .toolbar-portfolio-icon i {
-  font-size: .78rem;
-  transition: transform .35s ease;
+  font-size: var(--fs-label);
+  transition: transform var(--dur-base) var(--ease-out);
 }
 
 .toolbar-portfolio:is(:focus-visible) .toolbar-portfolio-icon {
@@ -236,27 +220,25 @@ button:focus-visible {
 
 .toolbar-print {
   min-height: 42px;
-  padding: 0 .9rem;
+  padding: 0 var(--space-4);
 
   display: inline-flex;
   align-items: center;
   justify-content: center;
 
   border: 1px solid var(--ink);
-  border-radius: 9px;
+  border-radius: var(--radius-sm);
   background: var(--ink);
   color: var(--paper);
   font-family: var(--font-sans);
-  font-size: .75rem;
-  font-weight: 600;
-  letter-spacing: .04em;
+  font-size: var(--fs-label);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-label);
   text-transform: uppercase;
   cursor: pointer;
 
   transition:
-    background-color .25s ease,
-    color .25s ease,
-    transform .25s ease;
+    background-color var(--dur-base) var(--ease-out), color var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -274,16 +256,16 @@ button:focus-visible {
 .cv-page {
   width: min(100%, 210mm);
   margin-inline: auto;
-  padding: var(--page-pad);
+  padding: var(--gutter);
 
   background: var(--surface);
-  border: 1px solid rgba(15, 15, 15, .08);
-  box-shadow: var(--shadow);
+  border: 1px solid color-mix(in oklch, var(--ink) 8%, transparent);
+  box-shadow: var(--shadow-sm);
 }
 
 /* ============ CABEÇALHO ============ */
 .cv-header {
-  padding-bottom: 1.8rem;
+  padding-bottom: var(--space-8);
   border-bottom: 1px solid var(--line);
 }
 
@@ -291,16 +273,16 @@ button:focus-visible {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  gap: var(--space-4);
   color: var(--muted);
 }
 
 .identity {
-  margin-top: 1.45rem;
+  margin-top: var(--space-6);
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
-  gap: 1.15rem;
+  gap: var(--space-5);
 }
 
 .profile-photo {
@@ -308,32 +290,32 @@ button:focus-visible {
   height: 88px;
   object-fit: cover;
   border: 1px solid var(--line);
-  border-radius: 18px;
+  border-radius: var(--radius-lg);
   background: var(--chip);
 }
 
 .role {
-  margin-bottom: .35rem;
+  margin-bottom: var(--space-1);
   color: var(--muted);
 }
 
 .identity h1 {
-  font-size: clamp(2.9rem, 7vw, 5.15rem);
-  font-weight: 600;
-  letter-spacing: -.065em;
-  line-height: .92;
+  font-size: var(--fs-h1);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-display);
+  line-height: var(--lh-display);
 }
 
 
 .positioning {
   max-width: 42ch;
-  margin-top: .7rem;
+  margin-top: var(--space-3);
   color: var(--soft);
-  font-size: clamp(.94rem, 1.7vw, 1.05rem);
+  font-size: var(--fs-small);
 }
 
 .contact-grid {
-  margin-top: 1.6rem;
+  margin-top: var(--space-6);
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   border-top: 1px solid var(--line);
@@ -342,18 +324,18 @@ button:focus-visible {
 
 .contact-grid a {
   min-width: 0;
-  padding: .8rem .9rem;
+  padding: var(--space-3) var(--space-4);
 
   display: flex;
   flex-direction: column;
-  gap: .2rem;
+  gap: var(--space-1);
 
   border-right: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
   color: var(--ink);
   text-decoration: none;
 
-  transition: background-color .25s ease;
+  transition: background-color var(--dur-base) var(--ease-out);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -365,7 +347,7 @@ button:focus-visible {
 .contact-grid a span:last-child {
   overflow-wrap: anywhere;
   color: var(--soft);
-  font-size: .84rem;
+  font-size: var(--fs-small);
 }
 
 .contact-label {
@@ -375,19 +357,19 @@ button:focus-visible {
 /* ============ TÍTULOS ============ */
 .cv-section,
 .summary-card {
-  margin-top: 2.65rem;
+  margin-top: var(--space-10);
 }
 
 .section-heading {
-  margin-bottom: 1.35rem;
+  margin-bottom: var(--space-5);
   display: grid;
   grid-template-columns: auto auto minmax(2rem, 1fr);
   align-items: center;
-  gap: .85rem;
+  gap: var(--space-3);
 }
 
 .section-heading.compact {
-  margin-bottom: 1rem;
+  margin-bottom: var(--space-4);
 }
 
 .section-index {
@@ -395,9 +377,9 @@ button:focus-visible {
 }
 
 .section-heading h2 {
-  font-size: clamp(1.4rem, 2.7vw, 2rem);
-  font-weight: 600;
-  letter-spacing: -.04em;
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-display);
   line-height: 1;
 }
 
@@ -408,34 +390,34 @@ button:focus-visible {
 
 /* ============ RESUMO ============ */
 .summary-card {
-  padding: 1.05rem;
+  padding: var(--space-4);
   border: 1px solid var(--line);
-  border-radius: var(--radius);
+  border-radius: var(--radius-md);
   background: var(--chip);
 }
 
 .summary-card > p {
   max-width: 74ch;
   color: var(--soft);
-  font-size: .94rem;
+  font-size: var(--fs-small);
 }
 
 .summary-card strong,
 .detail-list strong {
   color: var(--ink);
-  font-weight: 600;
+  font-weight: var(--fw-semibold);
 }
 
 .summary-points {
-  margin-top: 1rem;
+  margin-top: var(--space-4);
   display: grid;
-  gap: .45rem;
+  gap: var(--space-2);
   list-style: none;
 }
 
 .summary-points li {
   position: relative;
-  padding-left: 1.15rem;
+  padding-left: var(--space-5);
   color: var(--soft);
 }
 
@@ -467,7 +449,7 @@ button:focus-visible {
 
 .timeline-item {
   position: relative;
-  padding: 0 0 2.05rem 1.8rem;
+  padding: 0 0 var(--space-8) var(--space-8);
   break-inside: avoid;
 }
 
@@ -491,18 +473,18 @@ button:focus-visible {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  gap: 1.15rem;
+  gap: var(--space-5);
 }
 
 .job-heading h3 {
-  font-size: 1.18rem;
-  font-weight: 600;
-  letter-spacing: -.025em;
-  line-height: 1.15;
+  font-size: var(--fs-h4);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-heading);
+  line-height: var(--lh-heading);
 }
 
 .company {
-  margin-top: .3rem;
+  margin-top: var(--space-1);
   color: var(--muted);
 }
 
@@ -514,15 +496,15 @@ button:focus-visible {
 }
 
 .detail-list {
-  margin-top: .8rem;
+  margin-top: var(--space-3);
   display: grid;
-  gap: .45rem;
+  gap: var(--space-2);
   list-style: none;
 }
 
 .detail-list li {
   position: relative;
-  padding-left: 1rem;
+  padding-left: var(--space-4);
   color: var(--soft);
 }
 
@@ -545,7 +527,7 @@ button:focus-visible {
 }
 
 .skill-group {
-  padding: 1.05rem;
+  padding: var(--space-4);
   border-right: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
   break-inside: avoid;
@@ -554,11 +536,11 @@ button:focus-visible {
 .skill-group h3,
 .subsection-title {
   color: var(--muted);
-  font-weight: 500;
+  font-weight: var(--fw-medium);
 }
 
 .skill-group p {
-  margin-top: .45rem;
+  margin-top: var(--space-2);
   color: var(--soft);
 }
 
@@ -566,30 +548,30 @@ button:focus-visible {
 .bottom-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(0, .65fr);
-  gap: 2.3rem;
+  gap: var(--space-10);
 }
 
 .education-list,
 .language-list {
-  margin-top: 1rem;
+  margin-top: var(--space-4);
   list-style: none;
 }
 
 .education-list {
   display: grid;
-  gap: 1.1rem;
+  gap: var(--space-4);
 }
 
 .education-list li {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  gap: .15rem 1rem;
-  padding-bottom: 1rem;
+  gap: .15rem var(--space-4);
+  padding-bottom: var(--space-4);
   border-bottom: 1px solid var(--line);
 }
 
 .education-list strong {
-  font-weight: 600;
+  font-weight: var(--fw-semibold);
 }
 
 .education-list span {
@@ -605,10 +587,10 @@ button:focus-visible {
 }
 
 .language-list li {
-  padding: .85rem 0;
+  padding: var(--space-3) 0;
   display: flex;
   justify-content: space-between;
-  gap: 1rem;
+  gap: var(--space-4);
   border-bottom: 1px solid var(--line);
 }
 
@@ -618,23 +600,23 @@ button:focus-visible {
 
 /* ============ RODAPÉ ============ */
 .cv-footer {
-  margin-top: 2.8rem;
-  padding-top: 1.1rem;
+  margin-top: var(--space-12);
+  padding-top: var(--space-4);
 
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  gap: var(--space-4);
 
   border-top: 1px solid var(--line);
   color: var(--muted);
-  font-size: .85rem;
+  font-size: var(--fs-small);
 }
 
 /* ============ RESPONSIVIDADE ============ */
-@media (max-width: 720px) {
+@media (max-width: 767px) {
   body {
-    padding: 6.4rem 0 0;
+    padding: var(--space-24) 0 0;
   }
 
   .cv-page {
@@ -646,7 +628,7 @@ button:focus-visible {
   .header-meta {
     align-items: flex-start;
     flex-direction: column;
-    gap: .35rem;
+    gap: var(--space-1);
   }
 
   .identity {
@@ -656,11 +638,11 @@ button:focus-visible {
   .profile-photo {
     width: 76px;
     height: 76px;
-    border-radius: 16px;
+    border-radius: var(--radius-lg);
   }
 
   .identity h1 {
-    font-size: clamp(2.7rem, 14vw, 4.35rem);
+    font-size: var(--fs-display);
   }
 
   .contact-grid,
@@ -672,43 +654,40 @@ button:focus-visible {
   .job-heading {
     align-items: flex-start;
     flex-direction: column;
-    gap: .3rem;
+    gap: var(--space-1);
   }
 
 
   .bottom-grid {
-    gap: 2rem;
+    gap: var(--space-8);
   }
 }
 
-@media (max-width: 520px) {
-  :root {
-    --page-pad: 1.2rem;
-  }
+@media (max-width: 479px) {
 
   .cv-toolbar {
     top: .55rem;
     width: calc(100% - 1rem);
     min-height: 52px;
-    padding-left: .9rem;
+    padding-left: var(--space-4);
   }
 
   .toolbar-brand {
     max-width: 8.5rem;
     overflow: hidden;
-    font-size: .98rem;
+    font-size: var(--fs-body);
     text-overflow: ellipsis;
   }
 
   .toolbar-portfolio {
     min-height: 38px;
-    padding-right: 42px;
-    padding-left: .72rem;
+    padding-right: var(--space-10);
+    padding-left: var(--space-3);
   }
 
   .toolbar-portfolio-text,
   .toolbar-print {
-    font-size: .68rem;
+    font-size: var(--fs-label);
   }
 
   .toolbar-portfolio-icon {
@@ -718,11 +697,11 @@ button:focus-visible {
 
   .toolbar-print {
     min-height: 38px;
-    padding-inline: .72rem;
+    padding-inline: var(--space-3);
   }
 
   .summary-card {
-    padding: 1.05rem;
+    padding: var(--space-4);
   }
 
   .section-heading {
@@ -734,11 +713,11 @@ button:focus-visible {
   }
 
   .section-heading h2 {
-    font-size: 1.45rem;
+    font-size: var(--fs-h3);
   }
 
   .timeline-item {
-    padding-left: 1.5rem;
+    padding-left: var(--space-6);
   }
 
   .cv-footer {
@@ -747,19 +726,19 @@ button:focus-visible {
   }
 }
 
-@media (max-width: 390px) {
+@media (max-width: 479px) {
   .cv-toolbar {
-    gap: .55rem;
-    padding-left: .75rem;
+    gap: var(--space-2);
+    padding-left: var(--space-3);
   }
 
   .toolbar-brand {
     max-width: 6.8rem;
-    font-size: .9rem;
+    font-size: var(--fs-small);
   }
 
   .toolbar-actions {
-    gap: .3rem;
+    gap: var(--space-1);
   }
 
   .toolbar-portfolio-text {
@@ -796,7 +775,7 @@ button:focus-visible {
   }
 
   .toolbar-print {
-    padding-inline: .6rem;
+    padding-inline: var(--space-2);
   }
 }
 
@@ -977,12 +956,12 @@ button:focus-visible {
 }
 
 /* Keep the full name and readable actions on narrow screens. */
-@media screen and (max-width:520px){
- .cv-toolbar{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;padding:.75rem}
+@media (max-width: 479px){
+ .cv-toolbar{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--space-2);padding:var(--space-3)}
  .toolbar-brand{max-width:none;overflow:visible;text-overflow:clip;text-align:center;width:100%}
  .toolbar-actions{justify-content:center;width:100%}
  .toolbar-print{white-space:nowrap}
- body{padding-top:8rem}
+ body{padding-top:var(--space-32)}
 }
 @media print{.ats-section h2{break-after:avoid;page-break-after:avoid}.ats-print p,.ats-print li{orphans:3;widows:3}}
 
@@ -990,37 +969,37 @@ button:focus-visible {
 .toolbar-brand { position: relative; }
 .toolbar-brand::after { content: ""; position: absolute; inset: -12px -8px; }
 
-@media (max-width: 760px) {
-  .mono { font-size: .72rem; }
+@media (max-width: 767px) {
+  .mono { font-size: var(--fs-label); }
 }
 
 /* ============ PROJETOS: link para o case no portfólio ============ */
 .skill-group .project-link {
   display: inline-flex;
   align-items: center;
-  gap: .45rem;
-  margin-top: .8rem;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
   color: var(--ink);
-  font-size: .68rem;
+  font-size: var(--fs-label);
   text-decoration: none;
   border-bottom: 1px solid var(--line);
   padding-bottom: .15rem;
-  transition: border-color .25s ease, gap .25s ease;
+  transition: border-color var(--dur-base) var(--ease-out), gap var(--dur-base) var(--ease-out);
 }
 
 .skill-group .project-link i {
-  font-size: .62rem;
+  font-size: var(--fs-label);
 }
 
 .skill-group .project-link:focus-visible {
   border-color: var(--ink);
-  gap: .65rem;
+  gap: var(--space-3);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .skill-group .project-link:hover {
     border-color: var(--ink);
-    gap: .65rem;
+    gap: var(--space-3);
   }
 }
 

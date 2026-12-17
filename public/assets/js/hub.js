@@ -105,7 +105,7 @@ toTop?.addEventListener('click', (event) => {
 /* ---------- Animações de interface ---------- */
 const rootElement = document.documentElement;
 const motionFallback = window.__hubMotionFallback;
-const isMobileMotion = window.matchMedia('(max-width: 760px)').matches;
+const isMobileMotion = window.matchMedia('(max-width: 767px)').matches;
 
 function revealWithoutAnimation() {
   if (motionFallback) window.clearTimeout(motionFallback);
