@@ -211,7 +211,7 @@ html.light .lang-menu {
   color: var(--lm-fg);
   font-size: var(--fs-label);
   font-weight: var(--fw-semibold);
-  letter-spacing: var(--ls-label);
+  letter-spacing: .04em;
 }
 
 .cv-toolbar .lang-menu[open] > summary {

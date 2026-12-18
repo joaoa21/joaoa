@@ -240,7 +240,7 @@ html.js:not(.reduce-motion):not(.motion-fallback) .igaming-page :is(
   background: color-mix(in oklch, var(--paper) 3%, transparent);
   color: var(--soft);
   font: .7rem var(--font-mono);
-  letter-spacing: var(--ls-label);
+  letter-spacing: .04em;
 }
 
 .club-open {
@@ -248,7 +248,12 @@ html.js:not(.reduce-motion):not(.motion-fallback) .igaming-page :is(
 }
 
 .club-info .club-open {
-  gap: var(--space-6);
+  font: inherit;
+}
+
+/* espaço entre o botão e o link quando ficam na mesma linha */
+.club-open + .club-case-link {
+  margin-left: var(--space-6);
 }
 
 /* link para o case completo, em Sites */
@@ -400,6 +405,10 @@ html.js:not(.reduce-motion):not(.motion-fallback) .igaming-page :is(
 
   .club-info .club-open {
     width: 100%;
+  }
+
+  .club-open + .club-case-link {
+    margin-left: 0;
   }
 }
 

@@ -48,6 +48,7 @@
 /* "+" que vira "×" quando o item abre (e volta ao fechar, junto com a animação de assets/js/services-list.js) */
 .svc-item-ic {
   position: relative;
+  flex: 0 0 auto;
   width: 2.75rem;
   height: 2.75rem;
   border: 1px solid var(--line);
@@ -63,12 +64,12 @@
   left: 50%;
   width: .85rem;
   height: 1.5px;
-  margin: -.75px 0 0 calc(-1 * var(--space-2));
   background: var(--fg);
+  transform: translate(-50%, -50%);
 }
 
 .svc-item-ic::after {
-  transform: rotate(90deg);
+  transform: translate(-50%, -50%) rotate(90deg);
 }
 
 .svc-item[open]:not(.is-closing) .svc-item-ic {

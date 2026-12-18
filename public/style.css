@@ -285,8 +285,8 @@ main, .site-nav {
 
 .site-nav.scrolled {
   top: 1rem;
-  max-width: min(96%, 56rem);
-  padding: var(--space-3) var(--space-2) var(--space-3) var(--space-5);
+  max-width: min(96%, 57rem);
+  padding: var(--space-3) var(--space-3) var(--space-3) var(--space-5);
   border-radius: var(--radius-md);
   background: var(--glass);
   border-color: var(--line);
@@ -361,29 +361,30 @@ main, .site-nav {
   transform: translateY(-1px);
 }
 
+/* Fale comigo: versão compacta do botão sweep (a caixa da seta cresce no hover) */
 .nav-cta {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-2);
-  font-size: var(--fs-small);
-  font-weight: var(--fw-semibold);
-  letter-spacing: var(--ls-label);
-  color: var(--bg);
-  background: var(--fg);
+  gap: .5rem;
+  padding: .55rem 1.05rem;
   border: 1px solid var(--fg);
+  border-radius: 10px;
+  background: var(--fg);
+  color: var(--bg);
+  font-size: .9rem;
+  font-weight: 600;
+  letter-spacing: .04em;
   text-decoration: none;
-  padding: var(--space-2) var(--space-4);
-  border-radius: var(--radius-md);
   white-space: nowrap;
-  transition: background-color var(--dur-base) var(--ease-out), color var(--dur-base) var(--ease-out), border-color var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out);
+  transition: background-color .3s ease, color .3s ease;
 }
 
 .nav-cta i {
-  font-size: var(--fs-label);
-  line-height: 0;
   display: inline-flex;
   align-items: center;
-  transition: transform var(--dur-base) var(--ease-out);
+  font-size: .7rem;
+  line-height: 0;
+  transition: transform .3s ease;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -396,6 +397,7 @@ main, .site-nav {
     transform: translateX(2px);
   }
 }
+
 
 .nav-mobile-toggle {
   display: none;
@@ -464,8 +466,8 @@ main, .site-nav {
   }
 
   .nav-cta {
-    font-size: var(--fs-small);
-    padding: var(--space-3) var(--space-6);
+    padding: .8rem 1.5rem;
+    font-size: .9rem;
   }
 }
 
@@ -528,7 +530,7 @@ main, .site-nav {
 /* ============ BOTÕES DO HERO · LARGURAS INDEPENDENTES ============ */
 
 /* largura mínima, não fixa: textos mais longos (ex.: em inglês) não espremem a seta */
-.hero-cta .btn {
+.hero-cta .btn-sweep {
   min-width: var(--cta-primary-w);
   min-height: 54px;
 }
@@ -1037,7 +1039,7 @@ h1, h2 {
   padding-top: var(--space-2);
 }
 
-.contact-side .btn {
+.contact-side .btn-sweep {
   align-self: flex-start;
 }
 
@@ -1224,11 +1226,11 @@ footer {
     flex-direction: column;
   }
 
-  .hero-cta .btn, .hero-cta .btn-reveal {
+  .hero-cta .btn-sweep, .hero-cta .btn-reveal {
     width: 100%;
   }
 
-  .contact-side .btn {
+  .contact-side .btn-sweep {
     width: 100%;
   }
 
@@ -1279,13 +1281,13 @@ footer {
     margin-top: var(--space-6);
   }
 
-  .hero-cta .btn,
+  .hero-cta .btn-sweep,
   .hero-cta .btn-reveal {
     width: clamp(15.5rem, 72vw, 18rem);
     min-height: 52px;
   }
 
-  .hero-cta .btn span,
+  .hero-cta .btn-sweep > span:first-child,
   .hero-cta .btn-reveal {
     font-size: var(--fs-label);
   }
@@ -1398,7 +1400,7 @@ footer {
     padding-top: 0;
   }
 
-  .contact-side .btn {
+  .contact-side .btn-sweep {
     width: fit-content;
     max-width: 100%;
   }
@@ -1422,7 +1424,7 @@ footer {
     font-size: var(--fs-display);
   }
 
-  .hero-cta .btn,
+  .hero-cta .btn-sweep,
   .hero-cta .btn-reveal {
     width: 100%;
   }

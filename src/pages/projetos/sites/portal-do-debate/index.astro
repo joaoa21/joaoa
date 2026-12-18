@@ -1,0 +1,102 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import Hud from '../../../../components/Hud.astro';
+import SiteFooter from '../../../../components/SiteFooter.astro';
+import SiteNav from '../../../../components/SiteNav.astro';
+import Socials from '../../../../components/Socials.astro';
+
+export const page = {
+  updated: "2026-12-18",
+  title: "Portal do Debate | Sites | João Alberto",
+  description: "Blog de jornalismo político do Portal do Debate, em WordPress com tema próprio: design system, home montada pela redação, anúncios com posição e período e SEO de notícia.",
+  ogType: "article",
+  ogImage: "/assets/projetos/sites/portal-do-debate/d-home.webp",
+  ogImageAlt: "Blog Portal do Debate no computador e no celular",
+};
+---
+<Base {...page}>
+<Fragment slot="boot">
+<script is:inline>(()=>{const root=document.documentElement;root.classList.add("js");if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)root.classList.add("reduce-motion");const releaseMotion=()=>root.classList.add("motion-fallback");window.__hubMotionFallback=window.setTimeout(releaseMotion,2200);window.__caseMotionFallback=window.setTimeout(releaseMotion,2200);})();</script>
+</Fragment>
+<Fragment slot="head">
+<link href="/assets/css/icons.css" rel="stylesheet"/>
+<link href="/assets/css/hub.css" rel="stylesheet"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700&family=Inter:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link href="/assets/css/case.css" rel="stylesheet"/>
+<link href="/assets/css/portfolio.css" rel="stylesheet"/>
+<link href="/assets/css/sites.css" rel="stylesheet"/>
+<link href="/assets/css/case-video.css" rel="stylesheet"/>
+<link rel="stylesheet" href="/assets/css/contact-socials.css"/>
+<link href="/assets/css/nav-projects.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<noscript><link href="/assets/css/nav-projects.css" rel="stylesheet"/></noscript>
+<link href="/assets/css/lang-menu.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<noscript><link href="/assets/css/lang-menu.css" rel="stylesheet"/></noscript>
+<script is:inline type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": "Blog Portal do Debate",
+  "mainEntityOfPage": "https://joaoa.com.br/projetos/sites/portal-do-debate/",
+  "image": "https://joaoa.com.br/assets/projetos/sites/portal-do-debate/d-home.webp",
+  "description": "Blog de jornalismo político do Portal do Debate, em WordPress com tema próprio: design system, home montada pela redação, anúncios com posição e período e SEO de notícia.",
+  "genre": "Blog",
+  "creator": {
+    "@id": "https://joaoa.com.br/#person"
+  },
+  "inLanguage": "pt-BR"
+}
+</script>
+<script is:inline type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Início", "item": "https://joaoa.com.br/"}, {"@type": "ListItem", "position": 2, "name": "Projetos", "item": "https://joaoa.com.br/projetos/"}, {"@type": "ListItem", "position": 3, "name": "Sites", "item": "https://joaoa.com.br/projetos/sites/"}, {"@type": "ListItem", "position": 4, "name": "Portal do Debate", "item": "https://joaoa.com.br/projetos/sites/portal-do-debate/"}]}</script>
+</Fragment>
+<a class="skip-link" href="#conteudo">Ir para o conteúdo</a><Hud /><SiteNav current="projetos" /><main class="case-shell site-case" id="conteudo">
+<section class="site-intro case-container">
+<a class="case-back-link mono" href="/projetos/sites/"><i aria-hidden="true" class="fa-solid fa-arrow-left"></i> Voltar para sites</a>
+<div class="site-intro-grid"><div><p class="case-kicker mono"><span class="case-rule"></span>SITES / BLOG EM WORDPRESS</p><h1 class="site-case-title case-reveal">Portal do Debate<span class="dot">.</span></h1><p class="site-lead case-reveal">Jornalismo político com foco em Pernambuco.</p></div><div class="site-intro-side case-reveal"><p>Blog de notícias do Portal do Debate, feito em WordPress com um tema próprio, do zero: sem page builder e sem tema pronto como base. A redação publica e monta a home pelo painel, e o portal vende espaços de anúncio que o próprio editor cadastra, com posição e data para sair do ar.</p><a class="btn-sweep" href="https://portaldodebate.com.br/" target="_blank" rel="noopener"><span>Acessar o site</span><span aria-hidden="true" class="sweep-ic"><i class="fa-solid fa-arrow-right"></i></span></a></div></div>
+</section>
+<section class="cv-scenes case-container" aria-label="Telas do Portal do Debate no computador e no celular">
+<article class="cv-row">
+<div class="cv-text case-reveal"><span class="mono">01 / 05</span><h3>Home</h3><p>Manchete, notícias secundárias e mais lidas. O editor marca a manchete na própria matéria e escolhe as secundárias pelo painel, sem mexer em código.</p></div>
+<figure class="cv-media case-reveal" aria-label="Home: tela no computador e no celular"><div class="cv-browser"><div class="cv-bar" aria-hidden="true"><i></i><i></i><i></i><span>portaldodebate.com.br</span></div><img src="/assets/projetos/sites/portal-do-debate/d-home.webp" width="1600" height="1000" alt="Home do Portal do Debate no computador" loading="lazy" decoding="async"></div><div class="cv-phone"><img src="/assets/projetos/sites/portal-do-debate/m-home.webp" width="540" height="1169" alt="Home do Portal do Debate no celular" loading="lazy" decoding="async"></div></figure>
+</article>
+<article class="cv-row">
+<div class="cv-text case-reveal"><span class="mono">02 / 05</span><h3>Blocos de editoria</h3><p>A home fecha com blocos de editoria, e o editor escolhe pelo painel quais editorias aparecem neles.</p></div>
+<figure class="cv-media case-reveal" aria-label="Blocos de editoria: tela no computador e no celular"><div class="cv-browser"><div class="cv-bar" aria-hidden="true"><i></i><i></i><i></i><span>portaldodebate.com.br</span></div><img src="/assets/projetos/sites/portal-do-debate/d-blocos.webp" width="1600" height="1000" alt="Blocos de editoria do Portal do Debate no computador" loading="lazy" decoding="async"></div><div class="cv-phone"><img src="/assets/projetos/sites/portal-do-debate/m-blocos.webp" width="540" height="1169" alt="Blocos de editoria do Portal do Debate no celular" loading="lazy" decoding="async"></div></figure>
+</article>
+<article class="cv-row">
+<div class="cv-text case-reveal"><span class="mono">03 / 05</span><h3>Editoria</h3><p>Cada editoria tem a sua página, com a matéria mais recente em destaque sobre a foto e a lista das outras com paginação.</p></div>
+<figure class="cv-media case-reveal" aria-label="Editoria: tela no computador e no celular"><div class="cv-browser"><div class="cv-bar" aria-hidden="true"><i></i><i></i><i></i><span>portaldodebate.com.br</span></div><img src="/assets/projetos/sites/portal-do-debate/d-editoria.webp" width="1600" height="1000" alt="Editoria do Portal do Debate no computador" loading="lazy" decoding="async"></div><div class="cv-phone"><img src="/assets/projetos/sites/portal-do-debate/m-editoria.webp" width="540" height="1169" alt="Editoria do Portal do Debate no celular" loading="lazy" decoding="async"></div></figure>
+</article>
+<article class="cv-row">
+<div class="cv-text case-reveal"><span class="mono">04 / 05</span><h3>Matéria</h3><p>Editoria, título, linha fina, autor, data e botões de compartilhar. Cada matéria sai com os dados estruturados de notícia que o Google lê.</p></div>
+<figure class="cv-media case-reveal" aria-label="Matéria: tela no computador e no celular"><div class="cv-browser"><div class="cv-bar" aria-hidden="true"><i></i><i></i><i></i><span>portaldodebate.com.br</span></div><img src="/assets/projetos/sites/portal-do-debate/d-materia.webp" width="1600" height="1000" alt="Matéria do Portal do Debate no computador" loading="lazy" decoding="async"></div><div class="cv-phone"><img src="/assets/projetos/sites/portal-do-debate/m-materia.webp" width="540" height="1169" alt="Matéria do Portal do Debate no celular" loading="lazy" decoding="async"></div></figure>
+</article>
+<article class="cv-row">
+<div class="cv-text case-reveal"><span class="mono">05 / 05</span><h3>Anúncios</h3><p>Quatro posições de banner, com medida para computador e celular. Sem anúncio ativo, o espaço vira um convite para anunciar.</p></div>
+<figure class="cv-media case-reveal" aria-label="Anúncios: tela no computador e no celular"><div class="cv-browser"><div class="cv-bar" aria-hidden="true"><i></i><i></i><i></i><span>portaldodebate.com.br</span></div><img src="/assets/projetos/sites/portal-do-debate/d-anuncios.webp" width="1600" height="1000" alt="Anúncios do Portal do Debate no computador" loading="lazy" decoding="async"></div><div class="cv-phone"><img src="/assets/projetos/sites/portal-do-debate/m-anuncios.webp" width="540" height="1169" alt="Anúncios do Portal do Debate no celular" loading="lazy" decoding="async"></div></figure>
+</article>
+</section>
+<section class="cv-proc case-container" aria-labelledby="processo-title">
+<div class="cv-proc-head"><div class="case-reveal"><div class="case-section-label mono"><span class="case-rule"></span>Processo</div><h2 class="case-heading case-heading--context" id="processo-title">WordPress, sob medida.</h2></div>
+<p class="case-reveal">O WordPress cuida do que a redação usa todo dia: escrever, revisar e publicar. O resto foi feito sob medida para o portal: o visual, a montagem da home, os anúncios, o SEO e um guia da redação dentro do painel.</p></div>
+<ol class="cv-steps cv-steps--6 case-reveal">
+<li><span class="mono">01</span><b>Design system</b><p>Cores, tipografia, componentes e um protótipo navegável de cada página antes do código.</p></li>
+<li><span class="mono">02</span><b>Tema próprio</b><p>Tema clássico em PHP, sem page builder e sem tema pronto como base.</p></li>
+<li><span class="mono">03</span><b>Redação</b><p>Matérias pelo editor de blocos, com campos para manchete, urgente, ao vivo e crédito da foto.</p></li>
+<li><span class="mono">04</span><b>Anúncios</b><p>O editor cadastra o banner, escolhe a posição e o período, e anúncios da mesma posição se revezam.</p></li>
+<li><span class="mono">05</span><b>SEO de notícia</b><p>Dados estruturados, Open Graph e sitemap de notícias feitos no tema, sem plugin de SEO.</p></li>
+<li><span class="mono">06</span><b>No ar</b><p>Publicado em portaldodebate.com.br.</p></li>
+</ol>
+<figure class="cv-board case-reveal"><img src="/assets/projetos/sites/portal-do-debate/sg-marca.webp" srcset="/assets/projetos/sites/portal-do-debate/sg-marca-md.webp 1200w, /assets/projetos/sites/portal-do-debate/sg-marca.webp 1920w" sizes="(max-width: 1340px) calc(100vw - 8vw), 1216px" alt="Logo do Portal do Debate e as versões para fundo claro, escuro e azul" width="1920" height="1200" loading="lazy" decoding="async"><figcaption>Marca: o logo principal e as versões para fundo claro, fundo escuro e fundo azul.</figcaption></figure>
+<figure class="cv-board case-reveal"><img src="/assets/projetos/sites/portal-do-debate/sg-simbolo.webp" srcset="/assets/projetos/sites/portal-do-debate/sg-simbolo-md.webp 1200w, /assets/projetos/sites/portal-do-debate/sg-simbolo.webp 1920w" sizes="(max-width: 1340px) calc(100vw - 8vw), 1216px" alt="O símbolo do Portal do Debate e o conceito em quatro pontos" width="1920" height="1200" loading="lazy" decoding="async"><figcaption>O símbolo: um D partido em dois lados, com o vão entre eles como o portal por onde o leitor entra.</figcaption></figure>
+<figure class="cv-board case-reveal"><img src="/assets/projetos/sites/portal-do-debate/sg-cores.webp" srcset="/assets/projetos/sites/portal-do-debate/sg-cores-md.webp 1200w, /assets/projetos/sites/portal-do-debate/sg-cores.webp 1920w" sizes="(max-width: 1340px) calc(100vw - 8vw), 1216px" alt="Paleta do Portal do Debate: tinta, azul, papel e laranja" width="1920" height="1200" loading="lazy" decoding="async"><figcaption>Cores: tinta, azul e papel no dia a dia; o laranja fica só para urgente e ao vivo.</figcaption></figure>
+<figure class="cv-board case-reveal"><img src="/assets/projetos/sites/portal-do-debate/sg-usos.webp" srcset="/assets/projetos/sites/portal-do-debate/sg-usos-md.webp 1200w, /assets/projetos/sites/portal-do-debate/sg-usos.webp 1920w" sizes="(max-width: 1340px) calc(100vw - 8vw), 1216px" alt="Seis exemplos de usos incorretos da marca" width="1920" height="1200" loading="lazy" decoding="async"><figcaption>Usos incorretos: o que a equipe não deve fazer com a marca e com o destaque das manchetes.</figcaption></figure>
+</section>
+<section class="site-next case-container case-reveal"><div><p class="mono">CONTINUE EXPLORANDO</p><h2>Outro site, outra ideia.</h2></div><a class="site-next-link" href="/projetos/sites/clube-de-ouro/"><img src="/assets/projetos/sites/clube-de-ouro/cover.webp?v=2026102901" alt="" width="1200" height="750" loading="lazy"/><span>Clube de Ouro</span><i aria-hidden="true" class="fa-solid fa-arrow-right"></i></a></section>
+<section aria-label="Navegação para a página anterior" class="case-back-section case-reveal"><a class="btn-sweep btn-sweep-back" href="/projetos/sites/"><span>Voltar aos sites</span><span aria-hidden="true" class="sweep-ic"><i class="fa-solid fa-arrow-left"></i></span></a></section><section class="case-cta"><h2 class="case-reveal">Vamos criar seu próximo site<span class="dot">?</span></h2><a class="btn-sweep case-reveal" href="/#contato"><span>Fale comigo</span><span aria-hidden="true" class="sweep-ic"><i class="fa-solid fa-arrow-right"></i></span></a>
+<a class="cta-service-link case-reveal mono" href="/criacao-de-sites/">Como funciona a criação de sites <i aria-hidden="true" class="fa-solid fa-arrow-right"></i></a>
+<Socials />
+</section>
+</main><SiteFooter /><script is:inline src="https://cdn.jsdelivr.net/npm/lenis@1.3.13/dist/lenis.min.js"></script><script is:inline src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script><script is:inline src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script><script is:inline src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js"></script><script is:inline src="/assets/js/hub.js" type="module"></script><script is:inline src="/assets/js/case.js" type="module"></script><script is:inline src="/assets/js/case-video.js" defer></script><script is:inline src="/assets/js/lang-menu.js" defer></script>
+</Base>

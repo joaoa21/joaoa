@@ -17,6 +17,19 @@
 /projetos/sites/ziga-agency/*  /projetos/sites/  301
 /en/projects/websites/ziga-agency  /en/projects/websites/  301
 /en/projects/websites/ziga-agency/*  /en/projects/websites/  301
+# Propostaria, Vértice e Email Generator retirados do portfólio em 18/12/2026
+/projetos/sites/propostaria  /projetos/sites/  301
+/projetos/sites/propostaria/*  /projetos/sites/  301
+/en/projects/websites/propostaria  /en/projects/websites/  301
+/en/projects/websites/propostaria/*  /en/projects/websites/  301
+/projetos/sites/vertice  /projetos/sites/allure/  301
+/projetos/sites/vertice/*  /projetos/sites/allure/  301
+/en/projects/websites/vertice  /en/projects/websites/  301
+/en/projects/websites/vertice/*  /en/projects/websites/  301
+/projetos/sites/email-generator  /projetos/sites/  301
+/projetos/sites/email-generator/*  /projetos/sites/  301
+/en/projects/websites/email-generator  /en/projects/websites/  301
+/en/projects/websites/email-generator/*  /en/projects/websites/  301
 # Case de identidade visual da Ziga oculto em 11/12/2026 (redirect temporário: a página volta se o case voltar)
 /projetos/identidade-visual/ziga-agency  /projetos/identidade-visual/  302
 /projetos/identidade-visual/ziga-agency/*  /projetos/identidade-visual/  302

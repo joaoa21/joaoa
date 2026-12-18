@@ -23,6 +23,9 @@ export default {
     ['/assets/img/og-servicos.jpg', '/assets/img/og-servicos-en.jpg'],
   ],
   dict: {
+    'Landing page de um assistente financeiro com IA no WhatsApp e no app, com cenas animadas pela rolagem.': 'Landing page for an AI financial assistant on WhatsApp and in the app, with scenes animated on scroll.',
+    'Landing page do Mentor Money no computador e no celular': 'Mentor Money landing page on desktop and mobile',
+    'Portal de games com cara de revista, com página por jogo, painel de publicação e busca.': 'A gaming portal that reads like a magazine, with a page for each game, a publishing panel and search.',
     'Veja o que muda o preço de um site': 'See what changes the price of a website (in Portuguese)',
     'Mais de 30 ferramentas de imagem e PDF, com IA, direto no navegador.': 'More than 30 image and PDF tools, with AI, right in the browser.',
     'Emails HTML com 8 modelos para Gmail e Outlook e links de WhatsApp com QR Code.': 'HTML emails with 8 templates for Gmail and Outlook, plus WhatsApp links with a QR Code.',

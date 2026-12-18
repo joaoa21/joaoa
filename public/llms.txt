@@ -19,13 +19,14 @@ Contato: WhatsApp +55 81 98878-0144 · joaoams6@gmail.com · LinkedIn https://ww
 
 - [Todos os projetos](https://joaoa.com.br/projetos/): design digital, sites, identidade visual, campanhas, CRM e gamificação.
 - [Sites](https://joaoa.com.br/projetos/sites/): sites e experiências digitais, do conceito e design à implementação.
+- [Mentor Money](https://joaoa.com.br/projetos/sites/mentor-money/): landing page de um assistente financeiro com IA no WhatsApp e no app, com cenas animadas pela rolagem, do design no Figma ao código e à publicação.
+- [Allure](https://joaoa.com.br/projetos/sites/allure/): site institucional de limpeza com drone e conservação, com serviços em tela cheia que se substituem pela rolagem.
+- [Ide Sertão Café](https://joaoa.com.br/projetos/sites/ide-sertao/): landing page de um café missionário de Recife, com cenas pela rolagem e pedido montado direto no WhatsApp.
+- [Portal do Debate](https://joaoa.com.br/projetos/sites/portal-do-debate/): blog de jornalismo político de Pernambuco, em WordPress com tema próprio feito do zero, sem page builder.
 - [MS Corretora de Seguros](https://joaoa.com.br/projetos/sites/ms-corretora/): site institucional com coberturas, seguradoras parceiras e cotação pelo WhatsApp.
-- [Propostaria](https://joaoa.com.br/projetos/sites/propostaria/): landing page de um app de propostas comerciais, com exemplo de proposta, demonstração de aceite com assinatura e planos.
-- [Vértice Facilities](https://joaoa.com.br/projetos/sites/vertice/): site institucional de uma empresa de facilities de Recife, com limpeza de fachadas por drone, página de vagas e pedido de orçamento.
 - [Novo Save (site)](https://joaoa.com.br/projetos/sites/novo-save/): portal de games com cara de revista: manchete, últimas notícias, guias, reviews e uma página por jogo, com painel de publicação e busca.
 - [Clube de Ouro](https://joaoa.com.br/projetos/sites/clube-de-ouro/): programa de fidelidade com dez níveis, leaderboard e loja de recompensas, desenhado e programado do layout ao código.
 - [Kompres](https://joaoa.com.br/projetos/sites/kompres/): mais de 30 ferramentas de imagem e PDF que rodam no navegador: comprimir, converter, redimensionar, recortar, marca d'água, remover fundo e melhorar resolução com IA, juntar, dividir, organizar, comprimir e assinar PDFs.
-- [Email Generator](https://joaoa.com.br/projetos/sites/email-generator/): ferramentas para criar emails HTML a partir de 8 modelos, compatíveis com Gmail e Outlook, e gerar links de WhatsApp com mensagem, link curto e QR Code.
 - [Email Design](https://joaoa.com.br/projetos/email-design/): emails HTML responsivos, com modo escuro e compatíveis com o Outlook: campanhas de CRM em produção e sequências para SaaS, e-commerce, finanças e seguros e newsletters. Versão em inglês: https://joaoa.com.br/en/projects/email-design/
 - [Identidade Visual](https://joaoa.com.br/projetos/identidade-visual/): identidades visuais do símbolo às aplicações (cores, tipografia, papelaria, fachada, uniforme e redes). Versão em inglês: https://joaoa.com.br/en/projects/brand-identity/
 - [MS Corretora](https://joaoa.com.br/projetos/identidade-visual/ms-corretora/): identidade visual (seguros). A MS Corretora atua há mais de 15 anos com seguros de vida, auto, residencial, moto, viagem e empresarial.

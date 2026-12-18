@@ -130,7 +130,7 @@ html.js:not(.reduce-motion):not(.motion-fallback) .pcard:not(.is-visible) .pcard
   clip-path: inset(0 0 100% 0);
 }
 
-html.js:not(.reduce-motion):not(.motion-fallback) .pcard:not(.is-visible) .pcard-preview img {
+html.js:not(.reduce-motion):not(.motion-fallback) .pcard:not(.is-visible) .pcard-preview :is(img, video) {
   transform: scale(1.08);
 }
 
@@ -157,7 +157,7 @@ html.js:not(.reduce-motion):not(.motion-fallback) .hub-title:not(.is-visible),
 html.js:not(.reduce-motion):not(.motion-fallback) .hub-desc:not(.is-visible),
 html.js:not(.reduce-motion):not(.motion-fallback) .pcard:not(.is-visible),
 html.js:not(.reduce-motion):not(.motion-fallback) .pcard:not(.is-visible) .pcard-preview,
-html.js:not(.reduce-motion):not(.motion-fallback) .pcard:not(.is-visible) .pcard-preview img,
+html.js:not(.reduce-motion):not(.motion-fallback) .pcard:not(.is-visible) .pcard-preview :is(img, video),
 html.js:not(.reduce-motion):not(.motion-fallback) .pcard:not(.is-visible) .pcard-body > *,
 html.js:not(.reduce-motion):not(.motion-fallback) .hub-back-section > *:not(.is-visible),
 html.js:not(.reduce-motion):not(.motion-fallback) .hub-cta > *:not(.is-visible),
@@ -256,8 +256,8 @@ footer {
 
 .site-nav.scrolled {
   top: 1rem;
-  max-width: min(96%, 56rem);
-  padding: var(--space-3) var(--space-2) var(--space-3) var(--space-5);
+  max-width: min(96%, 57rem);
+  padding: var(--space-3) var(--space-3) var(--space-3) var(--space-5);
   border-color: var(--line);
   border-radius: var(--radius-md);
   background: var(--glass);
@@ -327,29 +327,30 @@ footer {
   }
 }
 
+/* Fale comigo: versão compacta do botão sweep (a caixa da seta cresce no hover) */
 .nav-cta {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-2);
-  padding: var(--space-2) var(--space-4);
+  gap: .5rem;
+  padding: .55rem 1.05rem;
   border: 1px solid var(--fg);
-  border-radius: var(--radius-md);
+  border-radius: 10px;
   background: var(--fg);
   color: var(--bg);
-  font-size: var(--fs-small);
-  font-weight: var(--fw-semibold);
-  letter-spacing: var(--ls-label);
+  font-size: .9rem;
+  font-weight: 600;
+  letter-spacing: .04em;
   text-decoration: none;
   white-space: nowrap;
-  transition: background-color var(--dur-base) var(--ease-out), color var(--dur-base) var(--ease-out);
+  transition: background-color .3s ease, color .3s ease;
 }
 
 .nav-cta i {
   display: inline-flex;
   align-items: center;
-  font-size: var(--fs-label);
+  font-size: .7rem;
   line-height: 0;
-  transition: transform var(--dur-base) var(--ease-out);
+  transition: transform .3s ease;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -410,7 +411,7 @@ footer {
   color: var(--bg);
   font-size: var(--fs-small);
   font-weight: var(--fw-semibold);
-  letter-spacing: var(--ls-label);
+  letter-spacing: .05em;
   text-transform: uppercase;
   white-space: nowrap;
   transition: color var(--dur-base) var(--ease-out);
@@ -465,7 +466,7 @@ footer {
   color: var(--bg);
   font-size: var(--fs-small);
   font-weight: var(--fw-semibold);
-  letter-spacing: var(--ls-label);
+  letter-spacing: .05em;
   text-transform: uppercase;
   white-space: nowrap;
 }
@@ -498,6 +499,10 @@ footer {
 
   .btn-sweep-back:hover .sweep-ic i {
     transform: translateX(-3px);
+  }
+
+  .btn-sweep:not(.btn-sweep-back):hover .sweep-ic i {
+    transform: translateX(3px);
   }
 }
 
@@ -608,7 +613,7 @@ footer {
   background: var(--black);
 }
 
-.pcard-preview img {
+.pcard-preview :is(img, video) {
   display: block;
   width: 100%;
   height: 100%;
@@ -775,8 +780,8 @@ footer {
   }
 
   .nav-cta {
-    padding: var(--space-3) var(--space-6);
-    font-size: var(--fs-small);
+    padding: .8rem 1.5rem;
+    font-size: .9rem;
   }
 }
 

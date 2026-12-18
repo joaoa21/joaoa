@@ -328,7 +328,7 @@ function contactSection({ gsap, SplitText }) {
   const timeline = gsap.timeline({ defaults: { ease: 'power3.out' }, scrollTrigger: onEnter(side) });
 
   timeline
-    .from($('.btn', side), { autoAlpha: 0, y: 20, duration: 0.8, clearProps: 'all' }, 0)
+    .from($('.btn-sweep', side), { autoAlpha: 0, y: 20, duration: 0.8, clearProps: 'all' }, 0)
     .from($$('.contact-lines a', side), { autoAlpha: 0, x: -16, duration: 0.7, stagger: 0.1, clearProps: 'all' }, 0.15)
     .from($('.contact-divider', side), { scaleX: 0, transformOrigin: '0% 50%', duration: 1, ease: 'power3.inOut', clearProps: 'transform' }, 0.3)
     .from($$('.contact-social-item', side), {

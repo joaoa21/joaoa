@@ -10,7 +10,12 @@
 .ed-skills-list span{color:var(--soft);font-size:var(--fs-small);line-height:var(--lh-body)}
 
 /* ---------- Filtros ---------- */
-.ed-filters{padding-bottom:var(--space-4)}
+/* seções e filtro no mesmo container do cabeçalho e das outras páginas de projetos (hub.css) */
+.ed-page .work-section,
+.ed-page .ed-filters{max-width:none;margin:0;padding-inline:max(var(--gutter),calc((100vw - var(--container)) / 2))}
+.ed-page .ed-filters{padding-block:0}
+/* filtro colado na linha do primeiro grupo */
+.ed-page .ed-filters + .ed-group{padding-top:var(--space-6)}
 .ed-filters button{display:inline-flex;align-items:center;min-height:44px;padding:var(--space-3) var(--space-4);border:1px solid var(--line);border-radius:var(--radius-md);background:none;color:var(--soft);font:inherit;font-size:var(--fs-small);cursor:pointer;transition:background var(--dur-fast), color var(--dur-fast), border-color var(--dur-fast)}
 @media (hover: hover) and (pointer: fine) {
   .ed-filters button:hover {

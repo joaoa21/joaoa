@@ -103,10 +103,7 @@ const schema = {
 <h1 class="hub-title">{head.h1}<span class="dot">.</span></h1>
 <p class="hub-desc">{head.intro}</p>
 <div class="svc-actions">
-<a class="btn" href={whatsapp} rel="noopener" target="_blank">
-<span>Pedir orçamento</span>
-<i aria-hidden="true" class="fa-solid fa-arrow-right"></i>
-</a>
+<a class="btn-sweep" href={whatsapp} rel="noopener" target="_blank"><span>Pedir orçamento</span><span aria-hidden="true" class="sweep-ic"><i class="fa-solid fa-arrow-right"></i></span></a>
 <a class="svc-link svc-link--down mono" href="#projetos">{head.projectsLabel || 'Ver projetos'} <i aria-hidden="true" class="fa-solid fa-arrow-right"></i></a>
 </div>
 </header>
@@ -192,10 +189,7 @@ const schema = {
 
 <section aria-labelledby="titulo-contato" class="hub-cta" id="contato">
 <h2 id="titulo-contato">{cta}<span class="dot">?</span></h2>
-<a class="btn" href={whatsapp} rel="noopener" target="_blank">
-<span>Pedir orçamento</span>
-<i aria-hidden="true" class="fa-solid fa-arrow-right"></i>
-</a>
+<a class="btn-sweep" href={whatsapp} rel="noopener" target="_blank"><span>Pedir orçamento</span><span aria-hidden="true" class="sweep-ic"><i class="fa-solid fa-arrow-right"></i></span></a>
 <Socials />
 </section>
 </main>

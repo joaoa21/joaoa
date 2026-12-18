@@ -7,7 +7,7 @@
   .hero-title { max-width:none; width:100%; font-size:var(--fs-display); line-height:1; }
   .hero-profile { justify-content:center; margin-top:var(--space-6); }
   .hero-cta { width:auto; align-items:center; margin-top:var(--space-6); gap:var(--space-3); }
-  .hero-cta .btn, .hero-cta .btn-reveal { width:auto; min-width:178px; max-width:100%; }
+  .hero-cta .btn-sweep, .hero-cta .btn-reveal { width:auto; min-width:178px; max-width:100%; }
   .hero-cta .btn-reveal { min-width:178px; }
   .hero-cta .btn-reveal .rv-txt { margin-left:var(--space-16); }
   .contact { display:block; }

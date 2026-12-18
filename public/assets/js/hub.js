@@ -129,7 +129,7 @@ function animateCard(card, delay = 0) {
   card.dataset.revealed = 'true';
 
   const preview = card.querySelector('.pcard-preview');
-  const image = preview?.querySelector('img');
+  const image = preview?.querySelector('img, video');
   const content = [...card.querySelectorAll('.pcard-body > *')];
   const duration = isMobileMotion ? .68 : .9;
 
@@ -328,4 +328,13 @@ setupInterfaceAnimations();
 document.addEventListener('portfolio:preview', event => {
  if(event.detail.active) lenis?.stop();
  else if(!mobileMenu.isOpen()) lenis?.start();
+});
+
+// Capas de card em vídeo: tocam só enquanto aparecem na tela; com movimento reduzido ficam na imagem parada.
+document.querySelectorAll('video.pcard-video').forEach((video) => {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting) video.play().catch(() => {});
+    else video.pause();
+  }, { threshold: 0.2 }).observe(video);
 });

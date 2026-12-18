@@ -1,0 +1,104 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import Hud from '../../../../components/Hud.astro';
+import SiteFooter from '../../../../components/SiteFooter.astro';
+import SiteNav from '../../../../components/SiteNav.astro';
+import Socials from '../../../../components/Socials.astro';
+
+export const page = {
+  updated: "2026-12-18",
+  title: "Mentor Money | Sites | João Alberto",
+  description: "Landing page do Mentor Money, assistente financeiro com IA no WhatsApp e no app, com cenas animadas pela rolagem. Do design no Figma ao código e à publicação.",
+  ogType: "article",
+  ogImage: "/assets/projetos/sites/mentor-money/d-hero.webp",
+  ogImageAlt: "Site do Mentor Money no computador e no celular",
+};
+---
+<Base {...page}>
+<Fragment slot="boot">
+<script is:inline>(()=>{const root=document.documentElement;root.classList.add("js");if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)root.classList.add("reduce-motion");const releaseMotion=()=>root.classList.add("motion-fallback");window.__hubMotionFallback=window.setTimeout(releaseMotion,2200);window.__caseMotionFallback=window.setTimeout(releaseMotion,2200);})();</script>
+</Fragment>
+<Fragment slot="head">
+<link href="/assets/css/icons.css" rel="stylesheet"/>
+<link href="/assets/css/hub.css" rel="stylesheet"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700&family=Inter:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link href="/assets/css/case.css" rel="stylesheet"/>
+<link href="/assets/css/portfolio.css" rel="stylesheet"/>
+<link href="/assets/css/sites.css" rel="stylesheet"/>
+<link href="/assets/css/case-video.css" rel="stylesheet"/>
+<link rel="stylesheet" href="/assets/css/contact-socials.css"/>
+<link href="/assets/css/nav-projects.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<noscript><link href="/assets/css/nav-projects.css" rel="stylesheet"/></noscript>
+<link href="/assets/css/lang-menu.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<noscript><link href="/assets/css/lang-menu.css" rel="stylesheet"/></noscript>
+<script is:inline type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": "Site Mentor Money",
+  "mainEntityOfPage": "https://joaoa.com.br/projetos/sites/mentor-money/",
+  "image": "https://joaoa.com.br/assets/projetos/sites/mentor-money/d-hero.webp",
+  "description": "Landing page do Mentor Money, assistente financeiro com IA no WhatsApp e no app, com cenas animadas pela rolagem. Do design no Figma ao código e à publicação.",
+  "genre": "Site",
+  "creator": {
+    "@id": "https://joaoa.com.br/#person"
+  },
+  "inLanguage": "pt-BR"
+}
+</script>
+<script is:inline type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Início", "item": "https://joaoa.com.br/"}, {"@type": "ListItem", "position": 2, "name": "Projetos", "item": "https://joaoa.com.br/projetos/"}, {"@type": "ListItem", "position": 3, "name": "Sites", "item": "https://joaoa.com.br/projetos/sites/"}, {"@type": "ListItem", "position": 4, "name": "Mentor Money", "item": "https://joaoa.com.br/projetos/sites/mentor-money/"}]}</script>
+</Fragment>
+<a class="skip-link" href="#conteudo">Ir para o conteúdo</a><Hud /><SiteNav current="projetos" /><main class="case-shell site-case site-case--lime" id="conteudo">
+<section class="site-intro case-container">
+<a class="case-back-link mono" href="/projetos/sites/"><i aria-hidden="true" class="fa-solid fa-arrow-left"></i> Voltar para sites</a>
+<div class="site-intro-grid"><div><p class="case-kicker mono"><span class="case-rule"></span>SITES / FINANÇAS COM IA</p><h1 class="site-case-title case-reveal">Mentor Money<span class="dot">.</span></h1><p class="site-lead case-reveal">Um assistente financeiro que entende você.</p></div><div class="site-intro-side case-reveal"><p>Site do Mentor Money, assistente financeiro com IA que registra despesas, acompanha orçamentos e lembra compromissos, no WhatsApp ou no app. A página conta o produto pela rolagem: cada seção tem a sua cena.</p><a class="btn-sweep" href="https://mentormoney.com.br/" target="_blank" rel="noopener"><span>Acessar o site</span><span aria-hidden="true" class="sweep-ic"><i class="fa-solid fa-arrow-right"></i></span></a></div></div>
+</section>
+<section class="cv-scenes case-container" aria-label="Cenas do site Mentor Money no computador e no celular">
+<article class="cv-row">
+<div class="cv-text case-reveal"><span class="mono">01 / 05</span><h3>Abertura</h3><p>Ao rolar, o celular da abertura encolhe até virar a tela do meio de um trio, com os balões de conversa saindo de cena.</p></div>
+<figure class="cv-media case-reveal" data-cv aria-label="Abertura: vídeo da cena no computador e no celular"><div class="cv-browser"><div class="cv-bar" aria-hidden="true"><i></i><i></i><i></i><span>mentormoney.com.br</span></div><video src="/assets/projetos/sites/mentor-money/d-hero.mp4" poster="/assets/projetos/sites/mentor-money/d-hero.webp" width="1600" height="1000" muted playsinline loop preload="none" aria-hidden="true"></video></div><div class="cv-phone"><video src="/assets/projetos/sites/mentor-money/m-hero.mp4" poster="/assets/projetos/sites/mentor-money/m-hero.webp" width="540" height="1168" muted playsinline loop preload="none" aria-hidden="true"></video></div></figure>
+</article>
+<article class="cv-row">
+<div class="cv-text case-reveal"><span class="mono">02 / 05</span><h3>Painel</h3><p>Um ponto verde cresce até virar o painel da marca, e o celular sobe de dentro dele com a conversa do WhatsApp rodando.</p></div>
+<figure class="cv-media case-reveal" data-cv aria-label="Painel: vídeo da cena no computador e no celular"><div class="cv-browser"><div class="cv-bar" aria-hidden="true"><i></i><i></i><i></i><span>mentormoney.com.br</span></div><video src="/assets/projetos/sites/mentor-money/d-reveal.mp4" poster="/assets/projetos/sites/mentor-money/d-reveal.webp" width="1600" height="1000" muted playsinline loop preload="none" aria-hidden="true"></video></div><div class="cv-phone"><video src="/assets/projetos/sites/mentor-money/m-reveal.mp4" poster="/assets/projetos/sites/mentor-money/m-reveal.webp" width="540" height="1168" muted playsinline loop preload="none" aria-hidden="true"></video></div></figure>
+</article>
+<article class="cv-row">
+<div class="cv-text case-reveal"><span class="mono">03 / 05</span><h3>Como funciona</h3><p>Três passos que avançam sozinhos: conversar no WhatsApp, o Mentor organizar e consultar os gastos.</p></div>
+<figure class="cv-media case-reveal" data-cv aria-label="Como funciona: vídeo da cena no computador e no celular"><div class="cv-browser"><div class="cv-bar" aria-hidden="true"><i></i><i></i><i></i><span>mentormoney.com.br</span></div><video src="/assets/projetos/sites/mentor-money/d-steps.mp4" poster="/assets/projetos/sites/mentor-money/d-steps.webp" width="1600" height="1000" muted playsinline loop preload="none" aria-hidden="true"></video></div><div class="cv-phone"><video src="/assets/projetos/sites/mentor-money/m-steps.mp4" poster="/assets/projetos/sites/mentor-money/m-steps.webp" width="540" height="1168" muted playsinline loop preload="none" aria-hidden="true"></video></div></figure>
+</article>
+<article class="cv-row">
+<div class="cv-text case-reveal"><span class="mono">04 / 05</span><h3>Planos</h3><p>A seção entra como um cartão com margens e cresce até ocupar a largura toda enquanto sobe.</p></div>
+<figure class="cv-media case-reveal" data-cv aria-label="Planos: vídeo da cena no computador e no celular"><div class="cv-browser"><div class="cv-bar" aria-hidden="true"><i></i><i></i><i></i><span>mentormoney.com.br</span></div><video src="/assets/projetos/sites/mentor-money/d-plans.mp4" poster="/assets/projetos/sites/mentor-money/d-plans.webp" width="1600" height="1000" muted playsinline loop preload="none" aria-hidden="true"></video></div><div class="cv-phone"><video src="/assets/projetos/sites/mentor-money/m-plans.mp4" poster="/assets/projetos/sites/mentor-money/m-plans.webp" width="540" height="1168" muted playsinline loop preload="none" aria-hidden="true"></video></div></figure>
+</article>
+<article class="cv-row">
+<div class="cv-text case-reveal"><span class="mono">05 / 05</span><h3>Segurança</h3><p>Os cartões de privacidade se empilham: o de baixo recua enquanto o próximo sobe por cima.</p></div>
+<figure class="cv-media case-reveal" data-cv aria-label="Segurança: vídeo da cena no computador e no celular"><div class="cv-browser"><div class="cv-bar" aria-hidden="true"><i></i><i></i><i></i><span>mentormoney.com.br</span></div><video src="/assets/projetos/sites/mentor-money/d-sec.mp4" poster="/assets/projetos/sites/mentor-money/d-sec.webp" width="1600" height="1000" muted playsinline loop preload="none" aria-hidden="true"></video></div><div class="cv-phone"><video src="/assets/projetos/sites/mentor-money/m-sec.mp4" poster="/assets/projetos/sites/mentor-money/m-sec.webp" width="540" height="1168" muted playsinline loop preload="none" aria-hidden="true"></video></div></figure>
+</article>
+</section>
+<section class="cv-proc case-container" aria-labelledby="processo-title">
+<div class="cv-proc-head"><div class="case-reveal"><div class="case-section-label mono"><span class="case-rule"></span>Processo</div><h2 class="case-heading case-heading--context" id="processo-title">Do design ao código.</h2></div>
+<p class="case-reveal">Fiz o Mentor Money do começo ao fim: o design no Figma, com style guide, componentes, telas em três tamanhos e o que cada cena faz na rolagem, depois o código e a publicação do site.</p></div>
+<ol class="cv-steps case-reveal">
+<li><span class="mono">01</span><b>Design</b><p>Direção visual e telas no Figma, com uma cena por seção para contar o produto pela rolagem.</p></li>
+<li><span class="mono">02</span><b>Style guide</b><p>Cores, tipografia, componentes e o tempo de cada cena, documentados para a equipe.</p></li>
+<li><span class="mono">03</span><b>Código</b><p>Nuxt, com GSAP e Lenis conduzindo as cenas, do celular ao computador.</p></li>
+<li><span class="mono">04</span><b>No ar</b><p>Publicado em mentormoney.com.br.</p></li>
+</ol>
+<figure class="cv-board case-reveal"><img src="/assets/projetos/sites/mentor-money/fig-sg.webp" srcset="/assets/projetos/sites/mentor-money/fig-sg-md.webp 1200w, /assets/projetos/sites/mentor-money/fig-sg.webp 2400w" sizes="(max-width: 1340px) calc(100vw - 8vw), 1216px" alt="Guia de estilo com as cores e a tipografia do Mentor Money" width="2400" height="1482" loading="lazy" decoding="async"><figcaption>Guia de estilo: cada cor aponta para a variável CSS do site; Host Grotesk para tudo e Geist Mono para valores.</figcaption></figure>
+<div class="cv-pair">
+<figure class="cv-board case-reveal"><img src="/assets/projetos/sites/mentor-money/fig-botoes.webp" srcset="/assets/projetos/sites/mentor-money/fig-botoes-md.webp 1200w, /assets/projetos/sites/mentor-money/fig-botoes.webp 1872w" sizes="(max-width: 1340px) calc(100vw - 8vw), 1216px" alt="Componente de botão com estilos, estados e tamanhos" width="1872" height="660" loading="lazy" decoding="async"><figcaption>Botões: cinco estilos, com padrão, hover e foco.</figcaption></figure>
+<figure class="cv-board case-reveal"><img src="/assets/projetos/sites/mentor-money/fig-seguranca.webp" srcset="/assets/projetos/sites/mentor-money/fig-seguranca-md.webp 1200w, /assets/projetos/sites/mentor-money/fig-seguranca.webp 1780w" sizes="(max-width: 1340px) calc(100vw - 8vw), 1216px" alt="Cartões da seção de segurança" width="1780" height="1132" loading="lazy" decoding="async"><figcaption>Cartões de segurança.</figcaption></figure>
+</div>
+<figure class="cv-board case-reveal"><img src="/assets/projetos/sites/mentor-money/fig-telas-app.webp" srcset="/assets/projetos/sites/mentor-money/fig-telas-app-md.webp 1200w, /assets/projetos/sites/mentor-money/fig-telas-app.webp 2400w" sizes="(max-width: 1340px) calc(100vw - 8vw), 1216px" alt="Celular e telas do app usadas nas cenas" width="2400" height="890" loading="lazy" decoding="async"><figcaption>Celular e telas do app que aparecem nas cenas.</figcaption></figure>
+<figure class="cv-board case-reveal"><img src="/assets/projetos/sites/mentor-money/fig-cena-hero.webp" srcset="/assets/projetos/sites/mentor-money/fig-cena-hero-md.webp 1200w, /assets/projetos/sites/mentor-money/fig-cena-hero.webp 2400w" sizes="(max-width: 1340px) calc(100vw - 8vw), 1216px" alt="Quadros da cena de abertura em quatro momentos da rolagem" width="2400" height="672" loading="lazy" decoding="async"><figcaption>Cenas e estados: o que a rolagem anima em cada momento, com os tempos tirados do código.</figcaption></figure>
+<figure class="cv-board case-reveal cv-board--tall"><img src="/assets/projetos/sites/mentor-money/fig-telas3.webp" srcset="/assets/projetos/sites/mentor-money/fig-telas3-md.webp 1200w, /assets/projetos/sites/mentor-money/fig-telas3.webp 1975w" sizes="(max-width: 1340px) calc(100vw - 8vw), 1216px" alt="Landing em 1440, 820 e 390 pixels lado a lado" width="1975" height="2560" loading="lazy" decoding="async"><figcaption>A landing em 1440, 820 e 390 px, montada com os componentes.</figcaption></figure>
+</section>
+<section class="site-next case-container case-reveal"><div><p class="mono">CONTINUE EXPLORANDO</p><h2>Outro site, outra ideia.</h2></div><a class="site-next-link" href="/projetos/sites/allure/"><img src="/assets/projetos/sites/allure/cover.webp" alt="" width="1200" height="750" loading="lazy"/><span>Allure</span><i aria-hidden="true" class="fa-solid fa-arrow-right"></i></a></section>
+<section aria-label="Navegação para a página anterior" class="case-back-section case-reveal"><a class="btn-sweep btn-sweep-back" href="/projetos/sites/"><span>Voltar aos sites</span><span aria-hidden="true" class="sweep-ic"><i class="fa-solid fa-arrow-left"></i></span></a></section><section class="case-cta"><h2 class="case-reveal">Vamos criar seu próximo site<span class="dot">?</span></h2><a class="btn-sweep case-reveal" href="/#contato"><span>Fale comigo</span><span aria-hidden="true" class="sweep-ic"><i class="fa-solid fa-arrow-right"></i></span></a>
+<a class="cta-service-link case-reveal mono" href="/criacao-de-sites/">Como funciona a criação de sites <i aria-hidden="true" class="fa-solid fa-arrow-right"></i></a>
+<Socials />
+</section>
+</main><SiteFooter /><script is:inline src="https://cdn.jsdelivr.net/npm/lenis@1.3.13/dist/lenis.min.js"></script><script is:inline src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script><script is:inline src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script><script is:inline src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js"></script><script is:inline src="/assets/js/hub.js" type="module"></script><script is:inline src="/assets/js/case.js" type="module"></script><script is:inline src="/assets/js/case-video.js" defer></script><script is:inline src="/assets/js/lang-menu.js" defer></script>
+</Base>

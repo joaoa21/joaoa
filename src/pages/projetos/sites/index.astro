@@ -6,11 +6,11 @@ import SiteNav from '../../../components/SiteNav.astro';
 import Socials from '../../../components/Socials.astro';
 
 export const page = {
-  updated: "2026-11-06",
+  updated: "2026-12-18",
   title: "Sites e Experiências Web | João Alberto",
   description: "Uma seleção de sites e experiências digitais desenvolvidos por João Alberto, do conceito e design à implementação.",
-  ogImage: "/assets/img/og-sites.jpg",
-  ogImageAlt: "Kompres e Email Generator, sites desenvolvidos por João Alberto",
+  ogImage: "/assets/img/og-sites.jpg?v=2026121801",
+  ogImageAlt: "MS Corretora e Mentor Money, sites desenvolvidos por João Alberto",
 };
 ---
 <Base {...page}>
@@ -50,32 +50,32 @@ export const page = {
       {
         "@type": "ListItem",
         "position": 1,
+        "name": "Mentor Money",
+        "url": "https://joaoa.com.br/projetos/sites/mentor-money/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Allure",
+        "url": "https://joaoa.com.br/projetos/sites/allure/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Ide Sertão Café",
+        "url": "https://joaoa.com.br/projetos/sites/ide-sertao/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
         "name": "MS Corretora de Seguros",
         "url": "https://joaoa.com.br/projetos/sites/ms-corretora/"
       },
       {
         "@type": "ListItem",
-        "position": 2,
-        "name": "Propostaria",
-        "url": "https://joaoa.com.br/projetos/sites/propostaria/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 3,
-        "name": "Vértice Facilities",
-        "url": "https://joaoa.com.br/projetos/sites/vertice/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 4,
+        "position": 5,
         "name": "Novo Save",
         "url": "https://joaoa.com.br/projetos/sites/novo-save/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 5,
-        "name": "Clube de Ouro",
-        "url": "https://joaoa.com.br/projetos/sites/clube-de-ouro/"
       },
       {
         "@type": "ListItem",
@@ -86,8 +86,14 @@ export const page = {
       {
         "@type": "ListItem",
         "position": 7,
-        "name": "Email Generator",
-        "url": "https://joaoa.com.br/projetos/sites/email-generator/"
+        "name": "Portal do Debate",
+        "url": "https://joaoa.com.br/projetos/sites/portal-do-debate/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 8,
+        "name": "Clube de Ouro",
+        "url": "https://joaoa.com.br/projetos/sites/clube-de-ouro/"
       }
     ]
   }
@@ -118,27 +124,30 @@ export const page = {
 <p class="hub-desc">Sites institucionais e ferramentas web, do design ao código. Conheça cada projeto, explore a interface e acesse a experiência completa.</p>
 </header>
 <!-- ============ GRID DE CARDS ============ -->
-<section aria-label="Sites desenvolvidos por João Alberto" class="hub-grid hub-grid--sites"><a class="pcard site-card" href="/projetos/sites/ms-corretora/">
+<section aria-label="Sites desenvolvidos por João Alberto" class="hub-grid hub-grid--sites"><a class="pcard site-card" href="/projetos/sites/mentor-money/">
+<div class="pcard-preview"><video class="pcard-video" muted playsinline loop preload="metadata" width="1200" height="750" poster="/assets/projetos/sites/mentor-money/cover.webp" aria-label="Landing page do Mentor Money no computador e no celular"><source src="/assets/projetos/sites/mentor-money/cover.mp4" type="video/mp4"/></video></div>
+<div class="pcard-body"><p class="site-card-kind mono">FINANÇAS COM IA</p><h2 class="pcard-title">Mentor Money</h2><p class="pcard-desc">Landing page de um assistente financeiro com IA no WhatsApp e no app, com cenas animadas pela rolagem.</p><ul class="site-tags" aria-label="Destaques"><li>Landing page</li><li>Animações de rolagem</li><li>Do Figma ao código</li></ul><span class="pcard-link">Conhecer o projeto <i aria-hidden="true" class="fa-solid fa-arrow-right"></i></span></div></a>
+<a class="pcard site-card" href="/projetos/sites/allure/">
+<div class="pcard-preview"><video class="pcard-video" muted playsinline loop preload="metadata" width="1200" height="750" poster="/assets/projetos/sites/allure/cover.webp" aria-label="Site da Allure no computador e no celular"><source src="/assets/projetos/sites/allure/cover.mp4" type="video/mp4"/></video></div>
+<div class="pcard-body"><p class="site-card-kind mono">LIMPEZA COM DRONE</p><h2 class="pcard-title">Allure</h2><p class="pcard-desc">Site institucional de limpeza com drone e conservação, com serviços em tela cheia que se substituem pela rolagem.</p><ul class="site-tags" aria-label="Destaques"><li>Site institucional</li><li>Animações de rolagem</li><li>Design e código</li></ul><span class="pcard-link">Conhecer o projeto <i aria-hidden="true" class="fa-solid fa-arrow-right"></i></span></div></a>
+<a class="pcard site-card" href="/projetos/sites/ide-sertao/">
+<div class="pcard-preview"><video class="pcard-video" muted playsinline loop preload="metadata" width="1200" height="750" poster="/assets/projetos/sites/ide-sertao/cover.webp" aria-label="Landing page do Ide Sertão Café no computador e no celular"><source src="/assets/projetos/sites/ide-sertao/cover.mp4" type="video/mp4"/></video></div>
+<div class="pcard-body"><p class="site-card-kind mono">CAFÉ MISSIONÁRIO</p><h2 class="pcard-title">Ide Sertão Café</h2><p class="pcard-desc">Landing page de um café missionário de Recife, com cenas pela rolagem e o pedido montado direto no WhatsApp.</p><ul class="site-tags" aria-label="Destaques"><li>Landing page</li><li>Animações de rolagem</li><li>Pedido no WhatsApp</li></ul><span class="pcard-link">Conhecer o projeto <i aria-hidden="true" class="fa-solid fa-arrow-right"></i></span></div></a>
+<a class="pcard site-card" href="/projetos/sites/ms-corretora/">
 <div class="pcard-preview"><img alt="Site da MS Corretora de Seguros no computador e no celular" decoding="async" width="1200" height="750" src="/assets/projetos/sites/ms-corretora/cover.webp?v=2026102901"/></div>
 <div class="pcard-body"><p class="site-card-kind mono">INSTITUCIONAL</p><h2 class="pcard-title">MS Corretora</h2><p class="pcard-desc">Site institucional de uma corretora de seguros: coberturas, seguradoras parceiras e cotação pelo WhatsApp.</p><ul class="site-tags" aria-label="Destaques"><li>Site institucional</li><li>Cotação pelo WhatsApp</li><li>Página de produtos</li></ul><span class="pcard-link">Conhecer o projeto <i aria-hidden="true" class="fa-solid fa-arrow-right"></i></span></div></a>
-<a class="pcard site-card" href="/projetos/sites/propostaria/">
-<div class="pcard-preview"><img alt="Landing page da Propostaria no computador e no celular" decoding="async" width="1200" height="750" src="/assets/projetos/sites/propostaria/cover.webp?v=2026102901"/></div>
-<div class="pcard-body"><p class="site-card-kind mono">LANDING PAGE</p><h2 class="pcard-title">Propostaria</h2><p class="pcard-desc">Landing page de um app de propostas comerciais, com proposta de exemplo que muda com o ramo e demonstração de aceite.</p><ul class="site-tags" aria-label="Destaques"><li>Landing page</li><li>Demonstração interativa</li><li>Animações de rolagem</li></ul><span class="pcard-link">Conhecer o projeto <i aria-hidden="true" class="fa-solid fa-arrow-right"></i></span></div></a>
-<a class="pcard site-card" href="/projetos/sites/vertice/">
-<div class="pcard-preview"><img alt="Site da Vértice Facilities no computador e no celular" decoding="async" width="1200" height="750" src="/assets/projetos/sites/vertice/cover.webp"/></div>
-<div class="pcard-body"><p class="site-card-kind mono">FACILITIES</p><h2 class="pcard-title">Vértice Facilities</h2><p class="pcard-desc">Site institucional de uma empresa de facilities de Recife, com limpeza de fachadas por drone, página de vagas e pedido de orçamento.</p><ul class="site-tags" aria-label="Destaques"><li>Site institucional</li><li>Página de vagas</li><li>Pedido de orçamento</li></ul><span class="pcard-link">Conhecer o projeto <i aria-hidden="true" class="fa-solid fa-arrow-right"></i></span></div></a>
 <a class="pcard site-card" href="/projetos/sites/novo-save/">
 <div class="pcard-preview"><img alt="Portal Novo Save no computador e no celular" decoding="async" width="1200" height="750" src="/assets/projetos/sites/novo-save/cover.webp"/></div>
 <div class="pcard-body"><p class="site-card-kind mono">PORTAL DE GAMES</p><h2 class="pcard-title">Novo Save</h2><p class="pcard-desc">Portal de games com cara de revista: manchete, últimas notícias, guias, reviews e uma página por jogo, com painel de publicação e busca.</p><ul class="site-tags" aria-label="Destaques"><li>Portal de notícias</li><li>Página por jogo</li><li>Painel de publicação</li></ul><span class="pcard-link">Conhecer o projeto <i aria-hidden="true" class="fa-solid fa-arrow-right"></i></span></div></a>
-<a class="pcard site-card" href="/projetos/sites/clube-de-ouro/">
-<div class="pcard-preview"><img alt="Clube de Ouro no computador e no celular" decoding="async" width="1200" height="750" src="/assets/projetos/sites/clube-de-ouro/cover.webp?v=2026102901"/></div>
-<div class="pcard-body"><p class="site-card-kind mono">PRODUTO DIGITAL</p><h2 class="pcard-title">Clube de Ouro</h2><p class="pcard-desc">Programa de fidelidade gamificado de uma plataforma de iGaming, com dez níveis, leaderboard e loja de recompensas.</p><ul class="site-tags" aria-label="Destaques"><li>Design e front-end</li><li>10 níveis</li><li>Leaderboard e loja</li></ul><span class="pcard-link">Conhecer o projeto <i aria-hidden="true" class="fa-solid fa-arrow-right"></i></span></div></a>
 <a class="pcard site-card" href="/projetos/sites/kompres/">
 <div class="pcard-preview"><img alt="Kompres no computador e no celular" decoding="async" width="1200" height="750" src="/assets/projetos/sites/kompres/cover.webp?v=2026112901"/></div>
 <div class="pcard-body"><p class="site-card-kind mono">IMAGENS &amp; PDF</p><h2 class="pcard-title">Kompres</h2><p class="pcard-desc">Mais de 30 ferramentas de imagem e PDF no navegador: comprimir, recortar, marca d'água, remover fundo com IA e organizar PDFs.</p><ul class="site-tags" aria-label="Destaques"><li>+30 ferramentas</li><li>IA no navegador</li><li>Imagens e PDF</li></ul><span class="pcard-link">Conhecer o projeto <i aria-hidden="true" class="fa-solid fa-arrow-right"></i></span></div></a>
-<a class="pcard site-card" href="/projetos/sites/email-generator/">
-<div class="pcard-preview"><img alt="Email Generator no computador e no celular" decoding="async" width="1200" height="750" src="/assets/projetos/sites/email-generator/cover.webp?v=2026102901"/></div>
-<div class="pcard-body"><p class="site-card-kind mono">EMAIL &amp; WHATSAPP</p><h2 class="pcard-title">Email Generator</h2><p class="pcard-desc">Emails HTML a partir de 8 modelos, compatíveis com Gmail e Outlook, e links de WhatsApp com link curto e QR Code.</p><ul class="site-tags" aria-label="Destaques"><li>8 modelos</li><li>Gmail · Outlook</li><li>Link curto e QR Code</li></ul><span class="pcard-link">Conhecer o projeto <i aria-hidden="true" class="fa-solid fa-arrow-right"></i></span></div></a></section>
+<a class="pcard site-card" href="/projetos/sites/portal-do-debate/">
+<div class="pcard-preview"><img alt="Blog Portal do Debate no computador e no celular" decoding="async" loading="lazy" width="1200" height="750" src="/assets/projetos/sites/portal-do-debate/cover.webp"/></div>
+<div class="pcard-body"><p class="site-card-kind mono">BLOG EM WORDPRESS</p><h2 class="pcard-title">Portal do Debate</h2><p class="pcard-desc">Blog de jornalismo político de Pernambuco, em WordPress com tema próprio feito do zero, sem page builder.</p><ul class="site-tags" aria-label="Destaques"><li>Blog</li><li>WordPress</li><li>Tema próprio</li></ul><span class="pcard-link">Conhecer o projeto <i aria-hidden="true" class="fa-solid fa-arrow-right"></i></span></div></a>
+<a class="pcard site-card" href="/projetos/sites/clube-de-ouro/">
+<div class="pcard-preview"><img alt="Clube de Ouro no computador e no celular" decoding="async" width="1200" height="750" src="/assets/projetos/sites/clube-de-ouro/cover.webp?v=2026102901"/></div>
+<div class="pcard-body"><p class="site-card-kind mono">PRODUTO DIGITAL</p><h2 class="pcard-title">Clube de Ouro</h2><p class="pcard-desc">Programa de fidelidade gamificado de uma plataforma de iGaming, com dez níveis, leaderboard e loja de recompensas.</p><ul class="site-tags" aria-label="Destaques"><li>Design e front-end</li><li>10 níveis</li><li>Leaderboard e loja</li></ul><span class="pcard-link">Conhecer o projeto <i aria-hidden="true" class="fa-solid fa-arrow-right"></i></span></div></a></section>
 <!-- ============ VOLTAR ============ -->
 <section aria-label="Navegação de retorno" class="hub-back-section">
 <a class="btn-sweep btn-sweep-back" href="/projetos/">
@@ -149,9 +158,9 @@ export const page = {
 <!-- ============ CTA ============ -->
 <section aria-labelledby="titulo-contato" class="hub-cta">
 <h2 id="titulo-contato">Vamos trabalhar juntos<span class="dot">?</span></h2>
-<a class="btn" href="https://wa.me/5581988780144?text=Oi%20Jo%C3%A3o!" rel="noopener" target="_blank">
+<a class="btn-sweep" href="https://wa.me/5581988780144?text=Oi%20Jo%C3%A3o!" rel="noopener" target="_blank">
 <span>Entre em contato</span>
-<i aria-hidden="true" class="fa-solid fa-arrow-right"></i>
+<span aria-hidden="true" class="sweep-ic"><i class="fa-solid fa-arrow-right"></i></span>
 </a>
 <a class="cta-service-link mono" href="/criacao-de-sites/">Como funciona a criação de sites <i aria-hidden="true" class="fa-solid fa-arrow-right"></i></a>
 <Socials />

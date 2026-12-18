@@ -98,7 +98,7 @@ export default {
     'ao código': 'to code',
     'Sou designer e desenvolvedor front-end: desenho a interface e também coloco no ar. Mais recentemente, atuei num time de CRM, criando banners, pop-ups, emails em HTML e a identidade visual de missões, torneios e programas de fidelidade.': "I'm a designer and front-end developer: I design interfaces and build them, too. Most recently, I worked on a CRM team, creating banners, pop-ups, HTML emails and the visual identity of missions, tournaments and loyalty programs.",
     'Antes, passei por agências como diretor de arte e diretor de criação, liderando equipes em projetos de branding, identidade visual e campanhas para diferentes segmentos.': 'Before that, I worked at agencies as an art director and creative director, leading teams on branding, visual identity and campaign projects across industries.',
-    'Também crio ferramentas e produtos próprios, como o Kompres e o Email Generator.': 'I also build my own tools and products, such as Kompres and Email Generator.',
+    'Também crio ferramentas e produtos próprios, como o Kompres.': 'I also build my own tools and products, such as Kompres.',
     'Email HTML · Gamificação · Fidelidade': 'HTML email · Gamification · Loyalty',
     'Identidade visual · Campanhas': 'Visual identity · Campaigns',
     'IA GENERATIVA': 'GENERATIVE AI',
@@ -122,7 +122,7 @@ export default {
     'Web designer em Recife: criação de sites profissionais, landing pages, interfaces e emails HTML, do layout ao código. Atendo empresas de todo o Brasil.': 'Web designer and front-end developer in Brazil: websites, landing pages and HTML emails, from layout to code. Open to remote roles and freelance work.',
     'Peças de CRM e gamificação para iGaming': 'CRM and gamification work for iGaming',
     'Seleção de marcas e aplicações de identidade visual': 'Selection of brands and visual identity applications',
-    'Prévia das ferramentas web Kompres e Email Generator': 'Preview of the Kompres and Email Generator web tools',
+    'Prévia da ferramenta web Kompres': 'Preview of the Kompres web tool',
     'Aplicações da campanha OAB Pernambuco 2024': 'Applications from the OAB Pernambuco 2024 campaign',
   },
   jsonDict: {
