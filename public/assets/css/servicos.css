@@ -323,9 +323,10 @@ html.js:not(.reduce-motion) .svc-page .svc-actions { animation: svc-rise .9s var
 .svc-shimmer {
   --shimmer-dur: 2400ms;
   --shimmer-highlight: var(--fg);
-  --shimmer-band: 400%;
+  --shimmer-band: 300%;
   position: relative;
   display: inline-block;
+  color: color-mix(in oklch, var(--fg) 40%, transparent);
 }
 
 .svc-shimmer::before {
@@ -333,7 +334,7 @@ html.js:not(.reduce-motion) .svc-page .svc-actions { animation: svc-rise .9s var
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background-image: linear-gradient(90deg, transparent 0%, transparent 40%, var(--shimmer-highlight) 50%, transparent 60%, transparent 100%);
+  background-image: linear-gradient(90deg, transparent 0%, transparent 35%, var(--shimmer-highlight) 50%, transparent 65%, transparent 100%);
   background-size: var(--shimmer-band) 100%;
   background-repeat: no-repeat;
   -webkit-background-clip: text;
