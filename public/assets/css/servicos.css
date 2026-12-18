@@ -243,6 +243,47 @@ html.js:not(.reduce-motion) .svc-page .svc-actions { animation: svc-rise .9s var
   color: var(--bg);
 }
 
+/* Troca automática da etiqueta ativa (transitions.dev: tabs sliding).
+   O JS cria a pílula e escreve posição e tamanho; o CSS faz a transição. */
+.svc-chips {
+  --tabs-dur: 250ms;
+  --tabs-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+}
+
+.svc-chips.is-sliding span {
+  position: relative;
+  z-index: 1;
+  transition: color var(--tabs-dur) var(--tabs-ease), border-color var(--tabs-dur) var(--tabs-ease);
+}
+
+.svc-chips.is-sliding .is-on {
+  background: transparent;
+}
+
+.svc-chips-pill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-radius: var(--radius-pill);
+  background: var(--fg);
+  transform: translate(0, 0);
+  transition:
+    transform var(--tabs-dur) var(--tabs-ease),
+    width var(--tabs-dur) var(--tabs-ease),
+    height var(--tabs-dur) var(--tabs-ease);
+  will-change: transform, width;
+  z-index: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .svc-chips-pill,
+  .svc-chips.is-sliding span { transition: none !important; }
+}
+
 .svc-pill {
   padding: var(--space-2) var(--space-3);
   border: 1px dashed var(--muted);

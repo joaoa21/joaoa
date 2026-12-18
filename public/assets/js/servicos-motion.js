@@ -21,6 +21,57 @@ function showActions() {
   $('.svc-actions')?.classList.add('is-visible');
 }
 
+// "Conversa": a etiqueta ativa troca sozinha, em loop (transitions.dev: tabs sliding).
+// Só roda com a etiqueta visível na tela e a aba aberta; sem JS fica a última marcada.
+function loopChips() {
+  $$('.svc-chips').forEach((bar) => {
+    const chips = $$('span', bar);
+    if (chips.length < 2) return;
+
+    const pill = document.createElement('i');
+    pill.className = 'svc-chips-pill';
+    pill.setAttribute('aria-hidden', 'true');
+    bar.prepend(pill);
+    bar.classList.add('is-sliding');
+
+    let current = Math.max(0, chips.findIndex((chip) => chip.classList.contains('is-on')));
+    let timer = null;
+    let inView = false;
+
+    const place = (chip, animate) => {
+      const prev = pill.style.transition;
+      if (!animate) pill.style.transition = 'none';
+      pill.style.transform = `translate(${chip.offsetLeft}px, ${chip.offsetTop}px)`;
+      pill.style.width = `${chip.offsetWidth}px`;
+      pill.style.height = `${chip.offsetHeight}px`;
+      if (!animate) {
+        void pill.offsetWidth;
+        pill.style.transition = prev;
+      }
+    };
+
+    const select = (index) => {
+      chips.forEach((chip, n) => chip.classList.toggle('is-on', n === index));
+      place(chips[index], true);
+      current = index;
+    };
+
+    const stop = () => { clearInterval(timer); timer = null; };
+    const start = () => {
+      if (timer || !inView || document.hidden) return;
+      timer = setInterval(() => select((current + 1) % chips.length), 2000);
+    };
+
+    requestAnimationFrame(() => place(chips[current], false));
+    window.addEventListener('resize', () => place(chips[current], false));
+    document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
+    new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      inView ? start() : stop();
+    }).observe(bar);
+  });
+}
+
 function init() {
   const { gsap, ScrollTrigger } = window;
 
@@ -130,6 +181,8 @@ function init() {
 
   window.addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
 }
+
+if (!reduced && !isCrawler) loopChips();
 
 try {
   init();
