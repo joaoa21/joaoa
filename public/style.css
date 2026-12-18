@@ -1830,3 +1830,9 @@ main > .contact {
   .btn { max-width: 100%; }
   .btn span { white-space: normal; }
 }
+
+/* home-blog.css carrega depois do primeiro quadro: sem este limite, as capas (640px)
+   deixavam a página mais larga que a tela do celular até o estilo chegar. */
+.home-blog-cover img {
+  max-width: 100%;
+}

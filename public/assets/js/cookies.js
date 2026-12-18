@@ -9,12 +9,14 @@
    Guia: trackik/docs/contagem-precisa-nos-sites.md */
 (() => {
   const KEY = 'joaoa-cookies';
+  // Texto curto de propósito: no celular ele precisa ocupar menos área que a frase do hero,
+  // senão o aviso (que entra por JavaScript) vira o LCP e derruba a nota de desempenho.
   const en = document.documentElement.lang === 'en';
   const TEXT = en
     ? {
         label: 'Cookie preferences',
         title: 'Your privacy',
-        body: 'I count visits anonymously, without storing your IP. If you accept, your browser keeps an anonymous code that only tells me when you come back. None of it identifies you.',
+        body: 'I count visits without storing your IP. If you accept, your browser keeps an anonymous code that tells me when you return.',
         accept: 'Accept',
         decline: 'Decline',
         prefs: 'Cookie preferences',
@@ -22,7 +24,7 @@
     : {
         label: 'Preferência de cookies',
         title: 'Sua privacidade',
-        body: 'Conto as visitas de forma anônima, sem guardar seu IP. Se você aceitar, seu navegador guarda um código anônimo que só me diz quando você volta. Nada disso identifica você.',
+        body: 'Conto as visitas sem guardar seu IP. Se aceitar, seu navegador guarda um código anônimo que me diz quando você volta.',
         accept: 'Aceitar',
         decline: 'Recusar',
         prefs: 'Preferências de cookies',

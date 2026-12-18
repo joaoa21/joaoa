@@ -3,7 +3,7 @@
 @media(max-width: 767px) {
   .hero { min-height:100svh; align-items:center; text-align:center; padding-top:var(--space-24); padding-bottom:var(--space-12); }
   .nuvem-slot { position:static; display:flex; justify-content:center; align-items:center; width:100%; aspect-ratio:auto; margin:0; flex:none; height:clamp(160px,25svh,220px); }
-  .nuvem-slot .nuvem { width:auto; height:82%; aspect-ratio:1; background-image:url(/assets/img/nuvem-sm.webp); }
+  .nuvem-slot .nuvem { width:auto; height:82%; aspect-ratio:1; background-image:url(/assets/img/nuvem-sm.webp); animation-delay:0s; }
   .hero-title { max-width:none; width:100%; font-size:var(--fs-display); line-height:1; }
   .hero-profile { justify-content:center; margin-top:var(--space-6); }
   .hero-cta { width:auto; align-items:center; margin-top:var(--space-6); gap:var(--space-3); }
