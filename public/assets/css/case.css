@@ -61,7 +61,7 @@ html.js:not(.reduce-motion):not(.motion-fallback) .case-reveal:not(.is-visible) 
 
 /* ============ HERO ============ */
 .case-hero {
-  padding: var(--space-page-top) 0 var(--space-section-sm);
+  padding: var(--space-hero-top) 0 var(--space-section-sm);
 }
 
 .case-back-link {

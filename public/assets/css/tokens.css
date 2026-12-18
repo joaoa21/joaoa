@@ -75,6 +75,7 @@
   --space-section: clamp(80px, 3.667rem + 5.926vw, 144px);/* padding vertical de seção */
   --space-section-sm: clamp(48px, 2.333rem + 2.963vw, 80px); /* seção de transição */
   --space-page-top: 144px;                                /* topo das páginas internas, abaixo do menu fixo */
+  --space-hero-top: clamp(144px, 28svh, 320px);          /* topo do primeiro bloco das páginas internas: respira como a home */
 
   --gutter: clamp(20px, 0.333rem + 4.074vw, 64px);        /* padding lateral da página */
   --pad-card: clamp(20px, 1rem + 1.111vw, 32px);
@@ -148,4 +149,10 @@ html.light { /* html.light: tema claro escolhido na página de links */
   --glass: color-mix(in oklch, var(--paper) 92%, transparent);
   --accent: var(--fg);
   --on-accent: var(--bg);
+}
+
+@media (max-width: 767px) {
+  :root {
+    --space-hero-top: var(--space-32);
+  }
 }

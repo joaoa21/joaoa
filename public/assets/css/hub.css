@@ -169,7 +169,8 @@ html.js:not(.reduce-motion):not(.motion-fallback) footer:not(.is-visible) {
 .nuvem {
   position: absolute;
   z-index: 1;
-  top: clamp(5rem, 11vh, 7rem);
+  /* centro da nuvem na altura do bloco de título, que começa em --space-hero-top */
+  top: max(5rem, calc(var(--space-hero-top) + 12rem - min(13.5vw, 195px)));
   right: 7vw;
   width: min(27vw, 390px);
   aspect-ratio: 1;
@@ -520,11 +521,11 @@ footer {
 
 /* ============ CABEÇALHO ============ */
 .hub-head {
+  /* o topo é fixo (abaixo do menu) em todas as páginas internas, igual aos cases */
   display: flex;
-  min-height: 56svh;
   flex-direction: column;
-  justify-content: flex-end;
-  padding-top: var(--space-page-top);
+  justify-content: flex-start;
+  padding-top: var(--space-hero-top);
   padding-bottom: var(--space-16);
 }
 
