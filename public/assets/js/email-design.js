@@ -8,9 +8,35 @@
 
   /* ---------- Filtros ---------- */
   const filterButtons = [...document.querySelectorAll('.ed-filters button')];
+
+  // fundo claro que desliza até o filtro escolhido (receita "tabs sliding" da transitions.dev)
+  const filterBar = document.querySelector('.ed-filters');
+  let pill = null;
+  const placePill = (button, animate) => {
+    if (!pill || !button) return;
+    const prev = pill.style.transition;
+    if (!animate) pill.style.transition = 'none';
+    pill.style.transform = `translate(${button.offsetLeft}px, ${button.offsetTop}px)`;
+    pill.style.width = `${button.offsetWidth}px`;
+    pill.style.height = `${button.offsetHeight}px`;
+    if (!animate) { void pill.offsetWidth; pill.style.transition = prev; }
+  };
+  if (filterBar && filterButtons.length) {
+    pill = document.createElement('span');
+    pill.className = 'ed-filters-pill';
+    pill.setAttribute('aria-hidden', 'true');
+    filterBar.prepend(pill);
+    filterBar.classList.add('has-pill');
+    const current = () => filterButtons.find((b) => b.getAttribute('aria-pressed') === 'true') || filterButtons[0];
+    requestAnimationFrame(() => placePill(current(), false));
+    window.addEventListener('resize', () => placePill(current(), false));
+    document.fonts?.ready.then(() => placePill(current(), false));
+  }
+
   filterButtons.forEach((button) => button.addEventListener('click', () => {
     const filter = button.dataset.filter;
     filterButtons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+    placePill(button, true);
     cards.forEach((card) => {
       card.hidden = filter !== 'all' && card.dataset.filter !== filter;
       // depois de filtrar, os cards aparecem direto (sem esperar a animação de entrada)

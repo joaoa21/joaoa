@@ -18,3 +18,31 @@ button, [role="button"] { -webkit-user-select: none; user-select: none; }
 @media (max-width: 480px) {
   p { hyphens: auto; }
 }
+
+/* ---------- imagens carregando (img-load.js) ---------- */
+.img-skel {
+  animation: img-skel-pulse 1000ms ease-in-out infinite;
+}
+
+.img-wait {
+  opacity: 0;
+  filter: blur(2px);
+}
+
+.bc-board img,
+.gallery-item img,
+.ed-thumb img {
+  transition: opacity 400ms ease-in-out, filter 400ms ease-in-out;
+}
+
+@keyframes img-skel-pulse {
+  0%, 100% { background-color: color-mix(in oklch, var(--fg) 6%, transparent); }
+  50% { background-color: color-mix(in oklch, var(--fg) 3%, transparent); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .img-skel { animation: none; background-color: color-mix(in oklch, var(--fg) 6%, transparent); }
+  .bc-board img,
+  .gallery-item img,
+  .ed-thumb img { transition: none; }
+}

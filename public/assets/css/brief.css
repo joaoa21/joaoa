@@ -385,7 +385,168 @@
   }
 }
 
+/* ---------- animações (receitas da transitions.dev) ---------- */
+
+/* check da tela final: entra girando, sobe e se desenha */
+.brief-check {
+  display: inline-grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: var(--space-5);
+  border-radius: 50%;
+  background: var(--b-ink);
+  color: var(--white);
+}
+
+.brief-check svg {
+  width: 28px;
+  height: 28px;
+}
+
+.t-success-check {
+  --check-opacity-dur: 500ms;
+  --check-rotate-dur: 500ms;
+  --check-rotate-from: 80deg;
+  --check-bob-dur: 500ms;
+  --check-y-amount: 40px;
+  --check-blur-dur: 500ms;
+  --check-blur-from: 10px;
+  --check-path-dur: 500ms;
+  --check-path-delay: 80ms;
+  --check-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --check-ease-opacity: cubic-bezier(0.22, 1, 0.36, 1);
+  --check-ease-rotate: cubic-bezier(0.22, 1, 0.36, 1);
+  --check-ease-bob: cubic-bezier(0.34, 1.35, 0.64, 1);
+  --check-ease-path: cubic-bezier(0.22, 1, 0.36, 1);
+
+  display: inline-block;
+  transform-origin: center;
+  opacity: 0;
+  will-change: transform, opacity, filter;
+}
+
+.t-success-check svg { display: block; overflow: visible; }
+
+/* 21 = comprimento do traço (path.getTotalLength() arredondado para cima) */
+.t-success-check svg path {
+  stroke-dasharray: 21;
+  stroke-dashoffset: 21;
+}
+
+.t-success-check[data-state="in"] {
+  animation:
+    t-check-fade   var(--check-opacity-dur) var(--check-ease-opacity) forwards,
+    t-check-rotate var(--check-rotate-dur)  var(--check-ease-rotate)  forwards,
+    t-check-blur   var(--check-blur-dur)    var(--check-ease-out)     forwards,
+    t-check-bob    var(--check-bob-dur)     var(--check-ease-bob)     forwards;
+}
+
+.t-success-check[data-state="in"] svg path {
+  animation: t-check-draw var(--check-path-dur) var(--check-ease-path) var(--check-path-delay, 0ms) forwards;
+}
+
+@keyframes t-check-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes t-check-rotate { from { transform: rotate(var(--check-rotate-from)); } to { transform: rotate(0deg); } }
+@keyframes t-check-blur { from { filter: blur(var(--check-blur-from)); } to { filter: blur(0); } }
+@keyframes t-check-bob { from { translate: 0 var(--check-y-amount); } to { translate: 0 0; } }
+@keyframes t-check-draw { to { stroke-dashoffset: 0; } }
+
+/* o texto da tela final vem logo depois do check */
+.brief-done.is-in h3,
+.brief-done.is-in p {
+  animation: brief-done-text var(--dur-slow) var(--ease-out) backwards;
+}
+
+.brief-done.is-in p {
+  animation-delay: 120ms;
+}
+
+@keyframes brief-done-text {
+  from { opacity: 0; transform: translateY(8px); }
+}
+
+/* texto do botão "Próximo" / "Enviar pelo WhatsApp" */
+.t-text-swap {
+  --text-swap-dur: 180ms;
+  --text-swap-translate-y: 4px;
+  --text-swap-blur: 2px;
+  --text-swap-ease: ease-in-out;
+
+  display: inline-block;
+  transform: translateY(0);
+  filter: blur(0);
+  opacity: 1;
+  transition:
+    transform var(--text-swap-dur) var(--text-swap-ease),
+    filter    var(--text-swap-dur) var(--text-swap-ease),
+    opacity   var(--text-swap-dur) var(--text-swap-ease);
+  will-change: transform, filter, opacity;
+}
+
+.t-text-swap.is-exit {
+  transform: translateY(calc(var(--text-swap-translate-y) * -1));
+  filter: blur(var(--text-swap-blur));
+  opacity: 0;
+}
+
+.t-text-swap.is-enter-start {
+  transform: translateY(var(--text-swap-translate-y));
+  filter: blur(var(--text-swap-blur));
+  opacity: 0;
+  transition: none;
+}
+
+/* aviso de erro: o campo treme, a borda fica vermelha e tudo volta sozinho */
+.brief-options,
+.brief-field input {
+  --shake-distance: 6px;
+  --shake-overshoot: 4px;
+  --shake-dur-a: 80ms;
+  --shake-dur-b: 60ms;
+  --shake-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --revert-hold: 3000ms;
+  --revert-dur: 280ms;
+}
+
+.brief-field input {
+  transition: border-color 150ms ease-out, box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.brief-field input.is-error,
+.brief-options.is-error .brief-option span {
+  border-color: var(--b-error);
+  transition: border-color var(--revert-dur, 280ms) ease-out;
+}
+
+.brief-error {
+  opacity: 0;
+  transition: opacity var(--revert-dur, 280ms) ease-out;
+}
+
+.brief-error.is-shown {
+  opacity: 1;
+}
+
+.is-shaking {
+  animation: t-input-shake calc(var(--shake-dur-a) * 2 + var(--shake-dur-b) * 2) linear;
+}
+
+@keyframes t-input-shake {
+  0%      { transform: translateX(0);                                 animation-timing-function: var(--shake-ease); }
+  28.57%  { transform: translateX(var(--shake-distance));             animation-timing-function: var(--shake-ease); }
+  57.14%  { transform: translateX(calc(var(--shake-distance) * -1)); animation-timing-function: var(--shake-ease); }
+  78.57%  { transform: translateX(var(--shake-overshoot));            animation-timing-function: var(--shake-ease); }
+  100%    { transform: translateX(0); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .brief[open] { animation: none; }
   .brief-progress span { transition: none; }
+  .t-success-check { animation: none !important; opacity: 1; }
+  .t-success-check svg path { animation: none !important; stroke-dashoffset: 0 !important; }
+  .brief-done.is-in h3,
+  .brief-done.is-in p { animation: none; }
+  .t-text-swap { transition: none !important; }
+  .is-shaking { animation: none !important; transform: none !important; }
 }

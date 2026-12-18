@@ -19,6 +19,12 @@
   }
 }
 .ed-filters button[aria-pressed="true"]{background:var(--fg);border-color:var(--fg);color:var(--bg)}
+/* com JavaScript, o fundo do filtro escolhido é uma peça só que desliza (email-design.js) */
+.ed-filters.has-pill{position:relative}
+.ed-filters.has-pill button{position:relative;z-index:1;transition:color var(--dur-base) var(--ease-out), border-color var(--dur-base) var(--ease-out), background var(--dur-fast)}
+.ed-filters.has-pill button[aria-pressed="true"]{background:none}
+.ed-filters-pill{position:absolute;top:0;left:0;z-index:0;width:0;height:0;border-radius:var(--radius-md);background:var(--fg);pointer-events:none;transition:transform var(--dur-base) var(--ease-out), width var(--dur-base) var(--ease-out);will-change:transform, width}
+@media (prefers-reduced-motion: reduce){.ed-filters-pill,.ed-filters.has-pill button{transition:none}}
 
 /* ---------- Grupos e cards ---------- */
 .ed-group[hidden]{display:none}

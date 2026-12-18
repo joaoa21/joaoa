@@ -22,6 +22,56 @@
     ? { next: 'Next', send: 'Send on WhatsApp', pick: 'Choose an option to continue.', name: 'Tell me your name to continue.' }
     : { next: 'Próximo', send: 'Enviar pelo WhatsApp', pick: 'Escolha uma opção para continuar.', name: 'Diga o seu nome para continuar.' };
   let current = 0;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  // Animações (receitas da transitions.dev: success check, text states swap e error state shake).
+  // check da tela final, criado aqui para não repetir a marcação em cada página
+  done.insertAdjacentHTML('afterbegin', '<span class="brief-check" aria-hidden="true"><span class="t-success-check" data-state="out"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>');
+  const check = done.querySelector('.t-success-check');
+  nextLabel.classList.add('t-text-swap');
+
+  const ms = (el, name, fallback) => {
+    const value = parseFloat(getComputedStyle(el).getPropertyValue(name));
+    return Number.isFinite(value) ? value : fallback;
+  };
+
+  // troca o texto do botão: o antigo sai para cima e o novo entra por baixo
+  function swapText(text) {
+    if (nextLabel.textContent === text) return;
+    clearTimeout(nextLabel._swap);
+    if (reduced.matches || !dialog.open) { nextLabel.textContent = text; return; }
+    nextLabel.classList.add('is-exit');
+    nextLabel._swap = setTimeout(() => {
+      nextLabel.textContent = text;
+      nextLabel.classList.remove('is-exit');
+      nextLabel.classList.add('is-enter-start');
+      void nextLabel.offsetHeight; // reflow para a entrada animar
+      nextLabel.classList.remove('is-enter-start');
+    }, ms(nextLabel, '--text-swap-dur', 180));
+  }
+
+  // aviso de erro: o campo treme, a mensagem aparece e some sozinha
+  let errorTarget = null;
+  function clearError() {
+    clearTimeout(error._revert);
+    errorTarget?.classList.remove('is-error', 'is-shaking');
+    errorTarget = null;
+    error.classList.remove('is-shown');
+  }
+  function showError(text, target) {
+    clearError();
+    error.textContent = text;
+    error.classList.add('is-shown');
+    errorTarget = target;
+    if (!target) return;
+    target.classList.add('is-error');
+    target.classList.remove('is-shaking');
+    void target.offsetWidth; // reflow para o tremor recomeçar
+    target.classList.add('is-shaking');
+    const shake = ms(target, '--shake-dur-a', 80) * 2 + ms(target, '--shake-dur-b', 60) * 2;
+    setTimeout(() => target.classList.remove('is-shaking'), shake + 20);
+    error._revert = setTimeout(clearError, shake + ms(target, '--revert-hold', 3000));
+  }
 
   function show(index) {
     current = index;
@@ -32,13 +82,15 @@
     });
     bar.style.width = `${((index + 1) / steps.length) * 100}%`;
     back.hidden = index === 0;
-    nextLabel.textContent = index === steps.length - 1 ? T.send : T.next;
-    error.textContent = '';
+    swapText(index === steps.length - 1 ? T.send : T.next);
+    clearError();
   }
 
   function reset() {
     form.reset();
     done.hidden = true;
+    done.classList.remove('is-in');
+    check.setAttribute('data-state', 'out');
     foot.hidden = false;
     dialog.querySelector('.brief-progress').hidden = false;
     dialog.querySelector('.brief-steps').hidden = false;
@@ -51,9 +103,9 @@
   }
 
   function valid() {
-    if (current === 0 && !checked('servico')) { error.textContent = T.pick; return false; }
+    if (current === 0 && !checked('servico')) { showError(T.pick, steps[0].querySelector('.brief-options')); return false; }
     if (current === steps.length - 1 && !form.elements.nome.value.trim()) {
-      error.textContent = T.name;
+      showError(T.name, form.elements.nome);
       form.elements.nome.focus();
       return false;
     }
@@ -77,12 +129,16 @@
     // Trackik: o briefing foi concluído e o WhatsApp abriu com a mensagem pronta.
     window.trackik?.evento?.('enviou_briefing');
     doneLink.href = url;
-    error.textContent = '';
+    clearError();
     steps.forEach((step) => { step.hidden = true; });
     foot.hidden = true;
     dialog.querySelector('.brief-progress').hidden = true;
     dialog.querySelector('.brief-steps').hidden = true;
     done.hidden = false;
+    check.setAttribute('data-state', 'out');
+    void check.offsetWidth; // reflow para o check animar de novo
+    check.setAttribute('data-state', 'in');
+    done.classList.add('is-in');
     done.querySelector('h3').focus();
   }
 
@@ -94,7 +150,8 @@
   });
 
   back.addEventListener('click', () => show(Math.max(0, current - 1)));
-  form.addEventListener('change', () => { error.textContent = ''; });
+  form.addEventListener('change', clearError);
+  form.elements.nome?.addEventListener('input', () => { if (errorTarget === form.elements.nome) clearError(); });
   dialog.querySelector('.brief-close').addEventListener('click', () => dialog.close());
   // clique fora do cartão fecha
   dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });

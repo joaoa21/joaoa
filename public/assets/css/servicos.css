@@ -16,7 +16,7 @@
    Nas outras páginas internas o topo espera o hub.js para aparecer. Aqui
    ele entra direto em CSS, no primeiro quadro: o texto principal (LCP)
    aparece sem esperar os scripts. Nada começa em opacidade 0 exata. */
-@keyframes svc-rise { from { opacity: .01; transform: translateY(24px); } }
+@keyframes svc-rise { from { opacity: .01; transform: translateY(24px); filter: blur(3px); } }
 
 html.js:not(.reduce-motion):not(.motion-fallback) .svc-page .hub-label:not(.is-visible),
 html.js:not(.reduce-motion):not(.motion-fallback) .svc-page .hub-title:not(.is-visible),
@@ -421,11 +421,12 @@ html.js:not(.reduce-motion) .svc-page .svc-actions { animation: svc-rise .9s var
   transform: rotate(90deg);
 }
 
-.svc-faq-list details[open] summary i::after {
+.svc-faq-list details[open]:not(.is-closing) summary i::after {
   transform: rotate(0deg);
 }
 
 .svc-faq-list details p {
+  overflow: hidden; /* a resposta recolhe sem vazar (faq.js) */
   max-width: 62ch;
   padding-bottom: var(--space-6);
   color: var(--soft);

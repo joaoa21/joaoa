@@ -423,5 +423,5 @@ html.js:not(.reduce-motion):not(.motion-fallback) .igaming-page :is(
 .ig-faq-item summary{display:flex;justify-content:space-between;align-items:center;gap:var(--space-6);padding:var(--space-6) 0;cursor:pointer;list-style:none;font-size:var(--fs-body);font-weight:var(--fw-semibold);letter-spacing:var(--ls-heading)}
 .ig-faq-item summary::-webkit-details-marker{display:none}
 .ig-faq-item summary::after{content:"+";flex:none;color:var(--muted);font-weight:var(--fw-regular);font-size:var(--fs-h3);transition:transform var(--dur-base) var(--ease-out)}
-.ig-faq-item[open] summary::after{transform:rotate(45deg)}
-.ig-faq-item p{max-width:62ch;padding:0 0 var(--space-6);color:var(--soft);line-height:var(--lh-body)}
+.ig-faq-item[open]:not(.is-closing) summary::after{transform:rotate(45deg)}
+.ig-faq-item p{overflow:hidden;max-width:62ch;padding:0 0 var(--space-6);color:var(--soft);line-height:var(--lh-body)}

@@ -64,7 +64,7 @@ shadows:
   hard-sm: "8px 8px 0 / 35%"
 motion:
   ease: "cubic-bezier(0.22, 1, 0.36, 1)"
-  durations: { fast: 180ms, base: 300ms, slow: 600ms }
+  durations: { fast: 180ms, base: 300ms, slow: 600ms, intent: 80ms }
   stagger: 50ms
 components: [btn, btn-sweep, link, hub-label, pcard, brief-field, brief-option, site-nav, site-footer]
 ---
@@ -134,6 +134,11 @@ Ficam fora dos tokens, de propósito:
 - `env(safe-area-inset-*)`, sempre dentro de `max()` com um token;
 - a folha de impressão do currículo, em `pt`;
 - `0.01ms` nas regras de "reduzir movimento".
+- no blog: os textos das capas geradas (em `cqi`, escalam com o card) e os dois vermelhos de exclusão do painel.
+
+## Blog
+
+O blog (`joaoa-blog`, servido em `/blog`) carrega este mesmo `tokens.css` de `https://joaoa.com.br/assets/css/tokens.css`, como já faz com o `cookies.js`. Mudou um token aqui, o blog acompanha no próximo carregamento; não existe cópia para manter em dia. O tema claro do blog usa `html.light`, que o `tokens.css` já cobre.
 
 ## Do's and Don'ts
 
@@ -143,3 +148,13 @@ Ficam fora dos tokens, de propósito:
 - Sem gradiente entre cores, brilho, blob ou sombra colorida.
 - Sem `scale` em cards no hover; a capa fica parada.
 - Movimento com `--ease-out` e as três durações, respeitando "reduzir movimento".
+- Tooltip espera `--dur-intent` (80ms) antes de aparecer, para não piscar quando o mouse só passa; some sem espera.
+- Animações de momento (receitas da transitions.dev, nos tempos do site):
+  - briefing: check que gira e se desenha na tela final; o texto do botão troca saindo para cima ("Próximo" / "Enviar pelo WhatsApp"); no erro, o campo treme de leve, a borda fica vermelha e o aviso some sozinho depois de 3s (`brief.css`, `brief.js`);
+  - perguntas frequentes: a resposta desliza e clareia ao abrir e recolhe ao fechar, em `--dur-base` (`faq.js`; sem JavaScript o `<details>` funciona normal);
+  - abertura das páginas de serviço: o texto sobe com um leve desfoque de 3px que clareia, nos tempos de sempre.
+  - filtros do Email Design: um fundo claro só desliza até o filtro escolhido, em `--dur-base` (`email-design.js`; sem JavaScript, o botão escolhido pinta o próprio fundo);
+  - aviso de cookies: entra subindo 16px com desfoque de 2px em 350ms e sai mais rápido, em 250ms (`cookies.js`);
+  - redes sociais: um balão só desliza de um ícone para o outro, com a espera de `--dur-intent` (`social-tip.js`; no toque, com "reduzir movimento" ou sem JavaScript, cada ícone mantém o próprio balão);
+  - imagens dos cases e galerias: enquanto carregam, o espaço pulsa de leve; ao chegar, a imagem clareia em 400ms; as que já estão no cache não animam (`img-load.js`);
+  - case do Email Generator: o quadro da tela inicial (`data-generate`) é desenhado em pontos, como se a IA estivesse gerando, só no desktop (runtime em `assets/vendor/ui-generation/`, chamado pelo `case.js`). Usar só nesse case: é um momento, não um padrão.

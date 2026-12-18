@@ -263,6 +263,30 @@ function scopeList(gsap, ScrollTrigger, handled) {
   });
 }
 
+/* ---------- quadro "gerado por IA" (transitions.dev, ui-generation, variante image) ---------- */
+const GEN = '/assets/vendor/ui-generation/';
+function loadCss(href) {
+  if (document.querySelector(`link[href="${href}"]`)) return Promise.resolve();
+  return new Promise((resolve) => {
+    const link = Object.assign(document.createElement('link'), { rel: 'stylesheet', href });
+    link.onload = link.onerror = resolve;
+    document.head.append(link);
+  });
+}
+async function generateBoard(figure) {
+  const image = figure.querySelector('.bc-board-d') || figure.querySelector('img');
+  const [{ generate }] = await Promise.all([
+    import(`${GEN}ui-generation.js`),
+    loadCss(`${GEN}ui-generation.css`),
+    loadCss(`${GEN}text-image-generation.css`),
+    document.fonts ? document.fonts.ready : null,
+  ]);
+  image.loading = 'eager';
+  try { await image.decode(); } catch (error) { /* mostra mesmo assim */ }
+  markVisible(figure);
+  generate(image, { variant: 'image', duration: 3000 });
+}
+
 /* ---------- 5. Demais blocos (CTA, voltar, seções dos sites) ---------- */
 function genericReveals(gsap, ScrollTrigger, SplitText, handled) {
   const elements = $$('.case-reveal').filter((element) => !handled.has(element));
@@ -280,6 +304,12 @@ function genericReveals(gsap, ScrollTrigger, SplitText, handled) {
           gsap.set(element, { opacity: 1, y: 0 });
           markVisible(element);
           splitWords(gsap, SplitText, element, { delay, onStart: () => gsap.set(element, { clearProps: 'opacity,transform' }) });
+          return;
+        }
+
+        // quadro marcado com data-generate: a imagem é "gerada" em pontos (só no desktop)
+        if (element.hasAttribute('data-generate') && window.matchMedia('(min-width: 768px)').matches) {
+          generateBoard(element).catch(() => markVisible(element));
           return;
         }
 

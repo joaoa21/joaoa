@@ -114,6 +114,7 @@
   --dur-base: 300ms;   /* abrir menus, borda, sublinhado */
   --dur-slow: 600ms;   /* entradas e revelações */
   --stagger: 50ms;
+  --dur-intent: 80ms;  /* espera do tooltip antes de aparecer */
 
   /* ---------- foco ---------- */
   --focus-w: 2px;
