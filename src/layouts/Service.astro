@@ -84,7 +84,7 @@ const schema = {
 <link href="/assets/css/icons.css" rel="stylesheet"/>
 <link href="/assets/css/hub.css" rel="stylesheet"/>
 <link href="/assets/css/sites.css" rel="stylesheet"/>
-<link href="/assets/css/servicos.css?v=2026120901" rel="stylesheet"/>
+<link href="/assets/css/servicos.css?v=2026121803" rel="stylesheet"/>
 <link href="/assets/css/services-list.css" rel="stylesheet"/>
 <link href="/assets/css/brief.css" rel="stylesheet" media="print" onload="this.media='all'"/>
 <noscript><link href="/assets/css/brief.css" rel="stylesheet"/></noscript>
@@ -119,7 +119,7 @@ const schema = {
 <details class="svc-item"><summary><span class="svc-item-n mono">{String(i + 1).padStart(2, '0')}.</span><h3>{item.title}</h3><span aria-hidden="true" class="svc-item-ic"></span></summary><div class="svc-item-body"><p>{item.text}</p>{item.example && (<p class="svc-item-ex mono">{item.example.label}: {item.example.links.map((l, n) => (<Fragment>{n > 0 && ' · '}<a href={l.href}>{l.text}</a></Fragment>))}</p>)}</div></details>
 ))}
 </div>
-{offer.note && <p class="brief-cta">{offer.note} <a href={whatsapp} rel="noopener" target="_blank">Falar no WhatsApp</a></p>}
+{offer.note && <p class="brief-cta">{offer.note} <a class="brief-open" href={whatsapp} rel="noopener" target="_blank">Falar no WhatsApp</a></p>}
 </section>
 
 <section aria-labelledby="titulo-processo" class="svc-section" id="como-funciona">
@@ -134,7 +134,7 @@ const schema = {
 <h3>{step.title}</h3>
 <p>{step.text}</p>
 {step.chips && <div aria-hidden="true" class="svc-step-visual svc-chips">{step.chips.map((c, n) => <span class={n === step.chips.length - 1 ? 'is-on' : undefined}>{c}</span>)}</div>}
-{step.pill && <div aria-hidden="true" class="svc-step-visual"><span class="svc-pill mono">{step.pill}</span></div>}
+{step.pill && <div aria-hidden="true" class="svc-step-visual"><span class="svc-pill mono"><span class="svc-shimmer" data-text={step.pill}>{step.pill}</span></span></div>}
 {step.wire && <div aria-hidden="true" class="svc-step-visual"><span class="svc-wire"><i></i><i></i><i></i><i></i></span></div>}
 {step.status && <div aria-hidden="true" class="svc-step-visual"><span class="svc-status mono"><b></b>{step.status}</span></div>}
 </li>
@@ -161,7 +161,7 @@ const schema = {
 <div class="svc-cards">
 {projects.cards.map((card) => (
 <a class="pcard site-card" href={card.href}>
-<div class="pcard-preview"><img alt={card.alt} decoding="async" height="750" loading="lazy" src={card.img} width="1200"/></div>
+<div class="pcard-preview">{card.video ? <video class="pcard-video" muted playsinline loop preload="metadata" width="1200" height="750" poster={card.img} aria-label={card.alt}><source src={card.video} type="video/mp4"/></video> : <img alt={card.alt} decoding="async" height="750" loading="lazy" src={card.img} width="1200"/>}</div>
 <div class="pcard-body"><p class="site-card-kind mono">{card.kind}</p><h3 class="pcard-title">{card.title}</h3><p class="pcard-desc">{card.text}</p><span class="pcard-link">Ver projeto <i aria-hidden="true" class="fa-solid fa-arrow-right"></i></span></div>
 </a>
 ))}

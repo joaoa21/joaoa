@@ -1,7 +1,7 @@
 // Ferramentas para gerar as páginas em inglês a partir das páginas em português.
 const norm = (s) => s.replace(/\s+/g, ' ').trim();
 const hasLetters = (s) => /[A-Za-zÀ-ÿ]/.test(s);
-const TRANSLATABLE_ATTRS = ['alt', 'aria-label', 'title', 'placeholder', 'data-label', 'data-caption'];
+const TRANSLATABLE_ATTRS = ['alt', 'aria-label', 'title', 'placeholder', 'data-label', 'data-caption', 'data-text'];
 const META_NAMES = /^(description|og:title|og:description|og:image:alt|og:site_name|twitter:title|twitter:description|twitter:image:alt)$/;
 
 /* Percorre o HTML e devolve os trechos traduzíveis (texto entre tags e atributos). */
