@@ -14,6 +14,7 @@ export default {
     'Criação de sites': 'Website design',
     'Vamos conversar?': "Let's talk",
     'SITES': 'WEBSITES',
+    'Criação de sites para empresas': 'Websites for businesses',
     'Imagens e PDFs direto no navegador': 'Images and PDFs right in the browser',
     'Emails HTML e links de WhatsApp': 'HTML emails and WhatsApp links',
     'Acesse o portfólio, os projetos e as redes profissionais de João Alberto, Web Designer.': "Visit João Alberto's portfolio, projects and professional profiles. Front-end developer and UI/web designer.",
