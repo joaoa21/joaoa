@@ -124,13 +124,24 @@ let anda = !RM;
 filas.forEach((f) => perto(f, () => {
   [...f.children].forEach((x) => { const y = x.cloneNode(true); y.setAttribute('aria-hidden', 'true'); y.tabIndex = -1; f.append(y); });
   f._x = f.dataset.v < 0 ? 500 : 0; f._d = false; f._v = false;
-  f.addEventListener('pointerdown', () => { f._d = true; }); ['pointerup', 'pointercancel'].forEach((v) => addEventListener(v, () => { if (f._d) { f._d = false; f._espera = performance.now() + 1500; } }));
+  f.addEventListener('pointerdown', () => { f._d = true; }); ['pointerup', 'pointercancel'].forEach((v) => addEventListener(v, () => { if (f._d) { f._d = false; f._espera = performance.now() + (cel.matches ? 4000 : 1500); } }));
   new IntersectionObserver(([e]) => { f._v = e.isIntersecting; }, { rootMargin: '100px' }).observe(f);
 }));
+// no celular cada fileira mostra um banner inteiro por vez, e uma fileira troca de cada vez
+const cel = matchMedia('(max-width: 767px)'); let vez = 0;
+setInterval(() => {
+  if (!cel.matches || !anda || lu.open || document.hidden) return;
+  const f = filas[vez++ % filas.length];
+  if (!f._v || f._d || performance.now() < (f._espera || 0)) return;
+  const passo = f.children[1].offsetLeft - f.children[0].offsetLeft, n = f.children.length / 2, d = +f.dataset.v;
+  let i = Math.round(f.scrollLeft / passo);
+  if (d > 0 && i >= n) i -= n; if (d < 0 && i < 1) i += n;
+  f.scrollTo({ left: i * passo, behavior: 'instant' }); f.scrollTo({ left: (i + d) * passo, behavior: 'smooth' });
+}, 1200);
 let antes = performance.now();
 const desliza = (t) => {
   const dt = Math.min(50, t - antes); antes = t;
-  if (!lu.open) filas.forEach((f) => {
+  if (!lu.open && !cel.matches) filas.forEach((f) => {
     if (!f._v) return;
     if (f._d || t < (f._espera || 0) || f.matches(':hover') || f.querySelector(':focus-visible')) { f._x = f.scrollLeft; return; }
     if (anda) f._x += dt * .032 * f.dataset.v;
@@ -162,7 +173,7 @@ $('.clb-b .seg').addEventListener('click', (e) => { const b = e.target.closest('
 const levanta = () => { const b = clp.getBoundingClientRect(); clp.style.setProperty('--s', RM ? 1 : Math.min(1, Math.max(0, (innerHeight - b.top) / (innerHeight * .72))).toFixed(3)); };
 addEventListener('scroll', levanta, { passive: true }); addEventListener('resize', levanta); levanta();
 // todos os banners
-$('[data-todos]').addEventListener('click', (e) => { const b = e.currentTarget, t = $('.todos'), c = $('.cols', t); if (!c.childElementCount) c.insertAdjacentHTML('beforeend', [...CASA2, ...jdo].map(ban).join('') + banX.join('')); const a = t.classList.toggle('ab'); b.setAttribute('aria-expanded', a); b.firstChild.textContent = a ? 'Recolher' : `Ver os ${NBAN} banners`; });
+$('[data-todos]').addEventListener('click', (e) => { const b = e.currentTarget, t = $('.todos'), c = $('.cols', t); if (!c.childElementCount) c.insertAdjacentHTML('beforeend', [...CASA2, ...jdo].map(ban).join('') + banX.join('')); const a = t.classList.toggle('ab'), uf = filas[filas.length - 1]; if (!a && uf.getBoundingClientRect().bottom < 0) uf.scrollIntoView({ block: 'center', behavior: 'instant' }); b.setAttribute('aria-expanded', a); b.firstChild.textContent = a ? 'Recolher' : `Ver os ${NBAN} banners`; });
 // lupa
 const lu = $('.lupa'); let grupo = [], gi = 0; $('.lupa-x').innerHTML = ic('x'); $$('.lupa-n').forEach((b) => { b.innerHTML = ic(b.dataset.d < 0 ? 'esq' : 'dir'); });
 const poe = () => { const i = $('img', grupo[gi]); $('.lupa-im').innerHTML = `<img src="${i.src}" alt="${i.alt}">`; };

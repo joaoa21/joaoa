@@ -247,6 +247,13 @@ ul,ol{list-style:none;padding:0}
 /* altura do painel cede para o botão não encostar em telas baixas */
 @media(max-width:640px){.hero .pn{height:min(47svh,calc(100svh - 400px))}}
 @media(min-width:641px) and (max-width:1000px){.hero .pn{height:max(200px,min(41svh,calc(100svh - 560px)))}}
+/* banners no celular: um inteiro por vez em cada fileira; a lista completa em uma coluna */
+@media(max-width:767px){
+ .fila{margin-inline:var(--gutter);border-radius:12px;scroll-snap-type:x mandatory;overscroll-behavior-x:contain}
+ .fila button{width:100%;scroll-snap-align:start;scroll-snap-stop:always;border-radius:12px}.fila img{width:100%;height:auto}
+ .cols{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;columns:auto}.todos button{margin:0}
+ #banners .sub:has([aria-expanded=true]){position:sticky;top:88px;z-index:3}#banners .sub:has([aria-expanded=true]) .passa-b{visibility:hidden}
+}
 /* seções longe da tela só são calculadas ao chegar perto; --a é a altura de cada uma sem o respiro, para a rolagem não pular */
 .espera .folha>section{content-visibility:hidden}
 .pn img{transition:opacity 400ms}.pn [data-src]{opacity:0}
