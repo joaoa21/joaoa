@@ -7,7 +7,7 @@ export function switchMarkup(current, ptUrl, enUrl, extraClass) {
     en: { code: 'EN', name: 'English', flag: 'us', href: enUrl, hreflang: 'en' },
   };
   const cur = langs[current];
-  const label = current === 'pt' ? 'Idioma: Português' : 'Language: English';
+  const label = current === 'pt' ? 'PT, idioma: Português' : 'EN, language: English';
   const items = ['pt', 'en'].map((key) => {
     const l = langs[key];
     const currentAttr = key === current ? ' aria-current="true"' : '';

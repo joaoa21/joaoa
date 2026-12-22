@@ -1,8 +1,8 @@
 // HTML da página de iGaming, montado no build.
 import { B, im, ex, ic, setas, ALT, JOGOS, voa, card, rec, CATS, GAM, CASA2, jdo, lp, ban, NBAN, POPN, MASC, PNL, POSES, TIMES, CLB, NIV, ALTE, FAQ, ZAP, LP, X } from './pecas.js';
 
-// imagem da abertura: versão -p em telas pequenas; a do primeiro painel tem prioridade
-const abre = (n, i) => `<picture><source media="(max-width: 1000px)" srcset="${LP}${n}-p.webp">${im(n, '', `eager fetchpriority="${i ? 'low' : 'high'}"`)}</picture>`;
+// imagem da abertura: versão -p em telas pequenas; as dos outros painéis só baixam depois que o primeiro mascote chega
+const abre = (n, i) => `<picture><source media="(max-width: 1000px)" ${i ? 'data-' : ''}srcset="${LP}${n}-p.webp">${i ? im(n, '', 'eager').replace(' src=', ' data-src=') : im(n, '', 'eager fetchpriority="high"')}</picture>`;
 let nsec = 0;
 const cabeca = (h, p, s = '') => `<div class="s-head"><div class="s-head-left"><span class="s-num">// ${String(++nsec).padStart(2, '0')}</span><h2 class="s-title">${h}<span class="dot">.</span></h2></div>${p ? `<p class="s-desc">${p}</p>` : ''}${s}</div>`;
 const cab = (h, p, s = '') => `<div class="cab w"><div>${cabeca(h, p, s)}</div></div>`;

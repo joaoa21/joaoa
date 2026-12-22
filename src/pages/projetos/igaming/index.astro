@@ -20,6 +20,16 @@ export const page = {
     const root = document.documentElement;
     root.classList.add('js');
 
+    // O primeiro mascote baixa sozinho; os outros painéis vêm em seguida e as seções de baixo só depois da página pronta.
+    const paineis = () => document.querySelectorAll('.pn [data-src], .pn [data-srcset]').forEach((x) => {
+      for (const a of ['srcset', 'src']) if (x.hasAttribute('data-' + a)) { x[a] = x.getAttribute('data-' + a); x.removeAttribute('data-' + a); }
+    });
+    const solta = () => { root.classList.remove('espera'); paineis(); };
+    if (!location.hash) root.classList.add('espera');
+    document.addEventListener('load', (e) => { if (e.target.closest?.('.pn-p.on .pn-m')) requestAnimationFrame(() => requestAnimationFrame(paineis)); }, true);
+    ['load', 'scroll', 'wheel', 'touchmove', 'keydown'].forEach((e) => addEventListener(e, solta, { once: true, passive: true }));
+    setTimeout(solta, 4000);
+
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       root.classList.add('reduce-motion');
     }
@@ -31,6 +41,10 @@ export const page = {
 </script>
 </Fragment>
 <Fragment slot="head">
+<link rel="preload" as="image" href="/projetos/igaming/assets/lp/vivo-sorte-p.webp" media="(max-width: 1000px)" fetchpriority="high"/>
+<link rel="preload" as="image" href="/projetos/igaming/assets/lp/cena-macaco-p.webp" media="(max-width: 1000px)" fetchpriority="high"/>
+<link rel="preload" as="image" href="/projetos/igaming/assets/lp/vivo-sorte.webp" media="(min-width: 1000.02px)" fetchpriority="high"/>
+<link rel="preload" as="image" href="/projetos/igaming/assets/lp/cena-macaco.webp" media="(min-width: 1000.02px)" fetchpriority="high"/>
 <link href="/assets/css/icons.css" rel="stylesheet"/>
 <link href="/assets/css/hub.css" rel="stylesheet"/>
 <link href="/assets/css/igaming.css" rel="stylesheet"/>
@@ -72,9 +86,9 @@ export const page = {
 <!-- ============ FOOTER ============ -->
 <SiteFooter />
 </div>
-<script is:inline src="https://cdn.jsdelivr.net/npm/lenis@1.3.13/dist/lenis.min.js"></script>
-<script is:inline src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
-<script is:inline src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
+<script is:inline src="https://cdn.jsdelivr.net/npm/lenis@1.3.13/dist/lenis.min.js" defer></script>
+<script is:inline src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js" defer></script>
+<script is:inline src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js" defer></script>
 <script is:inline src="/assets/js/hub.js" type="module"></script>
 <dialog class="lupa" aria-label="Peça ampliada" data-lenis-prevent><button class="lupa-x" aria-label="Fechar"></button><div class="lupa-im"></div><button class="lupa-n" data-d="-1" aria-label="Anterior"></button><button class="lupa-n" data-d="1" aria-label="Próxima"></button></dialog>
 <script>import '../../../igaming/cliente.js';</script>

@@ -249,6 +249,8 @@ ul,ol{list-style:none;padding:0}
 @media(max-width:640px){.hero .pn{height:min(47svh,calc(100svh - 400px))}}
 @media(min-width:641px) and (max-width:1000px){.hero .pn{height:max(200px,min(41svh,calc(100svh - 560px)))}}
 /* seções longe da tela só são calculadas ao chegar perto; --a é a altura de cada uma sem o respiro, para a rolagem não pular */
+.espera .folha>section{content-visibility:hidden}
+.pn img{transition:opacity 400ms}.pn [data-src]{opacity:0}
 .folha>section{content-visibility:auto;contain-intrinsic-size:auto var(--a,1200px)}
 .folha>section:nth-of-type(1){--a:1429px}.folha>section:nth-of-type(2){--a:1677px}.folha>section:nth-of-type(3){--a:654px}.folha>section:nth-of-type(4){--a:879px}.folha>section:nth-of-type(5){--a:1321px}.folha>section:nth-of-type(6){--a:1706px}.folha>section:nth-of-type(7){--a:565px}.folha>section:nth-of-type(8){--a:1288px}.folha>section:nth-of-type(9){--a:1054px}
 @media(min-width:1024px){.folha>section:nth-of-type(1){--a:1487px}.folha>section:nth-of-type(2){--a:2033px}.folha>section:nth-of-type(3){--a:558px}.folha>section:nth-of-type(4){--a:1159px}.folha>section:nth-of-type(5){--a:1361px}.folha>section:nth-of-type(6){--a:1451px}.folha>section:nth-of-type(7){--a:537px}.folha>section:nth-of-type(8){--a:1711px}.folha>section:nth-of-type(9){--a:834px}}
