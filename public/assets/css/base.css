@@ -7,8 +7,25 @@ html {
 }
 
 /* títulos equilibrados e parágrafos sem palavra sozinha na última linha */
-h1, h2, h3, h4, .lead { text-wrap: balance; }
+h1, h2, h3, h4 { text-wrap: balance; }
 p, li, figcaption { text-wrap: pretty; }
+
+/* ---------- grid (páginas novas) ----------
+   .wrap: largura do conteúdo. .cols: 4, 8 ou 12 colunas; cada filho diz quantas ocupa
+   com grid-column: span N. */
+.wrap {
+  width: min(var(--container), 100% - 2 * var(--gutter));
+  margin-inline: auto;
+}
+
+.cols {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--grid-gap);
+}
+
+@media (min-width: 768px) { .cols { grid-template-columns: repeat(8, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .cols { grid-template-columns: repeat(12, minmax(0, 1fr)); } }
 
 /* toque sem atraso e sem selecionar o texto do botão num toque longo */
 a, button, label, [role="button"] { touch-action: manipulation; }

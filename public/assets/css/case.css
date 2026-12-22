@@ -44,12 +44,7 @@ html.js:not(.reduce-motion):not(.motion-fallback) .case-reveal:not(.is-visible) 
 }
 
 .case-container {
-  width: min(calc(100% - (var(--gutter) * 2)), var(--container-wide));
-  margin-inline: auto;
-}
-
-.case-container--narrow {
-  width: min(calc(100% - (var(--gutter) * 2)), var(--container-narrow));
+  width: min(calc(100% - (var(--gutter) * 2)), var(--container));
   margin-inline: auto;
 }
 
@@ -82,9 +77,10 @@ html.js:not(.reduce-motion):not(.motion-fallback) .case-reveal:not(.is-visible) 
 
 .case-hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, .9fr) minmax(24rem, 1.1fr);
+  grid-template-columns: var(--span-5) var(--span-6);
+  justify-content: space-between;
   align-items: end;
-  gap: var(--space-section-sm);
+  row-gap: var(--space-section-sm);
 }
 
 .case-kicker,
@@ -172,8 +168,8 @@ html.js:not(.reduce-motion):not(.motion-fallback) .case-reveal:not(.is-visible) 
 
 .case-section-head {
   display: grid;
-  grid-template-columns: minmax(18rem, .72fr) minmax(0, 1.28fr);
-  gap: var(--space-section-sm);
+  grid-template-columns: var(--span-5) var(--span-7);
+  gap: var(--space-section-sm) var(--grid-gap);
   align-items: start;
 }
 
@@ -214,8 +210,8 @@ html.js:not(.reduce-motion):not(.motion-fallback) .case-reveal:not(.is-visible) 
 
 .scope-item {
   display: grid;
-  grid-template-columns: 4rem minmax(11rem, .7fr) minmax(0, 1.3fr);
-  gap: var(--space-6);
+  grid-template-columns: var(--span-1) var(--span-4) var(--span-7);
+  gap: var(--grid-gap);
   align-items: baseline;
   padding: var(--space-5) 0;
   border-bottom: 1px solid var(--line);
@@ -271,7 +267,7 @@ html.js:not(.reduce-motion):not(.motion-fallback) .case-reveal:not(.is-visible) 
 
 .gallery-grid {
   display: grid;
-  gap: var(--space-4);
+  gap: var(--grid-gap);
 }
 
 .gallery-grid--portrait {
@@ -446,22 +442,12 @@ html.js:not(.reduce-motion):not(.motion-fallback) .case-reveal:not(.is-visible) 
     margin-top: var(--space-4);
   }
 
-  /* retratos seguem em 4 colunas até o celular: destaque 2x2 + 12 peças fecham sem vãos */
-  .gallery-grid--portrait {
-    gap: var(--space-3);
-  }
-
-  .gallery-grid--stickers {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .scope-item {
+    grid-template-columns: 4rem minmax(0, 2fr) minmax(0, 3fr);
   }
 }
 
 @media (max-width: 767px) {
-  .case-container,
-  .case-container--narrow {
-    width: min(calc(100% - 2.5rem), var(--container-wide));
-  }
-
   .case-hero {
     padding-top: var(--space-32);
   }
@@ -523,23 +509,12 @@ html.js:not(.reduce-motion):not(.motion-fallback) .case-reveal:not(.is-visible) 
 }
 
 @media (max-width: 479px) {
-  .case-container,
-  .case-container--narrow {
-    width: min(calc(100% - 1.5rem), var(--container-wide));
-  }
-
   .case-title {
     font-size: var(--fs-display);
   }
 
-  .gallery-grid--portrait,
-  .gallery-grid--applications {
-    gap: var(--space-3);
-  }
-
   .gallery-grid--stickers {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-3);
   }
 
   .gallery-item,
@@ -603,7 +578,7 @@ html.js:not(.reduce-motion):not(.motion-fallback) .case-reveal:not(.is-visible) 
 /* Case de identidade visual (joaoa.com.br): pranchas no estilo Behance.
    Desktop: largas 8:5 inteiras e verticais 4:5 em pares, sem espaço entre elas, na largura do case.
    Celular: cada larga vira dois slides 4:5, na mesma sequência do carrossel. */
-.bc-boards { width: min(calc(100% - (var(--gutter) * 2)), var(--container-wide)); margin: 0 auto var(--space-16); }
+.bc-boards { width: min(calc(100% - (var(--gutter) * 2)), var(--container)); margin: 0 auto var(--space-16); }
 .bc-board { margin: 0; }
 .bc-board img, .bc-board video { display: block; width: 100%; height: auto; }
 .bc-board-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }

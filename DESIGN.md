@@ -49,12 +49,12 @@ spacing:
   section: "80 -> 144px"
   section-sm: "48 -> 80px"
   page-top: 144px
-  gutter: "20 -> 64px"
+  gutter: "24 -> 64px"
   pad-card: "20 -> 32px"
   control-height: 48px
 layout:
-  containers: { text: 680px, narrow: 928px, default: 1152px, wide: 1216px }
-  grid: { desktop: 12, tablet: 8, mobile: 4, gap: group }
+  containers: { text: 680px, default: 1216px }
+  grid: { desktop: 12, tablet: 8, mobile: 4, column: 72px, gap: "16 -> 32px" }
   breakpoints: [480, 768, 1024, 1280, 1536, 1920, 2560]
 shadows:
   sm: "0 14px 30px / 14%"
@@ -99,9 +99,29 @@ Os valores vivem só em `public/assets/css/tokens.css`. Este arquivo descreve os
 - Espaço por `gap`, nos níveis `inline < tight < stack < group < block < section`.
 - Toda seção usa `--space-section` em cima e embaixo, ou `--space-section-sm` em seções de transição.
 - O topo das páginas internas usa `--space-page-top`, que já desconta o menu fixo.
-- Containers: `--container-text` para texto corrido, `--container` para o geral, `--container-wide` nos cases.
-- Grid de 12, 8 e 4 colunas. Breakpoints fixos: 480, 768, 1024, 1280, 1536, 1920 e 2560px, escritos como `max-width: 767px` / `min-width: 768px`.
+- Breakpoints fixos: 480, 768, 1024, 1280, 1536, 1920 e 2560px, escritos como `max-width: 767px` / `min-width: 768px`.
 - O menu vira o menu de celular abaixo de 1024px (`nav.js` usa a mesma media query). Entre 1024 e 1279px ele fica compacto.
+
+### Grid (regra do site inteiro)
+
+Um grid só, igual em todas as páginas: 1216px de conteúdo, 12 colunas de 72px e 32px entre elas. São 8 colunas no tablet (768px) e 4 no celular, com 16px entre elas.
+
+1. **Uma linha de cada lado.** Todo título, texto, card, imagem e o rodapé começam e terminam no limite do `--container`. Página nenhuma tem container próprio. Em tela maior que 1440px, o que cresce é a margem.
+2. **Margem mínima `--gutter`:** 24px no celular, 64px no desktop.
+3. **Vão entre colunas e entre cards é sempre `--grid-gap`.** Com ele, 2, 3, 4 ou 6 cards iguais já caem nas colunas.
+4. **Divisão desigual usa `--span-N`** (largura de N colunas): `grid-template-columns: var(--span-7) var(--span-4); justify-content: space-between`. Nada de `1.25fr .75fr`, `18rem 1fr` ou `max-width: 46rem`.
+5. **Cabeçalho de seção:** título em até 8 colunas. O texto de apoio usa a largura toda quando não há nada ao lado, de preferência numa linha só no desktop (até cerca de 100 caracteres). Com imagem ou nuvem ao lado, fica em 7 colunas. Alinha com o título, nunca com o número antes dele. `text-wrap: balance` só em títulos e texto centralizado. Perguntas frequentes, 9 colunas; texto corrido, `--container-text`.
+6. **Abaixo de 1024px `--span-N` vale 100%:** a divisão desigual empilha, ou ganha uma própria (4 + 4 no tablet).
+7. **Página nova** usa `.wrap` (largura) e `.cols` (12, 8 ou 4 colunas), que estão no `base.css`.
+
+Fora do grid, de propósito:
+- fundos, faixas de cor e o que rola de ponta a ponta (parede do Social Media, carrosséis);
+- pranchas de identidade visual (`.bc-boards`): dentro do container, sem vão entre elas e de ponta a ponta no celular;
+- o menu depois de rolar, que vira uma cápsula no centro (no topo da página ele começa e termina no grid), e os rótulos fixos dos cantos da tela;
+- currículo e página de links, que são uma coluna central, e as páginas de erro, que são ilustração;
+- o que está dentro de um card, janela ou mockup.
+
+`npm run check` acusa container antigo, fração quebrada (`1.25fr`) e largura solta. Exceção de verdade leva o comentário `/* fora do grid: motivo */` na mesma linha.
 
 ## Elevation & Depth
 

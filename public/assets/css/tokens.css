@@ -70,24 +70,31 @@
   --space-inline: 8px;                                    /* ícone e texto */
   --space-tight: 12px;                                    /* rótulo e campo, botões lado a lado */
   --space-stack: 16px;                                    /* título e parágrafo */
-  --space-group: clamp(24px, 1.333rem + 0.741vw, 32px);   /* entre grupos, cards de um grid */
+  --space-group: clamp(24px, 1.333rem + 0.741vw, 32px);   /* entre grupos dentro de um bloco */
   --space-block: clamp(40px, 2rem + 2.222vw, 64px);       /* cabeçalho da seção e conteúdo */
   --space-section: clamp(80px, 3.667rem + 5.926vw, 144px);/* padding vertical de seção */
   --space-section-sm: clamp(48px, 2.333rem + 2.963vw, 80px); /* seção de transição */
   --space-page-top: 144px;                                /* topo das páginas internas, abaixo do menu fixo */
   --space-hero-top: clamp(144px, 28svh, 320px);          /* topo do primeiro bloco das páginas internas: respira como a home */
 
-  --gutter: clamp(20px, 0.333rem + 4.074vw, 64px);        /* padding lateral da página */
+  --gutter: clamp(24px, 0.667rem + 3.704vw, 64px);        /* margem lateral mínima da página */
   --pad-card: clamp(20px, 1rem + 1.111vw, 32px);
   --pad-control-y: 12px;
   --pad-control-x: 20px;
   --control-h: 48px;                                      /* botões e campos */
 
-  /* ---------- containers ---------- */
-  --container: 72rem;         /* 1152px  conteúdo geral */
-  --container-wide: 76rem;    /* 1216px  cases */
-  --container-narrow: 58rem;  /* 928px   cabeçalhos de case */
-  --container-text: 42.5rem;  /* 680px   texto corrido */
+  /* ---------- grid ----------
+     Um só para o site inteiro: 1216px = 12 colunas de 72px + 11 vãos de 32px.
+     8 colunas no tablet, 4 no celular. Regra completa no DESIGN.md. */
+  --container: 76rem;                                     /* 1216px  conteúdo de todas as páginas */
+  --container-wide: var(--container);                     /* nome antigo, ainda usado no painel do blog */
+  --container-text: 42.5rem;                              /* 680px   texto corrido */
+  --grid-gap: clamp(16px, 0.667rem + 1.481vw, 32px);      /* vão entre colunas e entre cards */
+
+  /* largura de N colunas, dentro de um bloco com a largura do container.
+     Abaixo de 1024px os blocos empilham: 100%. */
+  --span-1: 100%; --span-2: 100%; --span-3: 100%; --span-4: 100%; --span-5: 100%;
+  --span-6: 100%; --span-7: 100%; --span-8: 100%; --span-9: 100%; --span-10: 100%;
 
   /* ---------- raios, bordas, sombras ---------- */
   --radius-xs: 4px;
@@ -120,6 +127,21 @@
   /* ---------- foco ---------- */
   --focus-w: 2px;
   --focus-offset: 3px;
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --span-1: calc((100% + var(--grid-gap)) * 1 / 12 - var(--grid-gap));
+    --span-2: calc((100% + var(--grid-gap)) * 2 / 12 - var(--grid-gap));
+    --span-3: calc((100% + var(--grid-gap)) * 3 / 12 - var(--grid-gap));
+    --span-4: calc((100% + var(--grid-gap)) * 4 / 12 - var(--grid-gap));
+    --span-5: calc((100% + var(--grid-gap)) * 5 / 12 - var(--grid-gap));
+    --span-6: calc((100% + var(--grid-gap)) * 6 / 12 - var(--grid-gap));
+    --span-7: calc((100% + var(--grid-gap)) * 7 / 12 - var(--grid-gap));
+    --span-8: calc((100% + var(--grid-gap)) * 8 / 12 - var(--grid-gap));
+    --span-9: calc((100% + var(--grid-gap)) * 9 / 12 - var(--grid-gap));
+    --span-10: calc((100% + var(--grid-gap)) * 10 / 12 - var(--grid-gap));
+  }
 }
 
 /* ---------- temas: o padrão é o escuro; seções e páginas claras usam data-theme="light" ---------- */

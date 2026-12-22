@@ -277,7 +277,7 @@ main, .site-nav {
   align-items: center;
   justify-content: space-between;
   gap: var(--space-5);
-  padding: var(--space-5) var(--gutter);
+  padding: var(--space-5) calc(max(var(--gutter), (100vw - var(--container)) / 2) - 1px); /* mesma linha do conteúdo, descontando a borda */
   border: 1px solid transparent;
   border-radius: 0;
   transition: max-width var(--dur-slow) var(--ease-out), top var(--dur-slow) var(--ease-out), padding var(--dur-slow) var(--ease-out), border-radius var(--dur-slow) var(--ease-out), background-color var(--dur-base) var(--ease-out), border-color var(--dur-base) var(--ease-out);
@@ -812,15 +812,7 @@ h1, h2 {
 
 .about-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
-  gap: var(--space-section-sm);
-  align-items: start;
-}
-
-@media (max-width: 1023px) {
-  .about-grid {
-    grid-template-columns: 1fr;
-  }
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .about-copy h2 {
@@ -894,9 +886,9 @@ h1, h2 {
 
 .proj {
   display: grid;
-  grid-template-columns: 4rem clamp(11rem, 22vw, 16rem) minmax(0, 1fr) auto;
+  grid-template-columns: var(--span-1) var(--span-3) minmax(0, 1fr) auto;
   align-items: center;
-  gap: var(--space-8);
+  gap: var(--grid-gap);
   padding: var(--space-6) 0;
   border-bottom: 1px solid var(--line);
   text-decoration: none;
@@ -1006,8 +998,9 @@ h1, h2 {
 .contact-grid {
   width: 100%;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 24rem);
-  gap: var(--space-section-sm);
+  grid-template-columns: var(--span-7) var(--span-4);
+  justify-content: space-between;
+  row-gap: var(--space-section-sm);
   align-items: start;
 }
 
@@ -1691,7 +1684,6 @@ footer {
 }
 
 .services-lead {
-  max-width: 38rem;
   margin: 0 0 var(--space-12);
   color: var(--soft);
   font-size: var(--fs-body);
@@ -1704,15 +1696,11 @@ footer {
 
 /* ============ SOBRE: só o texto (a lista de ferramentas foi para "Como eu faço")
    No computador: título à esquerda e texto à direita, ocupando a largura toda ============ */
-.about-grid {
-  grid-template-columns: 1fr;
-}
-
 @media (min-width: 1024px) {
   .about-copy {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 36rem);
-    column-gap: var(--space-section-sm);
+    grid-template-columns: var(--span-5) var(--span-6);
+    justify-content: space-between;
     align-items: start;
   }
 

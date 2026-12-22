@@ -10,9 +10,6 @@
 .ed-skills-list span{color:var(--soft);font-size:var(--fs-small);line-height:var(--lh-body)}
 
 /* ---------- Filtros ---------- */
-/* seções e filtro no mesmo container do cabeçalho e das outras páginas de projetos (hub.css) */
-.ed-page .work-section,
-.ed-page .ed-filters{max-width:none;margin:0;padding-inline:max(var(--gutter),calc((100vw - var(--container)) / 2))}
 .ed-page .ed-filters{padding-block:0}
 /* filtro colado na linha do primeiro grupo */
 .ed-page .ed-filters + .ed-group{padding-top:var(--space-6)}
@@ -33,8 +30,8 @@
 
 /* ---------- Grupos e cards ---------- */
 .ed-group[hidden]{display:none}
-.ed-group-text{color:var(--soft);font-size:var(--fs-small,1rem);line-height:var(--lh-body);max-width:62ch;margin-top:var(--space-4)}
-.ed-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:var(--space-6)}
+.ed-group-text{color:var(--soft);font-size:var(--fs-small,1rem);line-height:var(--lh-body);margin-top:var(--space-4)}
+.ed-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--grid-gap)}
 .ed-card{display:flex;flex-direction:column;min-width:0;border:1px solid var(--line);border-radius:var(--radius-md);overflow:hidden;background:var(--chip)}
 .ed-card[hidden]{display:none}
 .ed-thumb{display:block;width:100%;aspect-ratio:4/5;padding:0;border:0;background:var(--white);cursor:zoom-in;overflow:hidden}
@@ -104,11 +101,10 @@
 .ed-viewer-body img{display:block;width:100%;max-width:640px;height:auto;margin:0 auto;border-radius:var(--radius-sm);box-shadow:0 0 0 1px var(--v-line)}
 .ed-viewer-body.is-mobile img{max-width:390px;border-radius:var(--radius-xl);box-shadow:0 0 0 8px var(--ink-4)}
 
-@media (max-width: 1023px){.ed-skills-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width: 1023px){.ed-skills-list,.ed-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width: 767px){
   .ed-skills-list{grid-template-columns:1fr}
   .ed-skills-list li{padding:var(--space-5)}
-  .ed-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-3)}
   .ed-meta{padding:var(--space-3) var(--space-3) var(--space-3)}
   .ed-subject{font-size:var(--fs-small)}
   .ed-kicker{font-size:var(--fs-label)}

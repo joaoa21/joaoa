@@ -33,6 +33,20 @@ for(const file of files.filter(p=>/\.(html|css|js)$/.test(p))){
   }
  }
 }
+// Grid do site (regra no DESIGN.md): largura de bloco só com --container, --span-N e --grid-gap.
+const fonte=path.resolve(root,'..','public');
+const foraDoGrid=[
+ [/--container-(wide|narrow)/,'container antigo: use --container'],
+ [/grid-template-columns:[^;}]*\d*\.\d+fr/,'fração quebrada: use --span-N'],
+ [/calc\(100% - [\d.]+rem\), ?var\(--container/,'margem lateral solta: use --gutter'],
+ [/(?<!\()max-width: ?(3[4-9]|[4-9]\d|\d{3})(\.\d+)?rem/,'largura solta: use --span-N ou --container-text'],
+];
+for(const dir of ['assets/css','.'])for(const f of (await fs.readdir(path.join(fonte,dir))).filter(n=>n.endsWith('.css')&&n!=='tokens.css'&&n!=='error.css')){ // error.css: ilustração das páginas de erro
+ (await fs.readFile(path.join(fonte,dir,f),'utf8')).split(/\r?\n/).forEach((l,i)=>{
+  if(l.includes('fora do grid'))return;
+  for(const [re,msg] of foraDoGrid)if(re.test(l))errors.push(`${f}:${i+1}: fora do grid, ${msg}`);
+ });
+}
 // O bloco de redes sociais é repetido nas páginas: todas as cópias precisam ser iguais.
 const socialBlocks=new Map();
 for(const file of files.filter(p=>p.endsWith('.html'))){

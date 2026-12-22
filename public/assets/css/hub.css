@@ -248,7 +248,7 @@ footer {
   align-items: center;
   justify-content: space-between;
   gap: var(--space-5);
-  padding: var(--space-5) var(--gutter);
+  padding: var(--space-5) calc(max(var(--gutter), (100vw - var(--container)) / 2) - 1px); /* mesma linha do conteúdo, descontando a borda */
   border: 1px solid transparent;
   border-radius: 0;
   transition:
@@ -577,7 +577,7 @@ footer {
 }
 
 .hub-desc {
-  max-width: 52ch;
+  max-width: var(--span-7);
   margin-top: var(--space-6);
   color: var(--soft);
   font-size: var(--fs-body);
@@ -588,7 +588,7 @@ footer {
 .hub-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-6);
+  gap: var(--grid-gap);
   padding-bottom: var(--space-20);
 }
 
@@ -949,7 +949,6 @@ footer {
    as imagens (720px) ficam nítidas também em telas retina. */
 .hub-grid--compact {
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-5);
 }
 
 .hub-grid--compact .pcard {
@@ -990,10 +989,6 @@ footer {
 }
 
 @media (max-width: 1023px) {
-  .hub-grid--compact {
-    gap: var(--space-4);
-  }
-
   .hub-grid--compact .pcard-body {
     padding: var(--space-4) var(--space-4) var(--space-5);
   }

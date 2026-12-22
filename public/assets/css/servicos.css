@@ -77,7 +77,6 @@ html.js:not(.reduce-motion) .svc-page .svc-actions { animation: svc-rise .9s var
 
 /* ---------- Cabeçalho das seções ---------- */
 .svc-head {
-  max-width: 46rem;
   margin-bottom: var(--space-block);
 }
 
@@ -96,6 +95,7 @@ html.js:not(.reduce-motion) .svc-page .svc-actions { animation: svc-rise .9s var
 }
 
 .svc-title {
+  max-width: var(--span-8);
   font-size: var(--fs-h2);
   font-weight: var(--fw-semibold);
   letter-spacing: var(--ls-display);
@@ -103,7 +103,6 @@ html.js:not(.reduce-motion) .svc-page .svc-actions { animation: svc-rise .9s var
 }
 
 .svc-lead {
-  max-width: 52ch;
   margin-top: var(--space-5);
   color: var(--soft);
   font-size: var(--fs-small);
@@ -114,7 +113,7 @@ html.js:not(.reduce-motion) .svc-page .svc-actions { animation: svc-rise .9s var
 .svc-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-5);
+  gap: var(--grid-gap);
 }
 
 .svc-card {
@@ -164,7 +163,7 @@ html.js:not(.reduce-motion) .svc-page .svc-actions { animation: svc-rise .9s var
   position: relative;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--space-8);
+  gap: var(--grid-gap);
   list-style: none;
 }
 
@@ -403,8 +402,8 @@ html.js:not(.reduce-motion) .svc-page .svc-actions { animation: svc-rise .9s var
 
 .svc-list li {
   display: grid;
-  grid-template-columns: minmax(0, 18rem) minmax(0, 1fr);
-  gap: var(--space-6);
+  grid-template-columns: var(--span-4) minmax(0, 1fr);
+  gap: var(--grid-gap);
   align-items: baseline;
   padding: var(--space-5) 0;
   border-bottom: 1px solid var(--line);
@@ -432,7 +431,7 @@ html.js:not(.reduce-motion) .svc-page .svc-actions { animation: svc-rise .9s var
 .svc-cards {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-5);
+  gap: var(--grid-gap);
 }
 
 /* três por linha: cards mais compactos que os do hub */
@@ -460,7 +459,7 @@ html.js:not(.reduce-motion) .svc-page .svc-actions { animation: svc-rise .9s var
 
 /* ---------- Perguntas frequentes ---------- */
 .svc-faq-list {
-  max-width: 52rem;
+  max-width: var(--span-9);
   border-top: 1px solid var(--line);
 }
 
@@ -561,6 +560,10 @@ html.js:not(.reduce-motion) .svc-page .svc-actions { animation: svc-rise .9s var
 
   .svc-steps::before {
     display: none;
+  }
+
+  .svc-list li {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 

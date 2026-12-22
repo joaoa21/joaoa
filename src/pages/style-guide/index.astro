@@ -61,16 +61,19 @@ const roles = [
   ['--line', 'Fios e bordas'],
   ['--chip', 'Superfície sutil'],
 ];
+// divisões mais usadas nas páginas, em colunas
+const divisoes = [[4, 4, 4], [3, 3, 3, 3], [5, 7], [7, 4], [4, 8]];
 const spaces = [
   ['--space-inline', '8px', 'Ícone e texto'],
   ['--space-tight', '12px', 'Rótulo e campo, botões lado a lado'],
   ['--space-stack', '16px', 'Título e parágrafo'],
-  ['--space-group', '24 → 32px', 'Entre grupos, cards de um grid'],
+  ['--space-group', '24 → 32px', 'Entre grupos dentro de um bloco'],
   ['--space-block', '40 → 64px', 'Cabeçalho da seção e o conteúdo'],
   ['--space-section-sm', '48 → 80px', 'Seção de transição'],
   ['--space-section', '80 → 144px', 'Padding vertical de cada seção'],
   ['--space-page-top', '144px', 'Topo das páginas internas, abaixo do menu fixo'],
-  ['--gutter', '20 → 64px', 'Padding lateral da página'],
+  ['--gutter', '24 → 64px', 'Margem lateral mínima da página'],
+  ['--grid-gap', '16 → 32px', 'Entre colunas e entre cards'],
   ['--pad-card', '20 → 32px', 'Padding interno de card'],
 ];
 const radii = [['--radius-xs', '4px'], ['--radius-sm', '8px'], ['--radius-md', '12px'], ['--radius-lg', '16px'], ['--radius-xl', '22px'], ['--radius-pill', '999px']];
@@ -129,9 +132,12 @@ const motion = [['--dur-fast', '180ms', 'Hover, foco, troca de cor'], ['--dur-ba
   .guia-space i { display: block; height: 16px; border-radius: var(--radius-xs); background: var(--fg); }
   .guia-space div { display: grid; gap: var(--space-1); }
 
-  .guia-grid-demo { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-group); }
-  @media (min-width: 768px) { .guia-grid-demo { grid-template-columns: repeat(8, minmax(0, 1fr)); } }
-  @media (min-width: 1024px) { .guia-grid-demo { grid-template-columns: repeat(12, minmax(0, 1fr)); } }
+  @media (max-width: 767px) { .guia-grid-demo i:nth-child(n + 5) { display: none; } }
+  @media (min-width: 768px) and (max-width: 1023px) { .guia-grid-demo i:nth-child(n + 9) { display: none; } }
+  .guia-divs { display: grid; gap: var(--space-tight); }
+  .guia-div { display: grid; justify-content: space-between; gap: var(--space-tight) var(--grid-gap); }
+  @media (min-width: 1024px) { .guia-div { grid-template-columns: var(--d); } }
+  .guia-div span { padding: var(--space-tight) var(--space-stack); border: var(--border-w) solid var(--line); border-radius: var(--radius-sm); }
   .guia-grid-demo i { height: 96px; border-radius: var(--radius-xs); background: var(--chip); outline: var(--border-w) dashed var(--line); outline-offset: -1px; }
   .guia-containers { display: grid; gap: var(--space-tight); }
   .guia-containers div { padding: var(--space-tight) var(--space-stack); border: var(--border-w) solid var(--line); border-radius: var(--radius-sm); font-size: var(--fs-small); }
@@ -244,15 +250,16 @@ const motion = [['--dur-fast', '180ms', 'Hover, foco, troca de cor'], ['--dur-ba
 <!-- ============ GRID ============ -->
 <section class="guia-sec" aria-labelledby="guia-grid">
   <header>
-    <h2 id="guia-grid">Grid e containers</h2>
-    <p>12 colunas no desktop, 8 no tablet e 4 no celular, com <code class="guia-code">--space-group</code> entre elas.</p>
+    <h2 id="guia-grid">Grid</h2>
+    <p>Um só para o site inteiro: 1216px, 12 colunas de 72px com 32px entre elas. São 8 colunas no tablet e 4 no celular, com 16px.</p>
   </header>
-  <div class="guia-grid-demo" aria-hidden="true">{Array.from({ length: 12 }, () => <i></i>)}</div>
+  <div class="cols guia-grid-demo" aria-hidden="true">{Array.from({ length: 12 }, () => <i></i>)}</div>
+  <div class="guia-divs">
+    {divisoes.map((d) => (<div class="guia-div" style={`--d: ${d.map((n) => `var(--span-${n})`).join(' ')}`}>{d.map((n) => <span class="guia-code">{n} colunas</span>)}</div>))}
+  </div>
   <div class="guia-containers">
     <div style="max-width: var(--container-text)">--container-text · 680px · texto corrido</div>
-    <div style="max-width: var(--container-narrow)">--container-narrow · 928px · cabeçalhos de case</div>
-    <div style="max-width: var(--container)">--container · 1152px · conteúdo geral</div>
-    <div style="max-width: var(--container-wide)">--container-wide · 1216px · cases</div>
+    <div style="max-width: var(--container)">--container · 1216px · todas as páginas</div>
   </div>
 </section>
 

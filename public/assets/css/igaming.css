@@ -8,16 +8,18 @@
     color:var(--fg)
   }
 }
-.igaming-page .work-section{position:relative;z-index:3;max-width:86rem;margin:0 auto;padding:var(--space-16) var(--space-8);scroll-margin-top:6rem}
-.s-head{border-top:1px solid var(--line);padding-top:var(--space-8);margin-bottom:var(--space-8)}
-.s-head-left{display:flex;align-items:baseline;gap:var(--space-5)}
+.igaming-page .work-section{position:relative;z-index:3;padding:var(--space-16) max(var(--gutter),calc((100vw - var(--container)) / 2));scroll-margin-top:6rem}
+/* número numa coluna; título e texto de apoio na outra, na mesma linha vertical */
+.s-head{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:var(--space-5);align-items:baseline;border-top:1px solid var(--line);padding-top:var(--space-8);margin-bottom:var(--space-8)}
+.s-head-left{display:contents}
+.s-head > p{grid-column:2}
 .s-num{color:var(--muted);font-family:var(--font-mono);font-size:var(--fs-label);letter-spacing:var(--ls-label);flex:none}
 .s-title{font-size:var(--fs-h2);font-weight:var(--fw-semibold);letter-spacing:var(--ls-display);line-height:var(--lh-heading)}
 
 /* Original gallery columns, ratios and spacing. Shared v2 chrome stays in hub.css. */
 .grid-trafego,.grid-popups,.grid-banners,.grid-widgets,.grid-gamif,.grid-emails{display:grid}
-.grid-trafego{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:var(--space-4)}
-.grid-popups{grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:var(--space-6)}
+.grid-trafego{grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--grid-gap)}
+.grid-popups{grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--grid-gap)}
 .card,.banner,.email-card{position:relative;min-width:0;overflow:hidden;border:1px solid var(--line);background:var(--chip);border-radius:0}
 .card img,.banner img{display:block;width:100%;height:100%;object-fit:cover}
 .work-section .gallery-open{height:100%;width:100%}
@@ -26,13 +28,13 @@
 .grid-trafego .card.wide{aspect-ratio:16/9;grid-column:span 2}
 /* Portrait pieces begin on a new row so a square never looks undersized beside them. */
 .grid-trafego .card:not(.tall)+.card.tall{grid-column-start:1}
-.grid-banners{grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--space-5)}
+.grid-banners{grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--grid-gap)}
 .banner.short{grid-column:span 2;aspect-ratio:1266/600}
 .banner.wide{grid-column:span 3;aspect-ratio:1600/375}
-.grid-widgets{grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:var(--space-8)}
+.grid-widgets{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--grid-gap)}
 .widget{min-width:0;aspect-ratio:1552/873;background:transparent;border:0}
 .widget img{display:block;width:100%;height:100%;object-fit:contain}
-.grid-gamif{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:var(--space-8);padding:var(--space-5) 0}
+.grid-gamif{grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--grid-gap);padding:var(--space-5) 0}
 .gamif-card{position:relative;min-width:0;aspect-ratio:3/4;overflow:hidden;border:1px solid var(--line);border-radius:var(--radius-md);background:var(--chip)}
 .gamif-card img{display:block;width:100%;height:100%;object-fit:cover;padding:var(--space-4) var(--space-4) var(--space-12)}
 .gamif-card img.small{transform:scale(.75);padding:var(--space-4) var(--space-4) var(--space-8)}
@@ -41,7 +43,7 @@
 .grid-gamif-banners{display:flex;gap:var(--space-6);flex-wrap:wrap;justify-content:center;margin-top:var(--space-10)}
 .gamif-banner{height:200px;flex:0 1 auto;overflow:hidden;border:1px solid var(--line);border-radius:var(--radius-md);background:var(--chip)}
 .gamif-banner img{display:block;width:auto;height:100%;object-fit:cover}
-.grid-emails{grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:var(--space-8)}
+.grid-emails{grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--grid-gap)}
 .email-preview{display:block;aspect-ratio:3/4;overflow:hidden}
 .email-preview img{display:block;width:100%;height:100%;object-fit:contain}
 .email-meta{display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);padding:var(--space-4) var(--space-5);border-top:1px solid var(--line)}
@@ -58,21 +60,20 @@
 /* Decorative, non-interactive preview: wheel and touch belong to the main page. */
 .popup-anim-frame iframe{display:block;width:100%;height:100%;border:0;background:transparent;pointer-events:none}
 @media(max-width: 1023px){
- .igaming-page .work-section{padding:var(--space-10) var(--space-6)}
+ .igaming-page .work-section{padding-block:var(--space-10)}
  .grid-banners,.grid-widgets{grid-template-columns:1fr}
  .banner.short,.banner.wide{grid-column:span 1}
- .grid-widgets{gap:var(--space-6)}
  .grid-trafego .card.wide{grid-column:span 1}
- .grid-trafego,.grid-popups,.grid-gamif{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-3)}
- .grid-gamif{padding:0;gap:var(--space-4)}
+ .grid-trafego,.grid-popups,.grid-gamif,.grid-emails{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .grid-gamif{padding:0}
  .gamif-card img{padding:var(--space-3) var(--space-3) var(--space-10)}
  .gamif-card-num{font-size:var(--fs-h3);top:12px;right:12px}
  .gamif-card-label{font-size:var(--fs-label);left:10px;bottom:12px}
 }
 @media(max-width: 767px){.grid-gamif-banners{flex-direction:column;align-items:center}.gamif-banner{height:auto;width:100%;max-width:500px}.gamif-banner img{width:100%;height:auto}}
-@media(max-width: 479px){.gallery-nav{padding-bottom:var(--space-6);gap:var(--space-2)}.gallery-nav a{font-size:var(--fs-label);padding:var(--space-2) var(--space-3)}.s-head-left{gap:var(--space-3)}.s-title{font-size:var(--fs-h2)}}
+@media(max-width: 479px){.gallery-nav{padding-bottom:var(--space-6);gap:var(--space-2)}.gallery-nav a{font-size:var(--fs-label);padding:var(--space-2) var(--space-3)}.s-head{column-gap:var(--space-3)}.s-title{font-size:var(--fs-h2)}}
 @media(max-width: 479px){.popup-anim-wrap{gap:var(--space-6)}.popup-anim-frame{width:240px;height:350px}}
-@media(max-width: 479px){.grid-trafego,.grid-popups,.grid-gamif{grid-template-columns:1fr}.grid-trafego .card,.grid-popups .card,.gamif-card{width:100%;max-width:260px;margin-inline:auto}}
+@media(max-width: 479px){.grid-trafego,.grid-popups,.grid-gamif,.grid-emails{grid-template-columns:1fr}.grid-trafego .card,.grid-popups .card,.gamif-card{width:100%;max-width:260px;margin-inline:auto}}
 
 /* Interactive case study; existing galleries retain their original arrangement. */
 .club-dialog{position:fixed;inset:0;margin:auto;padding:0;width:min(1440px,calc(100% - 48px));height:calc(100dvh - 48px);max-width:none;max-height:none;border:1px solid var(--line);border-radius:var(--radius-lg);background:var(--ink);color:var(--fg);overflow:hidden;opacity:0;transform:translateY(18px) scale(.985);transition:opacity var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out)}
@@ -139,7 +140,7 @@ html.js:not(.reduce-motion):not(.motion-fallback) .igaming-page :is(
 .club-project {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
   align-items: center;
   gap: var(--space-block);
   margin-bottom: var(--space-10);
@@ -220,7 +221,7 @@ html.js:not(.reduce-motion):not(.motion-fallback) .igaming-page :is(
 }
 
 .club-desc {
-  max-width: 34rem;
+  max-width: 34rem; /* fora do grid: texto dentro do card */
   color: var(--soft);
   line-height: var(--lh-body);
 }
@@ -425,9 +426,9 @@ html.js:not(.reduce-motion):not(.motion-fallback) .igaming-page :is(
 }
 
 /* ============ TEXTO DAS SEÇÕES E PERGUNTAS FREQUENTES ============ */
-.s-desc{max-width:60ch;margin-top:var(--space-4);color:var(--soft);font-size:var(--fs-small);line-height:var(--lh-body)}
+.s-desc{margin-top:var(--space-4);color:var(--soft);font-size:var(--fs-small);line-height:var(--lh-body)}
 .s-desc a,.ig-faq-item a{color:var(--fg);text-underline-offset:.2em}
-.ig-faq{max-width:56rem;border-top:1px solid var(--line)}
+.ig-faq{max-width:var(--span-9);border-top:1px solid var(--line)}
 .ig-faq-item{border-bottom:1px solid var(--line)}
 .ig-faq-item summary{display:flex;justify-content:space-between;align-items:center;gap:var(--space-6);padding:var(--space-6) 0;cursor:pointer;list-style:none;font-size:var(--fs-body);font-weight:var(--fw-semibold);letter-spacing:var(--ls-heading)}
 .ig-faq-item summary::-webkit-details-marker{display:none}
