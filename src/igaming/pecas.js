@@ -46,8 +46,8 @@ export const MASC = [
   ['Mascote', 'Sorte Demais', '#0b5d57', ['pose-sorte-1', 'pose-sorte-2', 'pose-sorte-3', 'pose-sorte-4'], 'rosto-sorte'],
 ];
 export const LADO = ['de frente', 'na diagonal', 'de lado', 'de costas'], LADOS = [LADO, LADO, ['de frente', 'do lado direito', 'de costas', 'do lado esquerdo'], LADO];
-// abertura: fundo, mascote, nome, altura relativa
-export const PNL = [['bau', 'pose-rei-explorador', 'Rei', 1], ['missao', 'casa-raposa-2', 'Raposa', 1], ['dias', 'casa-big', 'Big', .98], ['cena-tigre', 'jogo-tigre', 'Tigre', .9], ['cena-viking', 'jogo-viking', 'Viking', .84]];
+// abertura: fundo, mascote, nome, altura relativa, animado (vídeo com o mesmo nome do mascote)
+export const PNL = [['cena-macaco', 'vivo-sorte', 'Sorte Demais', .9, 1], ['bau', 'vivo-rei', 'Rei', 1.1, 1], ['missao', 'vivo-raposa', 'Raposa', 1.02, 1], ['dias', 'vivo-big', 'Big', 1.01, 1], ['cena-tigre', 'vivo-tigre', 'Tigre', 1.08, 1]];
 export const POSES = [['pose-sorte-5', 'Comemorando a vitória'], ['pose-rei-futebol', 'Jaqueta de torcida'], ['pose-sorte-6', 'Dando risada'], ['pose-rei-explorador', 'Explorador em missão'], ['casa-raposa-2', 'Pronta para o jogo'], ['pose-rei-moletom', 'Ação com&nbsp;provedor']];
 export const TIMES = [['flamengo', 'Flamengo'], ['palmeiras', 'Palmeiras'], ['corinthians', 'Corinthians'], ['gremio', 'Grêmio'], ['vasco', 'Vasco'], ['santos', 'Santos'], ['cruzeiro', 'Cruzeiro'], ['atletico-mg', 'Atlético-MG'], ['fluminense', 'Fluminense'], ['internacional', 'Internacional'], ['sao-paulo', 'São Paulo'], ['bahia', 'Bahia'], ['sport', 'Sport']];
 export const CLB = [["inicio","Início"],["pontuacao","Pontuação"],["leaderboard","Leaderboard"],["loja","Loja"],["niveis","Níveis"]];

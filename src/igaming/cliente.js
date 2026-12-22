@@ -32,6 +32,7 @@ $$('.seg').forEach((s) => { const p = document.createElement('span'); p.classNam
 $$('.fq details').forEach((d, _, todos) => $('summary', d).addEventListener('click', (e) => { e.preventDefault(); const abrir = !d.classList.contains('ab'); todos.forEach((x) => { if (x !== d || !abrir) { if (!x.classList.contains('ab')) return; x.classList.remove('ab'); x._t = setTimeout(() => { x.open = false; }, RM ? 0 : 300); } }); if (abrir) { clearTimeout(d._t); d.open = true; d.offsetWidth; d.classList.add('ab'); } }));
 // anda sozinho; para com mouse em cima, foco, toque, fora da tela ou no botao de pausa
 const auto = (alvo, setasEl, passo, ms, muda = () => {}, paraNoMouse = true) => {
+  const tempo = () => (typeof ms === 'function' ? ms() : ms);
   let parado = RM, vista = false, dedo = false, espera = 0, prox = 0;
   let bt = $('[data-e]', setasEl);
   if (!bt) { bt = document.createElement('button'); icones(bt); setasEl.prepend(bt); }
@@ -39,11 +40,11 @@ const auto = (alvo, setasEl, passo, ms, muda = () => {}, paraNoMouse = true) => 
   pinta();
   bt.addEventListener('click', () => { parado = !parado; espera = 0; pinta(); });
   setasEl.addEventListener('click', (e) => { const b = e.target.closest('[data-d]'); if (b) { espera = Date.now() + 6000; passo(+b.dataset.d); } });
-  new IntersectionObserver(([e]) => { vista = e.isIntersecting; if (vista) espera = Math.max(espera, Date.now() + ms); }, { threshold: .5 }).observe(alvo);
+  new IntersectionObserver(([e]) => { vista = e.isIntersecting; if (vista) espera = Math.max(espera, Date.now() + tempo()); }, { threshold: .5 }).observe(alvo);
   alvo.addEventListener('pointerdown', () => { dedo = true; });
   ['pointerup', 'pointercancel'].forEach((v) => addEventListener(v, () => { if (dedo) { dedo = false; espera = Date.now() + 5000; } }));
   alvo.addEventListener('wheel', (e) => { if (Math.abs(e.deltaX) > 2) espera = Date.now() + 5000; }, { passive: true });
-  setInterval(() => { if (!parado && vista && !dedo && !document.hidden && !$('.lupa').open && Date.now() > espera && !(paraNoMouse && alvo.matches(':hover')) && !alvo.matches(':focus-visible') && !alvo.querySelector(':focus-visible') && Date.now() >= prox) { prox = Date.now() + ms; passo(1); } }, 200);
+  setInterval(() => { if (!parado && vista && !dedo && !document.hidden && !$('.lupa').open && Date.now() > espera && !(paraNoMouse && alvo.matches(':hover')) && !alvo.matches(':focus-visible') && !alvo.querySelector(':focus-visible') && Date.now() >= prox) { passo(1); prox = Date.now() + tempo(); } }, 200);
   return () => dedo;
 };
 let arrastou = false;
@@ -69,9 +70,50 @@ ve($('.t-top'), (t) => { t.classList.remove('esp'); t.classList.add('mo'); setTi
 ve($('.nv'), (t) => { t.classList.remove('esp'); t.classList.add('vai'); });
 const heroi = $('.hero'), filas = $$('.fila'); let ys = scrollY;
 const pn = $$('.pn-p'); let pq = 0;
-const painel = (i) => { pq = (i + pn.length) % pn.length; pn.forEach((x, k) => x.classList.toggle('on', k === pq)); };
+const painel = (i) => { pq = (i + pn.length) % pn.length; pn.forEach((x, k) => x.classList.toggle('on', k === pq)); pn.forEach((x) => x._v?.()); };
+let pnPara = RM, pnVista = true;
 pn.forEach((x, k) => x.addEventListener('click', () => painel(k))); painel(0);
-auto(heroi, $('.hr-p'), (d) => { if (scrollY <= innerHeight * .6) painel(pq + d); }, 3200, () => {}, false);
+auto(heroi, $('.hr-p'), (d) => { if (scrollY <= innerHeight * .6) painel(pq + d); }, () => (pn[pq]._dur || (pn[pq].dataset.vivo ? 5600 : 3200)), (p) => { pnPara = p; pn.forEach((x) => x._v?.()); }, false);
+// mascote animado: vídeo com transparência nativa; o Safari não a mostra em webm, então lá um mp4 traz a cor em cima
+// e o recorte embaixo, e o canvas junta os dois
+const SAFARI = /apple/i.test(navigator.vendor);
+const vivo = (p) => {
+  const v = document.createElement('video'), foto = $('.pn-m img', p);
+  Object.assign(v, { muted: true, loop: true, playsInline: true, preload: 'auto', src: p.dataset.vivo + (SAFARI ? '.mp4' : '.webm') });
+  let anda = false, t, quadro = () => {};
+  const mostra = (x) => { if (!x.isConnected) { foto.closest('picture').after(x); p.classList.add('vivo-on'); } };
+  v.addEventListener('loadedmetadata', () => { p._dur = v.duration * 1000; });
+  if (!SAFARI) v.addEventListener('loadeddata', () => mostra(v), { once: true });
+  else {
+  const c = document.createElement('canvas'), g = c.getContext('webgl', { premultipliedAlpha: true });
+  if (!g) return;
+  const pr = g.createProgram();
+  [[g.VERTEX_SHADER, 'attribute vec2 p;varying vec2 u;void main(){u=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}'], [g.FRAGMENT_SHADER, 'precision mediump float;varying vec2 u;uniform sampler2D t;void main(){vec3 c=texture2D(t,vec2(u.x,min(u.y,.998)*.5)).rgb;float a=clamp((texture2D(t,vec2(u.x,max(u.y,.002)*.5+.5)).g-.04)/.92,0.,1.);gl_FragColor=vec4(c*a,a);}']].forEach(([k, s]) => { const h = g.createShader(k); g.shaderSource(h, s); g.compileShader(h); g.attachShader(pr, h); });
+  g.linkProgram(pr); g.useProgram(pr);
+  g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), g.STATIC_DRAW); g.enableVertexAttribArray(0); g.bindAttribLocation(pr, 0, 'p'); g.linkProgram(pr); g.useProgram(pr); g.vertexAttribPointer(0, 2, g.FLOAT, false, 0, 0);
+  g.bindTexture(g.TEXTURE_2D, g.createTexture()); [[g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE], [g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE], [g.TEXTURE_MIN_FILTER, g.LINEAR], [g.TEXTURE_MAG_FILTER, g.LINEAR]].forEach(([k, x]) => g.texParameteri(g.TEXTURE_2D, k, x));
+  const pinta = () => { if (!anda) return; if (v.readyState > 1) { g.texImage2D(g.TEXTURE_2D, 0, g.RGB, g.RGB, g.UNSIGNED_BYTE, v); g.drawArrays(g.TRIANGLE_STRIP, 0, 4); mostra(c); } quadro(); };
+  quadro = () => (v.requestVideoFrameCallback ? v.requestVideoFrameCallback(pinta) : requestAnimationFrame(pinta));
+  v.addEventListener('loadedmetadata', () => { c.width = v.videoWidth; c.height = v.videoHeight / 2; g.viewport(0, 0, c.width, c.height); });
+  }
+  p._v = () => {
+    const on = p.classList.contains('on') && pnVista && !pnPara; clearTimeout(t);
+    if (on && !anda) { anda = true; if (!p._visto) v.currentTime = 0; p._visto = true; v.play().then(() => quadro()).catch(() => { anda = false; }); }
+    // fecha o painel antes de congelar, para o corte não aparecer
+    else if (!on && anda) t = setTimeout(() => { anda = false; v.pause(); if (!p.classList.contains('on')) p._visto = false; }, p.classList.contains('on') ? 0 : 700);
+  };
+  p._v();
+};
+if (!RM && !navigator.connection?.saveData) {
+  const liga = () => setTimeout(() => pn.forEach((p, k) => {
+    if (!p.dataset.vivo) return;
+    // baixa só o vídeo do painel aberto e o do próximo
+    p._v = () => { if (!pnPara && pnVista && (k === pq || k === (pq + 1) % pn.length)) vivo(p); };
+    p._v();
+  }), 300);
+  if (document.readyState === 'complete') liga(); else addEventListener('load', liga, { once: true });
+  new IntersectionObserver(([e]) => { pnVista = e.isIntersecting; pn.forEach((x) => x._v?.()); }).observe($('.pn'));
+}
 if (!RM && matchMedia('(hover:hover)').matches) heroi.addEventListener('pointermove', (e) => { heroi.style.setProperty('--mx', (e.clientX / innerWidth - .5).toFixed(3)); heroi.style.setProperty('--my', (e.clientY / innerHeight - .5).toFixed(3)); });
 let anda = !RM;
 filas.forEach((f) => perto(f, () => {

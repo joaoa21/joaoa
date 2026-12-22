@@ -10,7 +10,7 @@ export const pagina = () => {
  nsec = 0;
  return `
 <section class="hero">
- <div class="pn" aria-hidden="true">${PNL.map(([f, m, n, h], i) => `<div class="pn-p${i ? '' : ' on'}" style="--h:${h}"><div class="pn-c">${abre(f.startsWith('cena') ? f : 'fundo-' + f, i)}</div><div class="pn-m">${abre(m, i)}</div></div>`).join('')}</div>
+ <div class="pn" aria-hidden="true">${PNL.map(([f, m, n, h, v], i) => `<div class="pn-p${i ? '' : ' on'}"${v ? ` data-vivo="${LP}${m}"` : ''} style="--h:${h}"><div class="pn-c">${abre(f.startsWith('cena') ? f : 'fundo-' + f, i)}</div><div class="pn-m">${abre(m, i)}</div></div>`).join('')}</div>
  <div class="hero-tx"><h1>Criativos <span>para&nbsp;iGaming</span></h1><p class="soft">Mascotes, cards de jogos, banners, pop-ups e&nbsp;gamificação para bets e cassinos&nbsp;online</p><div class="hr-c"><a class="mais cl" href="${ZAP}" target="_blank" rel="noopener"><span>Pedir uma peça</span><span class="sw" aria-hidden="true">${ic('dir')}</span></a><div class="setas hr-p"><button class="ics" data-e="0" aria-label="Pausar">${ic('pausa')}${ic('toca')}</button><button data-d="-1" aria-label="Mascote anterior">${ic('esq')}</button><button data-d="1" aria-label="Próximo mascote">${ic('dir')}</button></div></div></div></section>
 <div class="folha" data-theme="light">
  <section id="cards" class="s">${cab('Cards de jogos para cassino&nbsp;online', 'Cenário próprio, personagem saindo da moldura e letreiro que se lê no celular, em três formatos de card.')}

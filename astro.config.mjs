@@ -1,5 +1,6 @@
 import { defineConfig } from 'astro/config';
 import english from './integrations/english.mjs';
+import cssNaPagina from './integrations/css-na-pagina.mjs';
 
 export default defineConfig({
   site: 'https://joaoa.com.br',
@@ -8,5 +9,5 @@ export default defineConfig({
   // O HTML sai como foi escrito (o gerador do inglês compara textos).
   compressHTML: false,
   devToolbar: { enabled: false },
-  integrations: [english()],
+  integrations: [english(), cssNaPagina()],
 });
