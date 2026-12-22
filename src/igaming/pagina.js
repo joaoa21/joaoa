@@ -42,7 +42,7 @@ export const pagina = () => {
   <div class="bl2"><div class="sub w"><h3>Pop-ups de campanha</h3>${setas('.tp')}</div><div class="t tp" style="--g:20px">${Object.entries(POPN).map(([k, n]) => lp(im(k, `Pop-up de cassino: ${n}`))).join('')}${X['pop-up'].map((p) => lp(ex('pop-up', p, ALT[p[0]]))).join('')}</div></div></section>
 
  <section id="mascotes" class="s"><div class="w"><div class="cab"><div>${cabeca('Mascotes para iGaming e&nbsp;bets', 'Um personagem para o ano inteiro: de frente, de lado, de costas, com outra roupa, comemorando e em&nbsp;movimento.')}</div></div>
-  <div class="mc"><div class="palco"><div class="quem">${MASC.map(([n, c, , f, z], i) => `<button data-m="${i}" aria-label="${n}, ${c}">${im(z)}</button>`).join('')}<div class="nome" aria-live="polite"></div></div><div class="fig"></div><div class="voltas"></div><div class="setas passa"></div></div>
+  <div class="mc"><div class="palco" style="--c:${MASC[0][2]}"><div class="quem">${MASC.map(([n, c, , f, z], i) => `<button data-m="${i}" aria-label="${n}, ${c}">${im(z)}</button>`).join('')}<div class="nome" aria-live="polite"></div></div><div class="fig"></div><div class="voltas"></div><div class="setas passa"></div></div>
   <div class="vivo">${[['raposa', '#c43d0d', 'Raposa acenando'], ['sorte', '#0a5a54', 'Comemoração da Sorte Demais']].map(([v, c, t]) => `<figure style="background:${c}"><video src="${LP}${v}-709.mp4" data-poster="${LP}${v}.webp" muted loop playsinline preload="none" aria-label="Mascote animado: ${t}"></video><figcaption>${t}</figcaption></figure>`).join('')}</div></div>
   <div class="poses">${POSES.map(([f, t]) => `<figure><div>${im(f, `Pose de mascote para iGaming: ${t}`)}</div><figcaption>${t}</figcaption></figure>`).join('')}</div></div></section>
 

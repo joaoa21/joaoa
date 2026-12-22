@@ -83,7 +83,12 @@ const vivo = (p) => {
   let anda = false, t, quadro = () => {};
   const mostra = (x) => { if (!x.isConnected) { foto.closest('picture').after(x); p.classList.add('vivo-on'); } };
   v.addEventListener('loadedmetadata', () => { p._dur = v.duration * 1000; });
-  if (!SAFARI) v.addEventListener('loadeddata', () => mostra(v), { once: true });
+  // o vídeo entra por cima da foto, que só some depois do primeiro quadro pintado, para a troca não piscar
+  if (!SAFARI) v.addEventListener('loadeddata', () => {
+    foto.closest('picture').after(v);
+    const pronto = () => p.classList.add('vivo-on');
+    if (v.requestVideoFrameCallback) v.requestVideoFrameCallback(() => requestAnimationFrame(pronto)); else v.addEventListener('timeupdate', pronto, { once: true });
+  }, { once: true });
   else {
   const c = document.createElement('canvas'), g = c.getContext('webgl', { premultipliedAlpha: true });
   if (!g) return;

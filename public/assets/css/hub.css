@@ -219,7 +219,7 @@ footer {
   display: flex;
   flex-direction: column;
   gap: var(--space-1);
-  color: var(--muted);
+  color: var(--soft);
   font-size: var(--fs-label);
 }
 
@@ -718,7 +718,7 @@ footer {
 
 .footer-info .mono {
   margin-top: var(--space-2);
-  color: color-mix(in oklch, var(--paper) 40%, transparent);
+  color: color-mix(in oklch, var(--paper) 60%, transparent);
 }
 
 .to-top {
