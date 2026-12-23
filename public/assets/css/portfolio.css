@@ -1,4 +1,4 @@
-.project-launch { margin-top:var(--space-8); } .case-hero-media figcaption { padding:var(--space-4); font-size:var(--fs-small); color:var(--soft); }
+.case-hero-media figcaption { padding:var(--space-4); font-size:var(--fs-small); color:var(--soft); }
 .gallery-open { display:block; width:100%; height:100%; padding:0; border:0; background:none; color:inherit; cursor:zoom-in; }
 .gallery-open:focus-visible { outline:3px solid currentColor; outline-offset:4px; }
 .art-viewer { width:min(96vw,1400px); max-width:96vw; max-height:96dvh; padding:var(--space-16) var(--space-4) var(--space-4); border:1px solid color-mix(in oklch, var(--paper) 10%, transparent); border-radius:var(--radius-lg); background:var(--ink-2); color:var(--paper); margin:auto; }

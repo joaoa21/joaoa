@@ -110,53 +110,6 @@ html.js:not(.reduce-motion) .svc-page .svc-actions { animation: svc-rise .9s var
 }
 
 /* ---------- O que eu faço ---------- */
-.svc-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--grid-gap);
-}
-
-.svc-card {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  min-width: 0;
-  padding: var(--space-8);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  background: var(--chip);
-  transition: border-color var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out);
-}
-
-.svc-card-i {
-  color: var(--muted);
-}
-
-.svc-card h3 {
-  margin-top: var(--space-6);
-  font-size: var(--fs-lead);
-  font-weight: var(--fw-medium);
-  letter-spacing: var(--ls-heading);
-  line-height: var(--lh-heading);
-}
-
-.svc-card p:not(.svc-card-i) {
-  color: var(--soft);
-  font-size: var(--fs-small);
-  line-height: var(--lh-body);
-}
-
-.svc-card a {
-  color: var(--fg);
-  text-underline-offset: 3px;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .svc-card:hover {
-    border-color: var(--muted);
-    transform: translateY(-4px);
-  }
-}
 
 /* ---------- Como funciona: passos ---------- */
 .svc-steps {
@@ -549,9 +502,6 @@ html.js:not(.reduce-motion) .svc-page .svc-actions { animation: svc-rise .9s var
 
 /* ---------- Responsivo ---------- */
 @media (max-width: 1023px) {
-  .svc-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 
   .svc-steps {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -574,17 +524,8 @@ html.js:not(.reduce-motion) .svc-page .svc-actions { animation: svc-rise .9s var
 }
 
 @media (max-width: 767px) {
-  .svc-grid,
   .svc-cards {
     grid-template-columns: 1fr;
-  }
-
-  .svc-card {
-    padding: var(--space-6);
-  }
-
-  .svc-card h3 {
-    margin-top: var(--space-4);
   }
 
   .svc-steps {

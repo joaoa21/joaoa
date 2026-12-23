@@ -124,30 +124,7 @@ html.home-motion:not(.reduce-motion) .site-nav {
   animation: home-nav-in .9s cubic-bezier(.215, .61, .355, 1) backwards;
 }
 
-html.home-motion:not(.reduce-motion) .hero-title .line em {
-  animation: home-line-in 1.3s cubic-bezier(.165, .84, .44, 1) .1s backwards;
-}
-
-html.home-motion:not(.reduce-motion) .hero-title .line + .line em { animation-delay: .22s; }
-
-/* o ponto final "cai" no lugar depois do título */
-html.home-motion:not(.reduce-motion) .hero-title .dot {
-  animation: home-dot-in .7s cubic-bezier(.34, 1.56, .64, 1) .95s backwards;
-}
-
-html.home-motion:not(.reduce-motion) .hero-profile {
-  animation: home-rise-in .9s cubic-bezier(.215, .61, .355, 1) .35s backwards;
-}
-
-/* a foto se revela de baixo para cima */
-html.home-motion:not(.reduce-motion) .hero-avatar {
-  animation: home-avatar-in .9s cubic-bezier(.165, .84, .44, 1) .35s backwards;
-}
-
 /* o cargo se "digita", letra a letra */
-html.home-motion:not(.reduce-motion) .hero-role {
-  animation: home-type-in .6s steps(18, end) .65s backwards;
-}
 
 html.home-motion:not(.reduce-motion) .hero-cta {
   animation: home-rise-in .9s cubic-bezier(.215, .61, .355, 1) .5s backwards;
@@ -505,118 +482,7 @@ main, .site-nav {
   min-height: 54px;
 }
 
-.hero-cta .btn-reveal {
-  min-width: var(--cta-secondary-w);
-  min-height: 54px;
-}
-
 /* ============ BOTÃO "SOBRE MIM" · REVEAL ============ */
-
-.btn-reveal {
-  position: relative;
-  z-index: 0;
-  overflow: hidden;
-  display: inline-flex;
-  align-items: center;
-  justify-content: flex-start;
-  height: 54px;
-  padding: 0;
-  border: 0;
-  border-radius: var(--radius-md);
-  font-family: var(--font-sans);
-  font-size: var(--fs-small);
-  font-weight: var(--fw-semibold);
-  letter-spacing: var(--ls-label);
-  text-transform: uppercase;
-  color: var(--fg);
-  text-decoration: none;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: transform var(--dur-base) var(--ease-out);
-}
-
-.btn-reveal .rv-txt {
-  position: relative;
-  z-index: 1;
-  margin-left: var(--space-16);
-  /* seta inicial + respiro */
-  transition: color var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out);
-}
-
-.btn-reveal::before {
-  content: "";
-  position: absolute;
-  left: 5px;
-  top: 5px;
-  z-index: 0;
-  width: 44px;
-  height: 44px;
-  border-radius: var(--radius-sm);
-  background: var(--fg);
-  transition: left var(--dur-base) var(--ease-out), top var(--dur-base) var(--ease-out), width var(--dur-base) var(--ease-out), height var(--dur-base) var(--ease-out), border-radius var(--dur-base) var(--ease-out);
-}
-
-.btn-reveal::after {
-  /* seta "chevron-right" do Font Awesome em SVG (antes era um caractere da fonte de ícones) */
-  content: "";
-  position: absolute;
-  left: 5px;
-  top: 5px;
-  z-index: 2;
-  width: 44px;
-  height: 44px;
-  color: var(--bg);
-  background-color: currentColor;
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 512'%3E%3Cpath d='M310.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L242.7 256 73.4 86.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l192 192z'/%3E%3C/svg%3E") center / .72rem .72rem no-repeat;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 512'%3E%3Cpath d='M310.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L242.7 256 73.4 86.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l192 192z'/%3E%3C/svg%3E") center / .72rem .72rem no-repeat;
-  transition: left var(--dur-base) var(--ease-out);
-}
-
-.btn-reveal:is(:focus-visible) .rv-txt {
-  color: var(--bg);
-  transform: translateX(-40px);
-  /* ocupa o espaço deixado pela seta */
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .btn-reveal:is(:hover, :focus-visible) .rv-txt {
-    color: var(--bg);
-    transform: translateX(-40px);
-    /* ocupa o espaço deixado pela seta */
-  }
-}
-
-.btn-reveal:is(:focus-visible)::before {
-  left: 0;
-  top: 0;
-  width: 100%;
-  height: 100%;
-  border-radius: var(--radius-md);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .btn-reveal:is(:hover, :focus-visible)::before {
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 100%;
-    border-radius: var(--radius-md);
-  }
-}
-
-.btn-reveal:is(:focus-visible)::after {
-  left: calc(100% - 49px);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .btn-reveal:is(:hover, :focus-visible)::after {
-    left: calc(100% - 49px);
-  }
-}
-
-.btn-reveal:active {
-  transform: scale(.97);
-}
 
 /* ============ BOTÃO "VER TODOS" (sweep · caixa preenche) ============ */
 
@@ -718,48 +584,7 @@ h1, h2 {
   position: relative;
 }
 
-.hero-title {
-  font-weight: var(--fw-semibold);
-  /* acompanha a largura e a altura da tela: cresce em monitores grandes sem colar no topo em telas baixas */
-  font-size: var(--fs-display);
-  line-height: var(--lh-display);
-}
-
-.hero-title .line {
-  display: block;
-  overflow: hidden;
-  padding-bottom: .12em;
-  margin-bottom: -.12em;
-}
-
-.hero-title .line em {
-  display: block;
-  font-style: normal;
-}
-
 /* perfil no hero · foto no mesmo padrão da página de links */
-
-.hero-profile {
-  display: flex;
-  align-items: center;
-  gap: var(--space-4);
-  margin-top: var(--space-8);
-}
-
-.hero-avatar {
-  width: 64px;
-  height: 64px;
-  border-radius: var(--radius-lg);
-  object-fit: cover;
-  border: 1px solid var(--line);
-  transition: border-color var(--dur-slow) var(--ease-out);
-}
-
-.hero-profile .mono {
-  color: var(--soft);
-  font-size: var(--fs-label);
-  transition: color var(--dur-slow) var(--ease-out);
-}
 
 .hero-cta {
   --cta-primary-w: 200px;
@@ -848,10 +673,6 @@ h1, h2 {
   font-size: var(--fs-h2);
   line-height: var(--lh-heading);
   margin-bottom: var(--space-16);
-}
-
-.proj-list {
-  border-top: 1px solid var(--line);
 }
 
 .proj {
@@ -1112,20 +933,6 @@ footer {
     padding-bottom: var(--space-16);
   }
 
-  .hero-title {
-    font-size: var(--fs-display);
-  }
-
-  .hero-profile {
-    margin-top: var(--space-6);
-  }
-
-  .hero-avatar {
-    width: 56px;
-    height: 56px;
-    border-radius: var(--radius-md);
-  }
-
   .hero-cta {
     align-items: flex-start;
     gap: var(--space-3);
@@ -1189,7 +996,7 @@ footer {
     flex-direction: column;
   }
 
-  .hero-cta .btn-sweep, .hero-cta .btn-reveal {
+  .hero-cta .btn-sweep {
     width: 100%;
   }
 
@@ -1212,28 +1019,6 @@ footer {
     padding-bottom: clamp(var(--space-10), 5svh, var(--space-12));
   }
 
-  .hero-title {
-    max-width: 5.8ch;
-    font-size: var(--fs-display);
-    line-height: var(--lh-display);
-  }
-
-  .hero-profile {
-    gap: var(--space-4);
-    margin-top: var(--space-6);
-  }
-
-  .hero-avatar {
-    width: 54px;
-    height: 54px;
-    border-radius: var(--radius-md);
-  }
-
-  .hero-profile .mono {
-    font-size: var(--fs-label);
-    letter-spacing: var(--ls-label);
-  }
-
   .hero-cta {
     width: 100%;
     flex-direction: column;
@@ -1243,19 +1028,13 @@ footer {
     margin-top: var(--space-6);
   }
 
-  .hero-cta .btn-sweep,
-  .hero-cta .btn-reveal {
+  .hero-cta .btn-sweep {
     width: clamp(15.5rem, 72vw, 18rem);
     min-height: 52px;
   }
 
-  .hero-cta .btn-sweep > span:first-child,
-  .hero-cta .btn-reveal {
+  .hero-cta .btn-sweep > span:first-child {
     font-size: var(--fs-label);
-  }
-
-  .hero-cta .btn-reveal .rv-txt {
-    margin-left: var(--space-16);
   }
 
   .about,
@@ -1382,12 +1161,7 @@ footer {
     padding-top: var(--space-24);
   }
 
-  .hero-title {
-    font-size: var(--fs-display);
-  }
-
-  .hero-cta .btn-sweep,
-  .hero-cta .btn-reveal {
+  .hero-cta .btn-sweep {
     width: 100%;
   }
 
@@ -1421,31 +1195,10 @@ footer {
 
 /* Hero ganha profundidade ao sair da tela: o GSAP anima só --hero-out (0 → 1)
    e cada camada se move numa velocidade. Sem JS, a variável fica em 0. */
-.hero-title {
-  opacity: calc(1 - var(--hero-out, 0) * .85);
-}
-
-.hero-title .line {
-  translate: 0 calc(var(--hero-out, 0) * -9rem);
-}
-
-.hero-title .line + .line {
-  translate: 0 calc(var(--hero-out, 0) * -4.5rem);
-}
-
-.hero-profile {
-  translate: 0 calc(var(--hero-out, 0) * -3rem);
-  opacity: calc(1 - var(--hero-out, 0) * 1.6);
-}
 
 .hero-cta {
   translate: 0 calc(var(--hero-out, 0) * -2rem);
   opacity: calc(1 - var(--hero-out, 0) * 1.8);
-}
-
-/* o ponto final entra com escala própria */
-.hero-title .dot {
-  display: inline-block;
 }
 
 /* linha técnica que se desenha ao lado do rótulo da seção */
@@ -1495,42 +1248,6 @@ footer {
 
 /* ============ HERO · APRESENTAÇÃO ============
    Foto à esquerda; ao lado, o cargo e a frase do que faço. */
-.hero-profile {
-  align-items: center;
-}
-
-.hero-intro {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  min-width: 0;
-}
-
-.hero-lead {
-  max-width: 29rem;
-  color: var(--soft);
-  font-size: var(--fs-small);
-  line-height: var(--lh-body);
-  text-wrap: balance;
-  transition: color var(--dur-slow) var(--ease-out);
-}
-
-@media (max-width: 767px) {
-  .hero-profile {
-    flex-direction: column;
-    gap: var(--space-3);
-    text-align: center;
-  }
-
-  .hero-intro {
-    align-items: center;
-  }
-
-  .hero-lead {
-    max-width: 21rem;
-    font-size: var(--fs-body);
-  }
-}
 
 /* ============ CONTATO · TÍTULO E TEXTO ============ */
 .contact-copy h2 {
@@ -1659,10 +1376,6 @@ footer {
   line-height: var(--lh-body);
 }
 
-.services-build {
-  margin-top: var(--space-32);
-}
-
 /* ============ SOBRE: foto em 4 colunas, com a altura exata do texto ao lado ============ */
 .about-photo {
   display: block;
@@ -1703,12 +1416,6 @@ footer {
   }
 }
 
-/* "Como eu faço" virou uma seção própria (tema claro): sem a margem de quando ficava dentro dos serviços */
-.services--build .services-build {
-  margin-top: 0;
-  padding-top: var(--space-page-top);
-}
-
 /* ============ ESCALA DE TEXTO: parágrafos maiores (home) ============ */
 :root {
   /* escala de texto corrido do site (cresce com a largura da tela) */
@@ -1720,26 +1427,7 @@ footer {
   line-height: var(--lh-body);
 }
 
-.hero-lead {
-  font-size: var(--fs-body);
-  line-height: var(--lh-body);
-}
-
-.hero-profile .mono {
-  font-size: var(--fs-label);
-}
-
 /* cargo: linha menor no topo do H1 */
-.hero-role {
-  display: block;
-  margin-bottom: var(--space-5);
-  color: var(--soft);
-  font-size: var(--fs-label);
-  font-weight: var(--fw-regular);
-  line-height: var(--lh-snug);
-  translate: 0 calc(var(--hero-out, 0) * -10rem);
-  transition: color var(--dur-slow) var(--ease-out);
-}
 
 .services-lead {
   font-size: var(--fs-lead);
@@ -1749,8 +1437,7 @@ footer {
    Com as cores fixas, o limite de cada seção aparece: o espaço acima e abaixo
    do conteúdo é sempre o mesmo. Entre duas seções da mesma cor (Projetos e
    Serviços), o espaço de baixo cai pela metade, porque os dois se somam sem corte. */
-main .sec-head,
-main > .services--build .services-build {
+main .sec-head {
   padding-top: var(--space-section);
 }
 

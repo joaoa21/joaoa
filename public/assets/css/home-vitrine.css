@@ -76,8 +76,8 @@ html.vt-topo .hud{opacity:0}
 .vt-leg span{color:var(--soft);font-size:var(--fs-small);text-align:right}
 .vt-grade a p{margin-top:var(--space-2);color:var(--soft);line-height:var(--lh-body)}
 .vt-mais{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-4) var(--space-8);margin-top:var(--space-16)}
-@media(min-width:768px){.vt-2{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:var(--space-16)}.vt-3,.vt-4{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(min-width:1024px){.vt-3{grid-template-columns:repeat(3,minmax(0,1fr))}.vt-4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:768px){.vt-2{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:var(--space-16)}.vt-3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1024px){.vt-3{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(hover:hover) and (pointer:fine){.vt-grade a:hover h3{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.2em}}
 .vt-passos{counter-reset:p;display:grid;gap:var(--space-8) var(--grid-gap);list-style:none}
 .vt-passos li{counter-increment:p;padding-top:var(--space-5);border-top:1.5px solid var(--fg)}
@@ -90,7 +90,7 @@ html.vt-topo .hud{opacity:0}
 
 /* celular: marcas e outras frentes em 2 colunas, para a página não ficar comprida */
 @media(max-width:767px){
- .vt-3,.vt-4{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-8) var(--space-4)}
+ .vt-3{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-8) var(--space-4)}
  .vt-3 .vt-leg{display:block}.vt-3 .vt-leg span{display:block;margin-top:var(--space-1);text-align:left}
  .vt-3 .vt-tela img{aspect-ratio:1;object-fit:cover}
  .vt-cab{margin-bottom:var(--space-10)}
