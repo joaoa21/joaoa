@@ -4,6 +4,7 @@ import MenuCss from '../../components/MenuCss.astro';
 import Base from '../../layouts/Base.astro';
 import Hud from '../../components/Hud.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
+import Peca from '../../components/Peca.astro';
 import SiteNav from '../../components/SiteNav.astro';
 import Socials from '../../components/Socials.astro';
 import Zap from '../../components/Zap.astro';
@@ -192,7 +193,7 @@ export const page = {
 </div>
 <div class="hv-sites">
 {projetos.map((p) => (
-<a class="hv-peca hv-m" href={`/projetos/sites/${p.id}/`}><span class="hv-img"><img alt={p.alt} decoding="async" loading="lazy" width="1184" height="888" src={`/assets/home/obra-${p.id}-768.webp`} srcset={conjunto(p.id)} sizes="(min-width: 768px) 592px, 100vw" /><video class="pcard-video" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1" src={`/assets/home/obra-${p.id}.mp4`}></video></span><div class="hv-leg"><h3>{p.nome}</h3><p>{p.texto}</p></div></a>
+<Peca forma="m" href={`/projetos/sites/${p.id}/`} alt={p.alt} w="1184" h="888" src={`/assets/home/obra-${p.id}-768.webp`} srcset={conjunto(p.id)} sizes="(min-width: 768px) 592px, 100vw" video={`/assets/home/obra-${p.id}.mp4`} nome={p.nome} texto={p.texto} />
 ))}
 </div>
 <div class="vt-mais"><a class="btn-sweep" href="https://wa.me/5581988780144?text=Oi%20Jo%C3%A3o!%20Quero%20um%20or%C3%A7amento%20de%20site." rel="noopener" target="_blank"><span>Quero um site assim</span><span aria-hidden="true" class="sweep-ic"><Zap /></span></a><a class="vt-link" href="/projetos/sites/">Ver todos os sites</a></div>

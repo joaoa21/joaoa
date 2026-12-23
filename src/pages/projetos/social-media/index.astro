@@ -64,9 +64,9 @@ const verano = [
 ];
 const eventos = [
   { nome: 'Encontro de Brotos', texto: 'Festa com cara de anos 70', pecas: [['48', 'Arte de primeiro lote da festa Encontro de Brotos, com retratos ilustrados'], ['25', 'Arte do dia da festa Encontro de Brotos: é hoje'], ['71', 'Arte do DJ Sidade na festa Encontro de Brotos']] },
-  { nome: 'Camarotes do Galo', texto: 'Majestic e Maluco Beleza, no Carnaval do Recife', pecas: [['67', 'Arte de virada de lote do Camarote Majestic'], ['22', 'Arte de início das vendas do Camarote Maluco Beleza'], ['79', 'Arte de virada de lote do Camarote Majestic, com músicos de máscara']] },
+  { nome: 'Camarotes do Galo', texto: 'Majestic e Maluco Beleza, no\u00a0Carnaval\u00a0do\u00a0Recife', pecas: [['67', 'Arte de virada de lote do Camarote Majestic'], ['22', 'Arte de início das vendas do Camarote Maluco Beleza'], ['79', 'Arte de virada de lote do Camarote Majestic, com músicos de máscara']] },
   { nome: 'Tamandaré Sunset', texto: 'Festival de verão na praia', pecas: [['42', 'Arte com a marca do festival Tamandaré Sunset'], ['18', 'Arte com as atrações de cada dia do Tamandaré Sunset'], ['76', 'Arte com outras atrações do Tamandaré Sunset, em amarelo']] },
-  { nome: 'Mirante do Paço', texto: 'Shows de Alcione, Diogo Nogueira e José Augusto', pecas: [['08', 'Arte do show Alcione 50 anos no Mirante do Paço'], ['56', 'Arte do show de Diogo Nogueira no Mirante do Paço'], ['64', 'Arte do show de José Augusto e Rubens Mendes no Mirante do Paço, em Recife']] },
+  { nome: 'Mirante do Paço', texto: 'Shows de Alcione, Diogo Nogueira e\u00a0José\u00a0Augusto', pecas: [['08', 'Arte do show Alcione 50 anos no Mirante do Paço'], ['56', 'Arte do show de Diogo Nogueira no Mirante do Paço'], ['64', 'Arte do show de José Augusto e Rubens Mendes no Mirante do Paço, em Recife']] },
 ];
 const OAB = '/projetos/oab/assets/';
 const oabFeed = [
@@ -169,7 +169,7 @@ const servicos = [
 <a class="skip-link" href="#conteudo">Ir para o conteúdo</a><Hud /><SiteNav current="projetos" /><main class="case-shell site-case sm-case" id="conteudo">
 <section class="site-intro case-container sm-intro">
 <a class="case-back-link mono" href="/projetos/"><i aria-hidden="true" class="fa-solid fa-arrow-left"></i> Voltar para projetos</a>
-<h1 class="site-case-title case-reveal">Social Media<span class="dot">.</span></h1><p class="site-lead case-reveal">Posts, carrosséis e stories para varejo, eventos, campanhas, saúde e serviços. Cada cliente com a sua linguagem.</p>
+<h1 class="site-case-title case-reveal">Social Media<span class="dot">.</span></h1><p class="site-lead case-reveal">Posts, carrosséis e stories para varejo, eventos, campanhas, saúde e serviços. <br class="no-ponto" />Cada cliente com a sua linguagem.</p>
 <nav class="sm-indice" aria-label="Clientes desta página"><a href="#cestao">O Cestão</a><a href="#eventos">Shows e festas</a><a href="#oab">OAB/PE 2024</a><a href="#servicos">Saúde e serviços</a><a href="#stories">Stories</a></nav>
 </section>
 
@@ -185,7 +185,7 @@ const servicos = [
 </section>
 
 <section class="sm-caso case-container" id="eventos" aria-labelledby="titulo-eventos">
-<div class="sm-topo"><h2 id="titulo-eventos">Shows e festas<span class="dot">.</span></h2><div><p>Do primeiro lote ao “é hoje”: festas, festivais, shows e camarotes de Recife e do litoral de Pernambuco, cada um com o seu clima.</p><a class="sm-link" href="/artes-para-shows-e-festas/">Ver todas as artes de eventos</a></div></div>
+<div class="sm-topo"><h2 id="titulo-eventos">Shows e festas<span class="dot">.</span></h2><div><p>Do primeiro lote ao “é hoje”: festas, festivais, shows e camarotes de Recife e do litoral de Pernambuco, <br class="no-ponto" />cada um com o seu clima.</p><a class="sm-link" href="/artes-para-shows-e-festas/">Ver todas as artes de eventos</a></div></div>
 <div class="sm-sub"><h3>Réveillon Verano e Sunset Carneiros</h3></div>
 <div class="sm-encartes sm-verano">{verano.map(([n, alt]) => <figure class="sm-peca"><img alt={alt} decoding="async" height="800" loading="lazy" src={`/assets/projetos/eventos/${n}.webp`} width="600"/></figure>)}</div>
 <div class="sm-colunas">{eventos.map((e) => <article><h3>{e.nome}</h3><p>{e.texto}</p>{e.pecas.map(([n, alt]) => <figure class="sm-peca"><img alt={alt} decoding="async" height="750" loading="lazy" src={feed(n)} width="600"/></figure>)}</article>)}</div>

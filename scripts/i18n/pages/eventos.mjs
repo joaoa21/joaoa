@@ -101,6 +101,8 @@ export default {
     'SOCIAL MEDIA': 'SOCIAL MEDIA',
     'Artes para shows e festas': 'Artwork for shows and parties',
     'Peças para divulgar shows, festas, festivais e camarotes, do anúncio do evento ao “é hoje”. Trabalhos em Recife e no litoral de Pernambuco.': 'Pieces to promote concerts, parties, festivals and VIP boxes, from the announcement to show day. Work for events in Recife and on the coast of Pernambuco, Brazil.',
+    'Peças para divulgar shows, festas, festivais e camarotes, do anúncio do evento ao “é hoje”.': 'Pieces to promote concerts, parties, festivals and VIP boxes, from the announcement to show day.',
+    'Trabalhos em Recife e no litoral de Pernambuco.': 'Work for events in Recife and on the coast of Pernambuco, Brazil.',
     'Pedir orçamento': 'Get a quote',
     'Ver as artes': 'See the artwork',
     'Da abertura das vendas à contagem regressiva': 'From ticket launch to countdown',

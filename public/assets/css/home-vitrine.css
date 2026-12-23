@@ -36,7 +36,6 @@
 .hud{transition:opacity var(--dur-base) var(--ease-out)}
 html.vt-topo .hud{opacity:0}
 @media(max-width:767px){
- .vt-ponto{display:none}
  .vt-nomes :is(b,span){position:absolute;width:1px;height:1px;clip-path:inset(50%)}
  .vt-nomes i{margin:0}.vt-nomes button{display:grid;align-items:center}
 }
@@ -45,6 +44,7 @@ html.vt-topo .hud{opacity:0}
  .vt-cenas{position:absolute;inset:0;height:auto}
  .vt-cenas::after{top:42%;bottom:0;background:linear-gradient(transparent,color-mix(in oklch,var(--bg) 50%,transparent) 26%,color-mix(in oklch,var(--bg) 88%,transparent) 50%,color-mix(in oklch,var(--bg) 97%,transparent) 74%)}
  .vt-cena :is(img,video){object-position:100% 0}
+ .vt-cena--larga :is(img,video){object-position:50% 0}
 }
 @media(min-width:768px){
  .vt-base{gap:var(--space-3);padding-bottom:var(--space-4);text-align:left}

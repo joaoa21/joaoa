@@ -39,6 +39,8 @@ export default {
     'Emails HTML de João Alberto no modo claro, no escuro e no celular': 'HTML emails by João Alberto in light mode, dark mode and on mobile',
     'Email Design': 'Email Design',
     'Emails HTML que funcionam do Gmail ao Outlook, no modo claro e no escuro. Sequências para lojas, produtos, serviços e eventos, e campanhas de CRM em produção.': 'HTML emails that work from Gmail to Outlook, in light and dark mode. Sequences for stores, products, services and events, plus CRM campaigns in production.',
+    'Emails HTML que funcionam do Gmail ao Outlook, no modo claro e no escuro.': 'HTML emails that work from Gmail to Outlook, in light and dark mode.',
+    'Sequências para lojas, produtos, serviços e eventos, e campanhas de CRM em produção.': 'Sequences for stores, products, services and events, plus CRM campaigns in production.',
     'Em cada email': 'In every email',
     'HTML para email': 'Email HTML',
     'Layout em tabelas e estilos inline, pensado para Gmail, Apple Mail e Outlook.': 'Table-based layout and inline styles, built for Gmail, Apple Mail and Outlook.',

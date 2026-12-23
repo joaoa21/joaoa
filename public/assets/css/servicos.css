@@ -389,36 +389,6 @@ html.js:not(.reduce-motion) .svc-page .svc-actions { animation: svc-rise .9s var
 }
 
 /* ---------- Projetos ---------- */
-.svc-cards {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--grid-gap);
-}
-
-/* quatro cards: uma linha só, sem sobrar um sozinho */
-@media (min-width: 1024px) {
-  .svc-cards:has(> :nth-child(4):last-child) {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-
-/* três por linha: cards mais compactos que os do hub */
-.svc-cards .pcard-body {
-  gap: var(--space-2);
-  padding: var(--space-5) var(--space-5) var(--space-5);
-}
-
-.svc-cards .pcard-title {
-  font-size: var(--fs-lead);
-  letter-spacing: var(--ls-heading);
-}
-
-.svc-cards .pcard-desc {
-  font-size: var(--fs-small);
-  line-height: var(--lh-body);
-}
-
-
 .svc-more {
   display: flex;
   margin-top: var(--space-10);
@@ -531,16 +501,8 @@ html.js:not(.reduce-motion) .svc-page .svc-actions { animation: svc-rise .9s var
   }
 }
 
-@media (max-width: 1023px) {
-  .svc-cards {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
 
 @media (max-width: 767px) {
-  .svc-cards {
-    grid-template-columns: 1fr;
-  }
 
   .svc-steps {
     grid-template-columns: 1fr;
@@ -588,11 +550,6 @@ html.js:not(.reduce-motion) .svc-page .svc-actions { animation: svc-rise .9s var
 
 .svc-faq-list details p {
   font-size: var(--fs-body);
-  line-height: var(--lh-body);
-}
-
-.svc-cards .pcard-desc {
-  font-size: var(--fs-small);
   line-height: var(--lh-body);
 }
 

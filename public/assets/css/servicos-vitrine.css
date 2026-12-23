@@ -16,7 +16,7 @@
 .sv-lista p{color:var(--soft);font-size:var(--fs-body);line-height:var(--lh-body)}
 .sv-lista .svc-item-ex{margin-top:var(--space-3)}
 .sv-lista a{color:var(--fg);text-underline-offset:.25em}
-.svc-section .hv-sites{padding-bottom:0}
+.svc-section :is(.hv-sites,.hv-mural){padding-bottom:0}
 .hv-leg h3{font-size:var(--fs-h3);font-weight:var(--fw-semibold);letter-spacing:var(--ls-heading);line-height:1.2}
 .sv-claro{background:var(--bg);color:var(--fg);padding-block:var(--space-section)}
 .vt-passos{counter-reset:p;display:grid;gap:var(--space-8) var(--grid-gap);list-style:none}

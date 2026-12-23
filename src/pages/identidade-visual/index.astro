@@ -58,11 +58,13 @@ const data = {
   },
   projects: {
     title: 'Marcas que eu criei',
-    cards: [
-      { href: '/projetos/identidade-visual/mind/', img: '/assets/projetos/identidade-visual/mind/cover.webp', alt: 'Identidade visual da Mind', kind: 'INFRAESTRUTURA', title: 'Mind', text: 'Quatro peças iguais formam o símbolo, que vai do crachá ao contêiner.' },
-      { href: '/projetos/identidade-visual/supermercado-cestao/', img: '/assets/projetos/identidade-visual/supermercado-cestao/cover.webp', alt: 'Identidade visual do Supermercado O Cestão', kind: 'VAREJO', title: 'Supermercado O Cestão', text: 'Um C laranja e uma cesta de compras, que viram fachada, sacola, uniforme e campanha.' },
-      { href: '/projetos/identidade-visual/luna-advocacia/', img: '/assets/projetos/identidade-visual/luna-advocacia/cover.webp', alt: 'Identidade visual da Luna Advocacia', kind: 'ADVOCACIA', title: 'Luna Advocacia', text: 'Um L formado por três triângulos, um para cada área do escritório.' },
-      { href: '/projetos/identidade-visual/venda-bar-arretado/', img: '/assets/projetos/identidade-visual/venda-bar-arretado/cover.webp', alt: 'Identidade visual da Venda Bar Arretado', kind: 'BAR', title: 'Venda Bar Arretado', text: 'Nome recortado à mão, como letreiro pintado, com sol, cacto, lua e beija-flor.' },
+    grade: 'hv-mural',
+    cta: 'Quero uma marca assim',
+    pecas: [
+      { forma: 'w', href: '/projetos/identidade-visual/mind/', w: 1632, h: 1020, src: '/assets/hubs/marca-mind-1200.webp', srcset: '/assets/hubs/marca-mind-800.webp 800w, /assets/hubs/marca-mind-1200.webp 1200w, /assets/hubs/marca-mind-1632.webp 1632w', sizes: '(min-width: 1024px) 816px, 100vw', nome: 'Mind', tipo: 'Infraestrutura', alt: 'Contêineres empilhados num porto formando a marca Mind em azul' },
+      { forma: 't', href: '/projetos/identidade-visual/venda-bar-arretado/', w: 800, h: 1000, src: '/assets/hubs/marca-venda-bar-arretado-800.webp', srcset: '/assets/hubs/marca-venda-bar-arretado-400.webp 400w, /assets/hubs/marca-venda-bar-arretado-800.webp 800w', sizes: '(min-width: 1024px) 384px, 50vw', nome: 'Venda Bar Arretado', tipo: 'Bar', alt: 'Fachada do Venda Bar Arretado ao anoitecer, com o letreiro na entrada' },
+      { forma: 't', href: '/projetos/identidade-visual/luna-advocacia/', w: 800, h: 1000, src: '/assets/hubs/marca-luna-advocacia-800.webp', srcset: '/assets/hubs/marca-luna-advocacia-400.webp 400w, /assets/hubs/marca-luna-advocacia-800.webp 800w', sizes: '(min-width: 1024px) 384px, 50vw', nome: 'Luna Advocacia', tipo: 'Advocacia', alt: 'Mãos segurando a pasta de apresentação da Luna' },
+      { forma: 'w', href: '/projetos/identidade-visual/braco-forte/', w: 1632, h: 1020, src: '/assets/hubs/marca-braco-forte-1200.webp', srcset: '/assets/hubs/marca-braco-forte-800.webp 800w, /assets/hubs/marca-braco-forte-1200.webp 1200w, /assets/hubs/marca-braco-forte-1632.webp 1632w', sizes: '(min-width: 1024px) 816px, 100vw', nome: 'Braço Forte', tipo: 'Locações', alt: 'Tapume de obra com a marca Braço Forte e as faixas laranja' },
     ],
     more: { href: '/projetos/identidade-visual/', text: 'Ver todas as identidades visuais' },
   },

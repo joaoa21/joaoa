@@ -12,12 +12,14 @@ import Zap from '../components/Zap.astro';
 const ZAP = "https://wa.me/5581988780144?text=Oi%20Jo%C3%A3o!%20Vi%20o%20seu%20site%20e%20quero%20falar%20sobre%20um%20projeto.";
 const EM_PE = '(max-width: 767px), (max-aspect-ratio: 1/1)';
 const conjunto = (nome, larguras) => larguras.map((w) => `/assets/home/${nome}-${w}.webp ${w}w`).join(', ');
+// larga: cenário estendido para os lados (2592 x 1080), com a peça inteira, centralizada, entre o menu e o título
 const cenas = [
-  { id: 'mentor-money', video: true, nome: 'Mentor Money', tipo: 'Landing page', alt: 'Landing page do Mentor Money aberta num notebook' },
-  { id: 'luna', nome: 'Luna Advocacia', tipo: 'Identidade visual', alt: 'Sala de reunião com a marca Luna em latão na parede de nogueira' },
-  { id: 'mansao-moendo', video: true, nome: 'Mansão Moendo', tipo: 'Site de evento', alt: 'Site da Mansão Moendo na Ladeira num notebook' },
-  { id: 'mind', nome: 'Mind', tipo: 'Identidade visual', alt: 'Contêineres empilhados num porto formando a marca Mind em azul' },
+  { id: 'mentor-money', video: true, larga: true, nome: 'Mentor Money', tipo: 'Landing page', alt: 'Landing page do Mentor Money aberta num notebook' },
+  { id: 'weld-inox', larga: true, nome: 'Weld Inox', tipo: 'Identidade visual', alt: 'Oficina de solda com a marca Weld Inox na parede azul' },
+  { id: 'mansao-moendo', video: true, larga: true, nome: 'Mansão Moendo', tipo: 'Site de evento', alt: 'Site da Mansão Moendo na Ladeira num notebook' },
+  { id: 'mind', larga: true, nome: 'Mind', tipo: 'Identidade visual', alt: 'Contêineres empilhados num porto formando a marca Mind em azul' },
 ];
+const cena = (c) => `cena-${c.larga ? 'larga-' : ''}${c.id}`;
 const sites = [
   { id: 'mentor-money', nome: 'Mentor Money', tipo: 'Finanças com IA', alt: 'Landing page do Mentor Money num notebook' },
   { id: 'mansao-moendo', nome: 'Mansão Moendo', tipo: 'Evento', alt: 'Site da Mansão Moendo na Ladeira num notebook' },
@@ -197,19 +199,19 @@ export const page = {
       <section class="vt-hero" data-theme="dark" id="topo">
         <div class="vt-cenas">
           {cenas.map((c, i) => (
-            <div class:list={['vt-cena', !i && 'ativa']} hidden={i > 0}>
+            <div class:list={['vt-cena', !i && 'ativa', c.larga && 'vt-cena--larga']} hidden={i > 0}>
               <picture>
-                <source media={EM_PE} srcset={conjunto(`cena-${c.id}-em-pe`, [480, 750, 1080])} sizes="max(100vw, 46svh)" />
-                <img src={`/assets/home/cena-${c.id}-1440.webp`} srcset={conjunto(`cena-${c.id}`, [1024, 1440, 1920])} sizes="max(100vw, 160svh)" width="1920" height="1200" alt={c.alt} fetchpriority={i ? undefined : 'high'} loading={i ? 'lazy' : 'eager'} decoding="async" />
+                <source media={EM_PE} srcset={conjunto(`${cena(c)}-em-pe`, [480, 750, 1080])} sizes="max(100vw, 46svh)" />
+                <img src={`/assets/home/${cena(c)}-1440.webp`} srcset={conjunto(cena(c), c.larga ? [1440, 1920, 2592] : [1024, 1440, 1920])} sizes={c.larga ? 'max(100vw, 240svh)' : 'max(100vw, 160svh)'} width={c.larga ? 2592 : 1920} height={c.larga ? 1080 : 1200} alt={c.alt} fetchpriority={i ? undefined : 'high'} loading={i ? 'lazy' : 'eager'} decoding="async" />
               </picture>
-              {c.video && <video muted playsinline loop preload="none" aria-hidden="true" tabindex="-1" data-deitada={`/assets/home/cena-${c.id}.mp4`} data-em-pe={`/assets/home/cena-${c.id}-em-pe.mp4`}></video>}
+              {c.video && <video muted playsinline loop preload="none" aria-hidden="true" tabindex="-1" data-deitada={`/assets/home/${cena(c)}.mp4`} data-em-pe={`/assets/home/${cena(c)}-em-pe.mp4`}></video>}
             </div>
           ))}
         </div>
         <div class="wrap vt-base">
           <h1>Sites e identidade visual para a sua empresa</h1>
           <div class="vt-lado">
-            <p>Sou João Alberto, web designer e desenvolvedor front-end. <br class="vt-ponto" />Você fala direto com quem desenha e programa.</p>
+            <p>Sou João Alberto, web designer e desenvolvedor front-end. <br class="no-ponto" />Você fala direto com quem desenha e programa.</p>
             <div class="vt-acoes">
               <a class="btn-sweep" href={ZAP} rel="noopener" target="_blank"><span>Chamar no WhatsApp</span><span aria-hidden="true" class="sweep-ic"><Zap /></span></a>
               <a class="vt-link" href="#projetos">Ver projetos</a>

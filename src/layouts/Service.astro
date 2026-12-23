@@ -8,7 +8,7 @@
 //   offer     → { label, title, lead, items: [{ title, text, example?: { label, links: [{ href, text }] } }], note }
 //   steps     → { title, items: [{ title, text, chips?: [..] | pill?: '..' | wire?: true | status?: '..' }] }
 //   includes  → { title, lead, items: [{ title, text }] }
-//   projects  → { title, cards: [{ href, img, alt, kind, title, text }], more: { href, text } }
+//   projects  → { title, grade ('hv-mural' | 'hv-sites' | 'hv-quatro'), pecas: [props de Peca], cta (texto do botão), more: { href, text } }
 //   faq       → [{ q, a }]  (a aceita HTML simples, como links)
 //   related   → [{ href, text }] links para outros serviços
 //   cta       → título da chamada final
@@ -16,8 +16,10 @@ import MotionLibs from '../components/MotionLibs.astro';
 import Base from './Base.astro';
 import Hud from '../components/Hud.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import Peca from '../components/Peca.astro';
 import SiteNav from '../components/SiteNav.astro';
 import Socials from '../components/Socials.astro';
+import Zap from '../components/Zap.astro';
 import { SITE } from '../data/site.mjs';
 
 const { page, service, crumb, head, offer, steps, includes, projects, faq = [], related = [], cta } = Astro.props;
@@ -87,6 +89,8 @@ const schema = {
 <link href="/assets/css/sites.css" rel="stylesheet"/>
 <link href="/assets/css/servicos.css?v=2026121804" rel="stylesheet"/>
 <link href="/assets/css/services-list.css" rel="stylesheet"/>
+<link href="/assets/css/hub-vitrine.css" rel="stylesheet"/>
+<link href="/assets/css/servicos-vitrine.css" rel="stylesheet"/>
 <link href="/assets/css/brief.css" rel="stylesheet" media="print" onload="this.media='all'"/>
 <noscript><link href="/assets/css/brief.css" rel="stylesheet"/></noscript>
 <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)}></script>
@@ -153,20 +157,15 @@ const schema = {
 </ul>
 </section>
 
-<section aria-labelledby="titulo-projetos" class="svc-section svc-section--cards" id="projetos">
+<section aria-labelledby="titulo-projetos" class="svc-section" id="projetos">
 <div class="svc-head">
 <p class="svc-label mono"><span></span>Na prática</p>
 <h2 class="svc-title" id="titulo-projetos">{projects.title}<span class="dot">.</span></h2>
 </div>
-<div class="svc-cards">
-{projects.cards.map((card) => (
-<a class="pcard site-card" href={card.href}>
-<div class="pcard-preview">{card.video ? <video class="pcard-video" muted playsinline loop preload="metadata" width="1200" height="750" poster={card.img} aria-label={card.alt}><source src={card.video} type="video/mp4"/></video> : <img alt={card.alt} decoding="async" height="750" loading="lazy" src={card.img} width="1200"/>}</div>
-<div class="pcard-body"><p class="site-card-kind mono">{card.kind}</p><h3 class="pcard-title">{card.title}</h3><p class="pcard-desc">{card.text}</p><span class="pcard-link">Ver projeto <i aria-hidden="true" class="fa-solid fa-arrow-right"></i></span></div>
-</a>
-))}
+<div class={projects.grade}>
+{projects.pecas.map((p) => <Peca {...p} />)}
 </div>
-<p class="svc-more"><a class="svc-link mono" href={projects.more.href}>{projects.more.text} <i aria-hidden="true" class="fa-solid fa-arrow-right"></i></a></p>
+<div class="vt-mais"><a class="btn-sweep" href={whatsapp} rel="noopener" target="_blank"><span>{projects.cta}</span><span aria-hidden="true" class="sweep-ic"><Zap /></span></a><a class="vt-link" href={projects.more.href}>{projects.more.text}</a></div>
 </section>
 
 <section aria-labelledby="titulo-faq" class="svc-section svc-faq">

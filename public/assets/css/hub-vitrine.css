@@ -26,6 +26,12 @@
 .hv-sites{display:grid;gap:var(--space-12) var(--grid-gap);padding-bottom:var(--space-section-sm)}
 .hv-sites .hv-img{aspect-ratio:4/3}
 
+/* quatro peças em pé (emails): 2 + 2 no celular e no tablet, 4 no computador */
+.hv-quatro{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-10) var(--grid-gap)}
+.hv-quatro .hv-img{aspect-ratio:4/5}
+.hv-quatro img{object-position:top}
+@media(min-width:1024px){.hv-quatro{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
 /* painéis das categorias */
 .hv-paineis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--grid-gap);padding-bottom:var(--space-section-sm)}
 .hv-painel{position:relative;display:flex;align-items:flex-end;overflow:hidden;border-radius:var(--radius-lg);aspect-ratio:1;background:var(--chip);color:var(--fg);text-decoration:none}

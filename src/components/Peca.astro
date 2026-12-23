@@ -1,0 +1,11 @@
+---
+// Card de projeto: imagem grande (com vídeo, se houver), nome e uma linha de apoio.
+//   forma    → 'w' (larga) | 't' (em pé) | 'm' (metade); a grade em volta é .hv-mural, .hv-sites ou .hv-quatro
+//   href, alt, src, srcset, sizes, w, h → link e imagem
+//   video    → endereço do mp4 que toca enquanto o card aparece
+//   nome, tipo (linha curta) ou texto (frase)
+//   titulo   → 'h2' nas páginas de projetos, 'h3' dentro de uma seção
+//   primeira → true na imagem que abre a página
+const { forma, href, alt, src, srcset, sizes, w, h, video, nome, tipo, texto, titulo: Titulo = 'h3', primeira = false } = Astro.props;
+---
+<a class={`hv-peca hv-${forma}`} href={href}><span class="hv-img"><img alt={alt} decoding="async" fetchpriority={primeira ? 'high' : undefined} loading={primeira ? undefined : 'lazy'} width={w} height={h} src={src} srcset={srcset} sizes={sizes}/>{video && <video class="pcard-video" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1" src={video}></video>}</span><div class="hv-leg"><Titulo>{nome}</Titulo>{tipo && <span class="hv-tipo">{tipo}</span>}{texto && <p set:html={texto} />}</div></a>

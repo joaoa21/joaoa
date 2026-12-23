@@ -77,6 +77,7 @@ export const COMMON = {
   "Outdoor laranja da Braço Forte à beira da estrada, ao anoitecer": "Orange Braço Forte billboard by the highway at dusk",
   "Marca da Braço Forte aplicada com estêncil numa coluna de concreto": "Braço Forte logo stencilled on a concrete column",
   "Sala de reunião com a marca Luna em latão na parede de nogueira": "Meeting room with the Luna logo in brass on a walnut wall",
+  "Oficina de solda com a marca Weld Inox na parede azul": "Welding workshop with the Weld Inox logo on a blue wall",
   "Papel de algodão, envelope verde e cartões da Luna sobre madeira": "Cotton paper, green envelope and Luna cards on wood",
   "Advogada de terno cinza com a pasta de couro verde da Luna": "Lawyer in a gray suit holding the green leather Luna folder",
   "Placa de latão da Luna numa parede de mármore verde": "Brass Luna plaque on a green marble wall",
