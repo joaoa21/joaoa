@@ -1,0 +1,10 @@
+---
+// Estilos do menu (projetos e idiomas), carregados sem travar a primeira pintura.
+const arquivos = ['nav-projects', 'lang-menu'];
+---
+{arquivos.map((a) => (
+  <Fragment>
+<link href={`/assets/css/${a}.css`} rel="stylesheet" media="print" onload="this.media='all'"/>
+<noscript><link href={`/assets/css/${a}.css`} rel="stylesheet"/></noscript>
+  </Fragment>
+))}

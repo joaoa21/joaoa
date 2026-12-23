@@ -1,10 +1,5 @@
 ---
-import Base from '../../../../layouts/Base.astro';
-import Hud from '../../../../components/Hud.astro';
-import SiteFooter from '../../../../components/SiteFooter.astro';
-import SiteNav from '../../../../components/SiteNav.astro';
-import Zap from '../../../../components/Zap.astro';
-import Socials from '../../../../components/Socials.astro';
+import Case from '../../../../layouts/Case.astro';
 
 export const page = {
   updated: "2026-11-18",
@@ -15,47 +10,18 @@ export const page = {
   ogImage: "/assets/projetos/identidade-visual/supermercado-cestao/og.jpg",
   ogImageAlt: "Fachada do Supermercado O Cestão ao anoitecer",
 };
+
+const projeto = {
+  tipo: 'marca',
+  nome: "Supermercado O Cestão",
+  obra: {"name": "Identidade visual: Supermercado O Cestão", "genre": "Identidade visual"},
+  fontes: "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=DM+Sans:wght@400;500;600&display=swap",
+  abre: { modo: "cx-abre--faixa", midiaPrimeiro: true, categoria: "IDENTIDADE VISUAL / VAREJO", titulo: "Supermercado<br>O Cestão", lead: "Encontre tudo o que você precisa." },
+  proximo: { href: "/projetos/identidade-visual/duoplay/", img: "/assets/hubs/marca-duoplay-1200.webp", nome: "DuoPlay" },
+};
 ---
-<Base {...page}>
-<Fragment slot="boot">
-<script is:inline>(()=>{const root=document.documentElement;root.classList.add("js");if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)root.classList.add("reduce-motion");const releaseMotion=()=>root.classList.add("motion-fallback");window.__hubMotionFallback=window.setTimeout(releaseMotion,2200);window.__caseMotionFallback=window.setTimeout(releaseMotion,2200);})();</script>
-</Fragment>
-<Fragment slot="head">
-<link href="/assets/css/icons.css" rel="stylesheet"/>
-<link href="/assets/css/hub.css" rel="stylesheet"/>
-<link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
-<link href="/assets/css/case.css" rel="stylesheet"/>
-<link href="/assets/css/portfolio.css" rel="stylesheet"/>
-<link href="/assets/css/sites.css" rel="stylesheet"/>
-<link href="/assets/css/case-vitrine.css" rel="stylesheet"/>
-<link rel="stylesheet" href="/assets/css/contact-socials.css"/>
-<link href="/assets/css/nav-projects.css" rel="stylesheet" media="print" onload="this.media='all'"/>
-<noscript><link href="/assets/css/nav-projects.css" rel="stylesheet"/></noscript>
-<link href="/assets/css/lang-menu.css" rel="stylesheet" media="print" onload="this.media='all'"/>
-<noscript><link href="/assets/css/lang-menu.css" rel="stylesheet"/></noscript>
-<script is:inline type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "CreativeWork",
-  "name": "Identidade visual: Supermercado O Cestão",
-  "mainEntityOfPage": "https://joaoa.com.br/projetos/identidade-visual/supermercado-cestao/",
-  "image": "https://joaoa.com.br/assets/projetos/identidade-visual/supermercado-cestao/og.jpg",
-  "description": "Identidade visual do Supermercado O Cestão: C com cesta de compras, cores, campanhas semanais, panfletos, fachada, sacola, uniforme e redes.",
-  "genre": "Identidade visual",
-  "creator": {
-    "@id": "https://joaoa.com.br/#person"
-  },
-  "inLanguage": "pt-BR"
-}
-</script>
-<script is:inline type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Início", "item": "https://joaoa.com.br/"}, {"@type": "ListItem", "position": 2, "name": "Projetos", "item": "https://joaoa.com.br/projetos/"}, {"@type": "ListItem", "position": 3, "name": "Identidade Visual", "item": "https://joaoa.com.br/projetos/identidade-visual/"}, {"@type": "ListItem", "position": 4, "name": "Supermercado O Cestão", "item": "https://joaoa.com.br/projetos/identidade-visual/supermercado-cestao/"}]}</script>
-</Fragment>
-<a class="skip-link" href="#conteudo">Ir para o conteúdo</a><Hud /><SiteNav current="projetos" /><main class="case-shell site-case bc-case" id="conteudo">
-<section class="cx-abre cx-abre--faixa">
-<div class="cx-abre-m"><figure class="bc-board bc-board-w cx-m"><img class="bc-board-d" src="/assets/projetos/identidade-visual/supermercado-cestao/24-fachada.webp" srcset="/assets/projetos/identidade-visual/supermercado-cestao/24-fachada-md.webp 1200w, /assets/projetos/identidade-visual/supermercado-cestao/24-fachada.webp 2400w" sizes="(min-width: 1280px) 1216px, 100vw" alt="Fachada do Supermercado O Cestão ao anoitecer" width="2400" height="1500" fetchpriority="high" decoding="async"></figure></div><div class="cx-abre-txt case-container"><a class="case-back-link mono" href="/projetos/identidade-visual/"><i aria-hidden="true" class="fa-solid fa-arrow-left"></i> Voltar para identidade visual</a><p class="case-kicker mono"><span class="case-rule"></span>IDENTIDADE VISUAL / VAREJO</p><h1 class="site-case-title case-reveal">Supermercado<br>O Cestão<span class="dot">.</span></h1><p class="site-lead case-reveal">Encontre tudo o que você precisa.</p></div>
-</section>
+<Case page={page} {...projeto}>
+<Fragment slot="capa"><div class="cx-abre-m"><figure class="bc-board bc-board-w cx-m"><img class="bc-board-d" src="/assets/projetos/identidade-visual/supermercado-cestao/24-fachada.webp" srcset="/assets/projetos/identidade-visual/supermercado-cestao/24-fachada-md.webp 1200w, /assets/projetos/identidade-visual/supermercado-cestao/24-fachada.webp 2400w" sizes="(min-width: 1280px) 1216px, 100vw" alt="Fachada do Supermercado O Cestão ao anoitecer" width="2400" height="1500" fetchpriority="high" decoding="async"></figure></div></Fragment>
 <section class="cx-intro case-container case-reveal"><div class="cx-intro-p"><p>O Cestão é o supermercado do bairro: carne, hortifruti, mercearia e limpeza num só lugar, com oferta nova toda semana. A marca junta um C laranja, um arco grosso com pontas arredondadas, e uma cesta de compras dentro dele, com a alça saindo do arco.</p></div><div class="cx-intro-d"><dl class="case-meta"><div class="case-meta-item"><dt>Segmento</dt><dd>Supermercado e varejo</dd></div><div class="case-meta-item"><dt>Entregas</dt><dd>Identidade, fachada, campanhas e redes</dd></div></dl></div></section>
 <section class="cx-corpo cx--junto" aria-label="Apresentação da identidade visual do Supermercado O Cestão">
 <div class="cx-linha cx-linha--p case-reveal"><figure class="bc-board"><img src="/assets/projetos/identidade-visual/supermercado-cestao/04-sacolas.webp" srcset="/assets/projetos/identidade-visual/supermercado-cestao/04-sacolas-md.webp 600w, /assets/projetos/identidade-visual/supermercado-cestao/04-sacolas.webp 1200w" sizes="(max-width: 760px) 100vw, (max-width: 1340px) calc(50vw - 4vw), 608px" alt="Mulher carregando duas sacolas vermelhas do Cestão cheias de compras" width="1200" height="1500" loading="lazy" decoding="async"></figure><figure class="bc-board"><img class="bc-board-d" src="/assets/projetos/identidade-visual/supermercado-cestao/22-corrida.webp" srcset="/assets/projetos/identidade-visual/supermercado-cestao/22-corrida-md.webp 600w, /assets/projetos/identidade-visual/supermercado-cestao/22-corrida.webp 1200w" sizes="(max-width: 760px) 100vw, 608px" alt="Pai e filha brincando com o carrinho do Cestão no corredor" width="1200" height="1500" loading="lazy" decoding="async"></figure></div>
@@ -76,10 +42,4 @@ export const page = {
 <div class="cx-linha cx-linha--w case-reveal"><figure class="bc-board bc-board-w has-m"><img class="bc-board-d" src="/assets/projetos/identidade-visual/supermercado-cestao/18-fim.webp" srcset="/assets/projetos/identidade-visual/supermercado-cestao/18-fim-md.webp 1200w, /assets/projetos/identidade-visual/supermercado-cestao/18-fim.webp 2400w" sizes="(max-width: 760px) 100vw, (max-width: 1340px) calc(100vw - 8vw), 1216px" alt="Logo vertical do Cestão sobre creme e os créditos do projeto" width="2400" height="1500" loading="lazy" decoding="async"><div class="bc-board-m"><img src="/assets/projetos/identidade-visual/supermercado-cestao/18-fim-m.webp" alt="Logo vertical do Cestão sobre creme e os créditos do projeto" width="1080" height="1350" loading="lazy" decoding="async"></div></figure></div>
 <p class="cx-nota">Fora a fachada, os ambientes e as pessoas das cenas foram gerados com inteligência artificial para mostrar a marca em uso.</p>
 </section>
-<section class="site-next case-container case-reveal"><div><p class="mono">CONTINUE EXPLORANDO</p><h2>Outra marca, outra história.</h2></div><a class="site-next-link" href="/projetos/identidade-visual/duoplay/"><img src="/assets/hubs/marca-duoplay-1200.webp" alt="" width="1200" height="750" loading="lazy" decoding="async"/><span>DuoPlay</span><i aria-hidden="true" class="fa-solid fa-arrow-right"></i></a></section>
-<section aria-label="Navegação para a página anterior" class="case-back-section case-reveal"><a class="btn-sweep btn-sweep-back" href="/projetos/identidade-visual/"><span>Voltar para identidade visual</span><span aria-hidden="true" class="sweep-ic"><i class="fa-solid fa-arrow-left"></i></span></a></section>
-<section class="case-cta"><h2 class="case-reveal">Vamos criar a sua marca<span class="dot">?</span></h2><a class="btn-sweep case-reveal" href="https://wa.me/5581988780144?text=Oi%20Jo%C3%A3o%21%20Vi%20o%20case%20Supermercado%20O%20Cest%C3%A3o%20no%20site%20e%20quero%20falar%20sobre%20a%20minha%20marca." rel="noopener" target="_blank"><span>Chamar no WhatsApp</span><span aria-hidden="true" class="sweep-ic"><Zap /></span></a>
-<Socials />
-</section>
-</main><SiteFooter /><script is:inline src="https://cdn.jsdelivr.net/npm/lenis@1.3.13/dist/lenis.min.js"></script><script is:inline src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script><script is:inline src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script><script is:inline src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js"></script><script is:inline src="/assets/js/hub.js" type="module"></script><script is:inline src="/assets/js/case.js" type="module"></script><script is:inline src="/assets/js/vitrine.js" defer></script><script is:inline src="/assets/js/lang-menu.js" defer></script>
-</Base>
+</Case>

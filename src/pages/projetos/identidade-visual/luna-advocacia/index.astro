@@ -1,10 +1,5 @@
 ---
-import Base from '../../../../layouts/Base.astro';
-import Hud from '../../../../components/Hud.astro';
-import SiteFooter from '../../../../components/SiteFooter.astro';
-import SiteNav from '../../../../components/SiteNav.astro';
-import Zap from '../../../../components/Zap.astro';
-import Socials from '../../../../components/Socials.astro';
+import Case from '../../../../layouts/Case.astro';
 
 export const page = {
   updated: "2026-11-18",
@@ -15,47 +10,18 @@ export const page = {
   ogImage: "/assets/projetos/identidade-visual/luna-advocacia/og.jpg",
   ogImageAlt: "Logo da Luna Advocacia sobre um escritório escuro em tons de verde",
 };
+
+const projeto = {
+  tipo: 'marca',
+  nome: "Luna Advocacia",
+  obra: {"name": "Identidade visual: Luna Advocacia", "genre": "Identidade visual"},
+  fontes: "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=DM+Sans:wght@400;500;600&display=swap",
+  abre: { modo: "cx-abre--foto", categoria: "IDENTIDADE VISUAL / ADVOCACIA", titulo: "Luna Advocacia", lead: "Um L feito de três pilares." },
+  proximo: { href: "/projetos/identidade-visual/braco-forte/", img: "/assets/hubs/marca-braco-forte-1200.webp", nome: "Braço Forte" },
+};
 ---
-<Base {...page}>
-<Fragment slot="boot">
-<script is:inline>(()=>{const root=document.documentElement;root.classList.add("js");if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)root.classList.add("reduce-motion");const releaseMotion=()=>root.classList.add("motion-fallback");window.__hubMotionFallback=window.setTimeout(releaseMotion,2200);window.__caseMotionFallback=window.setTimeout(releaseMotion,2200);})();</script>
-</Fragment>
-<Fragment slot="head">
-<link href="/assets/css/icons.css" rel="stylesheet"/>
-<link href="/assets/css/hub.css" rel="stylesheet"/>
-<link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
-<link href="/assets/css/case.css" rel="stylesheet"/>
-<link href="/assets/css/portfolio.css" rel="stylesheet"/>
-<link href="/assets/css/sites.css" rel="stylesheet"/>
-<link href="/assets/css/case-vitrine.css" rel="stylesheet"/>
-<link rel="stylesheet" href="/assets/css/contact-socials.css"/>
-<link href="/assets/css/nav-projects.css" rel="stylesheet" media="print" onload="this.media='all'"/>
-<noscript><link href="/assets/css/nav-projects.css" rel="stylesheet"/></noscript>
-<link href="/assets/css/lang-menu.css" rel="stylesheet" media="print" onload="this.media='all'"/>
-<noscript><link href="/assets/css/lang-menu.css" rel="stylesheet"/></noscript>
-<script is:inline type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "CreativeWork",
-  "name": "Identidade visual: Luna Advocacia",
-  "mainEntityOfPage": "https://joaoa.com.br/projetos/identidade-visual/luna-advocacia/",
-  "image": "https://joaoa.com.br/assets/projetos/identidade-visual/luna-advocacia/og.jpg",
-  "description": "Identidade visual da Luna Advocacia, direito penal e corporativo: um L de três triângulos, versões, cores, papelaria, sinalização e posts das áreas.",
-  "genre": "Identidade visual",
-  "creator": {
-    "@id": "https://joaoa.com.br/#person"
-  },
-  "inLanguage": "pt-BR"
-}
-</script>
-<script is:inline type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Início", "item": "https://joaoa.com.br/"}, {"@type": "ListItem", "position": 2, "name": "Projetos", "item": "https://joaoa.com.br/projetos/"}, {"@type": "ListItem", "position": 3, "name": "Identidade Visual", "item": "https://joaoa.com.br/projetos/identidade-visual/"}, {"@type": "ListItem", "position": 4, "name": "Luna Advocacia", "item": "https://joaoa.com.br/projetos/identidade-visual/luna-advocacia/"}]}</script>
-</Fragment>
-<a class="skip-link" href="#conteudo">Ir para o conteúdo</a><Hud /><SiteNav current="projetos" /><main class="case-shell site-case bc-case" id="conteudo">
-<section class="cx-abre cx-abre--foto">
-<div class="cx-abre-txt case-container"><a class="case-back-link mono" href="/projetos/identidade-visual/"><i aria-hidden="true" class="fa-solid fa-arrow-left"></i> Voltar para identidade visual</a><p class="case-kicker mono"><span class="case-rule"></span>IDENTIDADE VISUAL / ADVOCACIA</p><h1 class="site-case-title case-reveal">Luna Advocacia<span class="dot">.</span></h1><p class="site-lead case-reveal">Um L feito de três pilares.</p></div><div class="cx-abre-m"><figure class="bc-board bc-board-w cx-m"><img class="bc-board-d" src="/assets/projetos/identidade-visual/luna-advocacia/24-livros.webp" srcset="/assets/projetos/identidade-visual/luna-advocacia/24-livros-md.webp 1200w, /assets/projetos/identidade-visual/luna-advocacia/24-livros.webp 2400w" sizes="max(100vw, 90svh)" alt="Livros encadernados em tecido verde-escuro com a marca da Luna na capa" width="2400" height="1500" fetchpriority="high" decoding="async"></figure></div>
-</section>
+<Case page={page} {...projeto}>
+<Fragment slot="capa"><div class="cx-abre-m"><figure class="bc-board bc-board-w cx-m"><img class="bc-board-d" src="/assets/projetos/identidade-visual/luna-advocacia/24-livros.webp" srcset="/assets/projetos/identidade-visual/luna-advocacia/24-livros-md.webp 1200w, /assets/projetos/identidade-visual/luna-advocacia/24-livros.webp 2400w" sizes="max(100vw, 90svh)" alt="Livros encadernados em tecido verde-escuro com a marca da Luna na capa" width="2400" height="1500" fetchpriority="high" decoding="async"></figure></div></Fragment>
 <section class="cx-intro case-container case-reveal"><div class="cx-intro-p"><p>A Luna é um escritório de advocacia penal e corporativa. A nova marca precisava manter a ligação com o símbolo antigo e com o nome do escritório, e mostrar de forma simples as três frentes em que ele atua.</p></div><div class="cx-intro-d"><dl class="case-meta"><div class="case-meta-item"><dt>Segmento</dt><dd>Advocacia penal e corporativa</dd></div><div class="case-meta-item"><dt>Entregas</dt><dd>Logo, versões, cores, papelaria e sinalização</dd></div></dl></div></section>
 <section class="cx-corpo cx--solto" aria-label="Apresentação da identidade visual da Luna Advocacia">
 <div class="cx-frase case-reveal"><h2 id="sobre-title">Firmeza no penal, clareza no corporativo.</h2></div>
@@ -77,10 +43,4 @@ export const page = {
 <div class="cx-linha cx-linha--w case-reveal"><figure class="bc-board bc-board-w"><img class="bc-board-d" src="/assets/projetos/identidade-visual/luna-advocacia/13-social.webp" srcset="/assets/projetos/identidade-visual/luna-advocacia/13-social-md.webp 1200w, /assets/projetos/identidade-visual/luna-advocacia/13-social.webp 2400w" sizes="(max-width: 760px) 100vw, (max-width: 1340px) calc(100vw - 8vw), 1216px" alt="Três posts com as áreas de atuação: Direito Penal, Societário e Tributário" width="2400" height="1500" loading="lazy" decoding="async"></figure></div>
 <p class="cx-nota">Nas cenas de aplicação, os ambientes e as pessoas foram gerados com inteligência artificial para mostrar a marca em uso.</p>
 </section>
-<section class="site-next case-container case-reveal"><div><p class="mono">CONTINUE EXPLORANDO</p><h2>Outra marca, outra história.</h2></div><a class="site-next-link" href="/projetos/identidade-visual/braco-forte/"><img src="/assets/hubs/marca-braco-forte-1200.webp" alt="" width="1200" height="750" loading="lazy" decoding="async"/><span>Braço Forte</span><i aria-hidden="true" class="fa-solid fa-arrow-right"></i></a></section>
-<section aria-label="Navegação para a página anterior" class="case-back-section case-reveal"><a class="btn-sweep btn-sweep-back" href="/projetos/identidade-visual/"><span>Voltar para identidade visual</span><span aria-hidden="true" class="sweep-ic"><i class="fa-solid fa-arrow-left"></i></span></a></section>
-<section class="case-cta"><h2 class="case-reveal">Vamos criar a sua marca<span class="dot">?</span></h2><a class="btn-sweep case-reveal" href="https://wa.me/5581988780144?text=Oi%20Jo%C3%A3o%21%20Vi%20o%20case%20Luna%20Advocacia%20no%20site%20e%20quero%20falar%20sobre%20a%20minha%20marca." rel="noopener" target="_blank"><span>Chamar no WhatsApp</span><span aria-hidden="true" class="sweep-ic"><Zap /></span></a>
-<Socials />
-</section>
-</main><SiteFooter /><script is:inline src="https://cdn.jsdelivr.net/npm/lenis@1.3.13/dist/lenis.min.js"></script><script is:inline src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script><script is:inline src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script><script is:inline src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js"></script><script is:inline src="/assets/js/hub.js" type="module"></script><script is:inline src="/assets/js/case.js" type="module"></script><script is:inline src="/assets/js/vitrine.js" defer></script><script is:inline src="/assets/js/lang-menu.js" defer></script>
-</Base>
+</Case>

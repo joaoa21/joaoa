@@ -1,10 +1,5 @@
 ---
-import Base from '../../../../layouts/Base.astro';
-import Hud from '../../../../components/Hud.astro';
-import SiteFooter from '../../../../components/SiteFooter.astro';
-import SiteNav from '../../../../components/SiteNav.astro';
-import Zap from '../../../../components/Zap.astro';
-import Socials from '../../../../components/Socials.astro';
+import Case from '../../../../layouts/Case.astro';
 
 export const page = {
   updated: "2026-11-29",
@@ -14,47 +9,18 @@ export const page = {
   ogImage: "/assets/img/og-clube-de-ouro.jpg?v=2026102901",
   ogImageAlt: "Página inicial do Clube de Ouro, programa de fidelidade gamificado",
 };
+
+const projeto = {
+  tipo: 'site',
+  nome: "Clube de Ouro",
+  obra: {"name": "Clube de Ouro", "url": "https://joaoa.com.br/projetos/sites/clube-de-ouro/", "genre": "Produto digital"},
+  fontes: "https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap",
+  abre: { modo: "cx-abre--gigante", categoria: "SITES / PRODUTO DIGITAL", titulo: "Clube de Ouro", lead: "Um programa de fidelidade que se explica jogando." },
+  proximo: { href: "/projetos/sites/mentor-money/", img: "/assets/projetos/sites/mentor-money/cover.webp", nome: "Mentor Money" },
+};
 ---
-<Base {...page}>
-<Fragment slot="boot">
-<script is:inline>(()=>{const root=document.documentElement;root.classList.add("js");if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)root.classList.add("reduce-motion");const releaseMotion=()=>root.classList.add("motion-fallback");window.__hubMotionFallback=window.setTimeout(releaseMotion,2200);window.__caseMotionFallback=window.setTimeout(releaseMotion,2200);})();</script>
-</Fragment>
-<Fragment slot="head">
-<link href="/assets/css/icons.css" rel="stylesheet"/>
-<link href="/assets/css/hub.css" rel="stylesheet"/>
-<link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet"/>
-<link href="/assets/css/case.css" rel="stylesheet"/>
-<link href="/assets/css/portfolio.css" rel="stylesheet"/>
-<link href="/assets/css/sites.css" rel="stylesheet"/>
-<link href="/assets/css/case-vitrine.css" rel="stylesheet"/>
-<link rel="stylesheet" href="/assets/css/contact-socials.css"/>
-<link href="/assets/css/nav-projects.css" rel="stylesheet" media="print" onload="this.media='all'"/>
-<noscript><link href="/assets/css/nav-projects.css" rel="stylesheet"/></noscript>
-<link href="/assets/css/lang-menu.css" rel="stylesheet" media="print" onload="this.media='all'"/>
-<noscript><link href="/assets/css/lang-menu.css" rel="stylesheet"/></noscript>
-<script is:inline type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "CreativeWork",
-  "name": "Clube de Ouro",
-  "url": "https://joaoa.com.br/projetos/sites/clube-de-ouro/",
-  "image": "https://joaoa.com.br/assets/img/og-clube-de-ouro.jpg?v=2026102901",
-  "description": "Clube de Ouro: programa de fidelidade com dez níveis, leaderboard e loja de recompensas para uma plataforma de iGaming, desenhado e programado do layout ao código.",
-  "genre": "Produto digital",
-  "creator": {
-    "@id": "https://joaoa.com.br/#person"
-  },
-  "inLanguage": "pt-BR"
-}
-</script>
-<script is:inline type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Início", "item": "https://joaoa.com.br/"}, {"@type": "ListItem", "position": 2, "name": "Projetos", "item": "https://joaoa.com.br/projetos/"}, {"@type": "ListItem", "position": 3, "name": "Sites", "item": "https://joaoa.com.br/projetos/sites/"}, {"@type": "ListItem", "position": 4, "name": "Clube de Ouro", "item": "https://joaoa.com.br/projetos/sites/clube-de-ouro/"}]}</script>
-</Fragment>
-<a class="skip-link" href="#conteudo">Ir para o conteúdo</a><Hud /><SiteNav current="projetos" /><main class="case-shell site-case" id="conteudo">
-<section class="cx-abre cx-abre--gigante">
-<div class="cx-abre-txt case-container"><a class="case-back-link mono" href="/projetos/sites/"><i aria-hidden="true" class="fa-solid fa-arrow-left"></i> Voltar para sites</a><p class="case-kicker mono"><span class="case-rule"></span>SITES / PRODUTO DIGITAL</p><h1 class="site-case-title case-reveal">Clube de Ouro<span class="dot">.</span></h1><p class="site-lead case-reveal">Um programa de fidelidade que se explica jogando.</p></div><div class="cx-abre-m"><figure class="bc-board bc-board-w has-m cx-m"><img class="bc-board-d" src="/assets/projetos/sites/clube-de-ouro/03-notebook.webp" srcset="/assets/projetos/sites/clube-de-ouro/03-notebook-md.webp 1200w, /assets/projetos/sites/clube-de-ouro/03-notebook.webp 2160w" sizes="(min-width: 1280px) 1216px, 100vw" alt="Notebook com a página inicial do Clube de Ouro aberta" width="2160" height="1350" fetchpriority="high" decoding="async"><div class="bc-board-m"><img src="/assets/projetos/sites/clube-de-ouro/03-notebook-m.webp" alt="Notebook com a página inicial do Clube de Ouro aberta" width="1080" height="1350" loading="lazy" decoding="async"></div></figure></div>
-</section>
+<Case page={page} {...projeto}>
+<Fragment slot="capa"><div class="cx-abre-m"><figure class="bc-board bc-board-w has-m cx-m"><img class="bc-board-d" src="/assets/projetos/sites/clube-de-ouro/03-notebook.webp" srcset="/assets/projetos/sites/clube-de-ouro/03-notebook-md.webp 1200w, /assets/projetos/sites/clube-de-ouro/03-notebook.webp 2160w" sizes="(min-width: 1280px) 1216px, 100vw" alt="Notebook com a página inicial do Clube de Ouro aberta" width="2160" height="1350" fetchpriority="high" decoding="async"><div class="bc-board-m"><img src="/assets/projetos/sites/clube-de-ouro/03-notebook-m.webp" alt="Notebook com a página inicial do Clube de Ouro aberta" width="1080" height="1350" loading="lazy" decoding="async"></div></figure></div></Fragment>
 <section class="cx-intro case-container case-reveal"><div class="cx-intro-p"><p>Interface do programa de fidelidade de uma plataforma de iGaming: dez níveis com personagens, leaderboard com premiações, loja de recompensas e comparativo de benefícios.</p></div><div class="cx-intro-d"><a class="btn-sweep" href="/projetos/igaming/clube-de-ouro/" target="_blank" rel="noopener"><span>Explorar a experiência</span><span aria-hidden="true" class="sweep-ic"><i class="fa-solid fa-arrow-right"></i></span></a><span class="site-address mono">Experiência interativa ↗</span></div></section>
 <section class="cx-corpo " aria-label="Apresentação do site Clube de Ouro">
 <div class="cx-texto cx-texto--t case-reveal"><h2 id="sobre-title">Do conceito à tela do jogador.</h2><div><p>O Clube de Ouro é o programa de fidelidade com gamificação de uma plataforma de iGaming, e foi ao ar para os jogadores. Eu desenhei e programei a experiência completa: a jornada pelos dez níveis, de Rei de Papel a Imperador, os dois contadores de pontos (XP para evoluir e Leaderboard para competir), a loja em que as Pepitas viram recompensas e o comparativo do que cada nível desbloqueia.</p></div></div>
@@ -65,10 +31,4 @@ export const page = {
 <div class="cx-texto case-reveal"><div><p>Os textos vieram do time de conteúdo, e os níveis e as recompensas, do responsável pelo cassino. O resto, do layout ao código, foi comigo: HTML, CSS e JavaScript, com carrossel de níveis, perguntas filtradas por tema e versão para celular.</p><p>Outras peças que criei para iGaming, como banners, pop-ups, anúncios e e-mails, estão em <a href="/projetos/igaming/">criativos para iGaming</a>.</p></div></div>
 <div class="cx-linha cx-linha--w case-reveal"><figure class="bc-board bc-board-w has-m"><img class="bc-board-d" src="/assets/projetos/sites/clube-de-ouro/07-celular.webp" srcset="/assets/projetos/sites/clube-de-ouro/07-celular-md.webp 1200w, /assets/projetos/sites/clube-de-ouro/07-celular.webp 2160w" sizes="(max-width: 760px) 100vw, (max-width: 1340px) calc(100vw - 8vw), 1216px" alt="Celular com o Clube de Ouro aberto, em duas fotos" width="2160" height="1350" loading="lazy" decoding="async"><div class="bc-board-m"><img src="/assets/projetos/sites/clube-de-ouro/07-celular-a.webp" alt="Celular com o Clube de Ouro aberto, em duas fotos" width="1080" height="1350" loading="lazy" decoding="async"><img src="/assets/projetos/sites/clube-de-ouro/07-celular-b.webp" alt="" width="1080" height="1350" loading="lazy" decoding="async"></div></figure></div>
 </section>
-<section class="site-next case-container case-reveal"><div><p class="mono">CONTINUE EXPLORANDO</p><h2>Outro site, outra ideia.</h2></div><a class="site-next-link" href="/projetos/sites/mentor-money/"><img src="/assets/projetos/sites/mentor-money/cover.webp" alt="" width="1200" height="750" loading="lazy"/><span>Mentor Money</span><i aria-hidden="true" class="fa-solid fa-arrow-right"></i></a></section>
-<section aria-label="Navegação para a página anterior" class="case-back-section case-reveal"><a class="btn-sweep btn-sweep-back" href="/projetos/sites/"><span>Voltar aos sites</span><span aria-hidden="true" class="sweep-ic"><i class="fa-solid fa-arrow-left"></i></span></a></section><section class="case-cta"><h2 class="case-reveal">Vamos criar seu próximo site<span class="dot">?</span></h2><a class="btn-sweep case-reveal" href="https://wa.me/5581988780144?text=Oi%20Jo%C3%A3o%21%20Vi%20o%20case%20Clube%20de%20Ouro%20no%20site%20e%20quero%20falar%20sobre%20o%20meu%20site." rel="noopener" target="_blank"><span>Chamar no WhatsApp</span><span aria-hidden="true" class="sweep-ic"><Zap /></span></a>
-<a class="cta-service-link case-reveal mono" href="/criacao-de-sites/">Como funciona a criação de sites <i aria-hidden="true" class="fa-solid fa-arrow-right"></i></a>
-<Socials />
-</section>
-</main><SiteFooter /><script is:inline src="https://cdn.jsdelivr.net/npm/lenis@1.3.13/dist/lenis.min.js"></script><script is:inline src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script><script is:inline src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script><script is:inline src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js"></script><script is:inline src="/assets/js/hub.js" type="module"></script><script is:inline src="/assets/js/case.js" type="module"></script><script is:inline src="/assets/js/vitrine.js" defer></script><script is:inline src="/assets/js/lang-menu.js" defer></script>
-</Base>
+</Case>

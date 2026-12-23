@@ -1,10 +1,5 @@
 ---
-import Base from '../../../../layouts/Base.astro';
-import Hud from '../../../../components/Hud.astro';
-import SiteFooter from '../../../../components/SiteFooter.astro';
-import SiteNav from '../../../../components/SiteNav.astro';
-import Zap from '../../../../components/Zap.astro';
-import Socials from '../../../../components/Socials.astro';
+import Case from '../../../../layouts/Case.astro';
 
 export const page = {
   updated: "2026-11-18",
@@ -15,50 +10,21 @@ export const page = {
   ogImage: "/assets/projetos/identidade-visual/weld-inox/og.jpg",
   ogImageAlt: "Logo da Weld Inox ao lado de uma foto de solda TIG",
 };
+
+const projeto = {
+  tipo: 'marca',
+  nome: "Weld Inox",
+  obra: {"name": "Identidade visual: Weld Inox", "genre": "Identidade visual"},
+  fontes: "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=DM+Sans:wght@400;500;600&display=swap",
+  abre: { modo: "cx-abre--video", categoria: "IDENTIDADE VISUAL / INDÚSTRIA", titulo: "Weld Inox", lead: "Uma marca nova para uma história de família." },
+  proximo: { href: "/projetos/identidade-visual/luna-advocacia/", img: "/assets/hubs/marca-luna-advocacia-800.webp", nome: "Luna Advocacia", retrato: true },
+};
 ---
-<Base {...page}>
-<Fragment slot="boot">
-<script is:inline>(()=>{const root=document.documentElement;root.classList.add("js");if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)root.classList.add("reduce-motion");const releaseMotion=()=>root.classList.add("motion-fallback");window.__hubMotionFallback=window.setTimeout(releaseMotion,2200);window.__caseMotionFallback=window.setTimeout(releaseMotion,2200);})();</script>
-</Fragment>
-<Fragment slot="head">
-<link href="/assets/css/icons.css" rel="stylesheet"/>
-<link href="/assets/css/hub.css" rel="stylesheet"/>
-<link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
-<link href="/assets/css/case.css" rel="stylesheet"/>
-<link href="/assets/css/portfolio.css" rel="stylesheet"/>
-<link href="/assets/css/sites.css" rel="stylesheet"/>
-<link href="/assets/css/case-vitrine.css" rel="stylesheet"/>
-<link rel="stylesheet" href="/assets/css/contact-socials.css"/>
-<link href="/assets/css/nav-projects.css" rel="stylesheet" media="print" onload="this.media='all'"/>
-<noscript><link href="/assets/css/nav-projects.css" rel="stylesheet"/></noscript>
-<link href="/assets/css/lang-menu.css" rel="stylesheet" media="print" onload="this.media='all'"/>
-<noscript><link href="/assets/css/lang-menu.css" rel="stylesheet"/></noscript>
-<script is:inline type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "CreativeWork",
-  "name": "Identidade visual: Weld Inox",
-  "mainEntityOfPage": "https://joaoa.com.br/projetos/identidade-visual/weld-inox/",
-  "image": "https://joaoa.com.br/assets/projetos/identidade-visual/weld-inox/og.jpg",
-  "description": "Identidade visual da Weld Inox, empresa familiar de soldas e abrasivos: um W com pontas de eletrodo, cores, grafismo, fachada, van, uniforme e posts.",
-  "genre": "Identidade visual",
-  "creator": {
-    "@id": "https://joaoa.com.br/#person"
-  },
-  "inLanguage": "pt-BR"
-}
-</script>
-<script is:inline type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Início", "item": "https://joaoa.com.br/"}, {"@type": "ListItem", "position": 2, "name": "Projetos", "item": "https://joaoa.com.br/projetos/"}, {"@type": "ListItem", "position": 3, "name": "Identidade Visual", "item": "https://joaoa.com.br/projetos/identidade-visual/"}, {"@type": "ListItem", "position": 4, "name": "Weld Inox", "item": "https://joaoa.com.br/projetos/identidade-visual/weld-inox/"}]}</script>
-</Fragment>
-<a class="skip-link" href="#conteudo">Ir para o conteúdo</a><Hud /><SiteNav current="projetos" /><main class="case-shell site-case bc-case" id="conteudo">
-<section class="cx-abre cx-abre--video">
-<div class="cx-abre-txt case-container"><a class="case-back-link mono" href="/projetos/identidade-visual/"><i aria-hidden="true" class="fa-solid fa-arrow-left"></i> Voltar para identidade visual</a><p class="case-kicker mono"><span class="case-rule"></span>IDENTIDADE VISUAL / INDÚSTRIA</p><h1 class="site-case-title case-reveal">Weld Inox<span class="dot">.</span></h1><p class="site-lead case-reveal">Uma marca nova para uma história de família.</p></div><div class="cx-abre-m"><figure class="bc-board bc-board-video cx-m">
+<Case page={page} {...projeto}>
+<Fragment slot="capa"><div class="cx-abre-m"><figure class="bc-board bc-board-video cx-m">
 <video class="bc-board-d" src="/assets/projetos/identidade-visual/weld-inox/logo-animado-8x5.mp4?v=2026102901" poster="/assets/projetos/identidade-visual/weld-inox/logo-animado-poster.webp" width="1920" height="1200" muted loop playsinline autoplay preload="metadata" aria-label="Logo da Weld Inox animado: o zigue-zague é soldado, o círculo fecha e o nome aparece"></video>
 <video class="bc-board-m" src="/assets/projetos/identidade-visual/weld-inox/logo-animado-4x5.mp4?v=2026102901" poster="/assets/projetos/identidade-visual/weld-inox/logo-animado-4x5-poster.webp" width="1080" height="1350" muted loop playsinline preload="none" aria-hidden="true"></video>
-</figure></div>
-</section>
+</figure></div></Fragment>
 <section class="cx-intro case-container case-reveal"><div class="cx-intro-p"><p>A Weld Inox trabalha com soldas e abrasivos e é uma empresa familiar, hoje conduzida pela esposa e pelos filhos do fundador. A nova identidade precisava parecer atual sem romper com o símbolo antigo, que os clientes já reconheciam.</p></div><div class="cx-intro-d"><dl class="case-meta"><div class="case-meta-item"><dt>Segmento</dt><dd>Soldas e abrasivos</dd></div><div class="case-meta-item"><dt>Entregas</dt><dd>Logo, versões, cores, papelaria, uniforme e social</dd></div></dl></div></section>
 <section class="cx-corpo " aria-label="Apresentação da identidade visual da Weld Inox">
 <div class="cx-cheia case-reveal"><figure class="bc-board bc-board-w"><img class="bc-board-d" src="/assets/projetos/identidade-visual/weld-inox/20-solda.webp" srcset="/assets/projetos/identidade-visual/weld-inox/20-solda-md.webp 1200w, /assets/projetos/identidade-visual/weld-inox/20-solda.webp 2400w" sizes="(min-width: 1280px) 1216px, 100vw" alt="Soldador de costas com a jaqueta da Weld Inox, entre faíscas" width="2400" height="1500" loading="lazy" decoding="async"></figure></div>
@@ -79,10 +45,4 @@ export const page = {
 <div class="cx-linha cx-linha--w case-reveal"><figure class="bc-board bc-board-w has-m"><img class="bc-board-d" src="/assets/projetos/identidade-visual/weld-inox/16-fim.webp" srcset="/assets/projetos/identidade-visual/weld-inox/16-fim-md.webp 1200w, /assets/projetos/identidade-visual/weld-inox/16-fim.webp 2400w" sizes="(max-width: 760px) 100vw, (max-width: 1340px) calc(100vw - 8vw), 1216px" alt="Símbolo da Weld Inox e créditos do projeto" width="2400" height="1500" loading="lazy" decoding="async"><div class="bc-board-m"><img src="/assets/projetos/identidade-visual/weld-inox/16-fim-m.webp" alt="Símbolo da Weld Inox e créditos do projeto" width="1080" height="1350" loading="lazy" decoding="async"></div></figure></div>
 <p class="cx-nota">Nas cenas de aplicação, os ambientes e as pessoas foram gerados com inteligência artificial para mostrar a marca em uso.</p>
 </section>
-<section class="site-next case-container case-reveal"><div><p class="mono">CONTINUE EXPLORANDO</p><h2>Outra marca, outra história.</h2></div><a class="site-next-link" href="/projetos/identidade-visual/luna-advocacia/"><img src="/assets/hubs/marca-luna-advocacia-800.webp" alt="" width="800" height="1000" loading="lazy" decoding="async"/><span>Luna Advocacia</span><i aria-hidden="true" class="fa-solid fa-arrow-right"></i></a></section>
-<section aria-label="Navegação para a página anterior" class="case-back-section case-reveal"><a class="btn-sweep btn-sweep-back" href="/projetos/identidade-visual/"><span>Voltar para identidade visual</span><span aria-hidden="true" class="sweep-ic"><i class="fa-solid fa-arrow-left"></i></span></a></section>
-<section class="case-cta"><h2 class="case-reveal">Vamos criar a sua marca<span class="dot">?</span></h2><a class="btn-sweep case-reveal" href="https://wa.me/5581988780144?text=Oi%20Jo%C3%A3o%21%20Vi%20o%20case%20Weld%20Inox%20no%20site%20e%20quero%20falar%20sobre%20a%20minha%20marca." rel="noopener" target="_blank"><span>Chamar no WhatsApp</span><span aria-hidden="true" class="sweep-ic"><Zap /></span></a>
-<Socials />
-</section>
-</main><SiteFooter /><script is:inline src="https://cdn.jsdelivr.net/npm/lenis@1.3.13/dist/lenis.min.js"></script><script is:inline src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script><script is:inline src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script><script is:inline src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js"></script><script is:inline src="/assets/js/hub.js" type="module"></script><script is:inline src="/assets/js/case.js" type="module"></script><script is:inline src="/assets/js/vitrine.js" defer></script><script is:inline src="/assets/js/lang-menu.js" defer></script>
-</Base>
+</Case>
