@@ -158,11 +158,13 @@ const rola = () => {
 };
 addEventListener('scroll', rola, { passive: true }); addEventListener('resize', rola); rola();
 // carrossel 3D
-const rd = $('.roda'), cs = $$('img', rd), rp = $('.roda-p'); let k = 1;
+const rd = $('.roda'), cs = $$('img', rd), rp = $('.roda-p');
+// cada grupo abre na segunda peça, com vizinhas dos dois lados; as cartas de missão abrem na da NBA (terceira)
+const abreEm = (g) => GAM.findIndex((x) => x[0] === g) + (g === 1 ? 2 : 1); let k = abreEm(1);
 const gira = () => { const n = cs.length, m = innerWidth < 641; cs.forEach((c, i) => { let d = i - k; if (d > n / 2) d -= n; if (d < -n / 2) d += n; const a = Math.abs(d), s = Math.sign(d); c.style.transform = `translateX(calc(-50% + ${s * (a ? (m ? 62 : 66) + (a - 1) * 48 : 0)}%)) translateZ(${a ? -180 - a * 80 : 0}px) rotateY(${-s * Math.min(a, 1) * 34}deg)`; c.style.opacity = a > 3 ? 0 : 1; c.style.filter = a ? `brightness(${1 - a * .2})` : ''; c.style.zIndex = 10 - a; c.style.pointerEvents = a > 3 ? 'none' : ''; }); const g = GAM[k]; rp.innerHTML = `<b>${g[2]}</b><span class="soft">${g[3]}</span>`; $$('[data-g]').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.g === g[0])); };
 const vai = (d) => { k = (k + d + cs.length) % cs.length; gira(); }; gira();
 auto(rd, $('[data-roda]'), vai, 2600, (p) => rp.setAttribute('aria-live', p ? 'polite' : 'off'), false);
-$('.seg').addEventListener('click', (e) => { const b = e.target.closest('[data-g]'); if (b) { k = GAM.findIndex((g) => g[0] === +b.dataset.g) + 1; gira(); } });
+$('.seg').addEventListener('click', (e) => { const b = e.target.closest('[data-g]'); if (b) { k = abreEm(+b.dataset.g); gira(); } });
 rd.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') vai(1); if (e.key === 'ArrowLeft') vai(-1); });
 let x0 = null; rd.addEventListener('pointerdown', (e) => { x0 = e.clientX; }); addEventListener('pointerup', (e) => { if (x0 === null) return; const d = e.clientX - x0; x0 = null; if (Math.abs(d) > 40) vai(d < 0 ? 1 : -1); else { const c = cs.indexOf(document.elementFromPoint(e.clientX, e.clientY)); if (c >= 0) { k = c; gira(); } } });
 // clube de ouro: telas passam sozinhas e a tela se endireita com a rolagem
