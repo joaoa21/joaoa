@@ -1,4 +1,6 @@
 ---
+import MotionLibs from '../../components/MotionLibs.astro';
+import MenuCss from '../../components/MenuCss.astro';
 import Base from '../../layouts/Base.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
 import Hud from '../../components/Hud.astro';
@@ -89,10 +91,7 @@ export const page = {
   }
 }</script>
 <link rel="stylesheet" href="/assets/css/contact-socials.css"/>
-<link href="/assets/css/nav-projects.css" rel="stylesheet" media="print" onload="this.media='all'"/>
-<noscript><link href="/assets/css/nav-projects.css" rel="stylesheet"/></noscript>
-<link href="/assets/css/lang-menu.css" rel="stylesheet" media="print" onload="this.media='all'"/>
-<noscript><link href="/assets/css/lang-menu.css" rel="stylesheet"/></noscript>
+<MenuCss />
 <script is:inline type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Início", "item": "https://joaoa.com.br/"}, {"@type": "ListItem", "position": 2, "name": "Projetos", "item": "https://joaoa.com.br/projetos/"}]}</script>
 </Fragment>
 <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
@@ -122,10 +121,7 @@ export const page = {
 </main>
 <!-- ============ FOOTER ============ -->
 <SiteFooter />
-<script is:inline src="https://cdn.jsdelivr.net/npm/lenis@1.3.13/dist/lenis.min.js"></script>
-<script is:inline src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
-<script is:inline src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
-<script is:inline src="/assets/js/vitrine.js" defer></script>
+<MotionLibs texto={false} /><script is:inline src="/assets/js/vitrine.js" defer></script>
 <script is:inline src="/assets/js/hub.js" type="module"></script>
 <script is:inline src="/assets/js/lang-menu.js" defer></script>
 </Base>
