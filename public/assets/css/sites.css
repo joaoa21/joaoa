@@ -19,7 +19,7 @@
 }
 .site-next-link img{width:100%;height:auto;border-radius:var(--radius-xs)}
 .site-next-link span{font-size:var(--fs-body)}
-@media(max-width: 767px){.site-next{grid-template-columns:1fr;gap:var(--space-8)}.site-intro{padding-top:var(--space-32);padding-bottom:var(--space-12)}.site-intro .case-back-link{margin-bottom:var(--space-8)}.site-case-title{font-size:min(var(--fs-display),14.5vw)}.site-showcase figcaption{padding:var(--space-3) var(--space-4)}.site-next{padding-block:var(--space-12)}.site-next-link{grid-template-columns:72px minmax(0,1fr) auto;gap:var(--space-3)}}
+@media(max-width: 767px){.site-next{grid-template-columns:1fr;gap:var(--space-8);padding-block:var(--space-12)}.site-intro{padding-top:var(--space-32);padding-bottom:var(--space-12)}.site-intro .case-back-link{margin-bottom:var(--space-8)}.site-case-title{font-size:min(var(--fs-display),14.5vw)}.site-showcase figcaption{padding:var(--space-3) var(--space-4)}.site-next{padding-block:var(--space-12)}.site-next-link{grid-template-columns:72px minmax(0,1fr) auto;gap:var(--space-3)}}
 /* Leitura no mobile */
 @media(max-width: 767px){.site-card-kind{font-size:var(--fs-label)}.site-address{font-size:var(--fs-label)}}
 /* Ficha técnica no celular: rótulo acima do valor ("Desenvolvimento" não cabe na coluna fixa) */
@@ -49,3 +49,5 @@
 }
 
 /* Tablet: a coluna lateral do topo fica estreita demais para o botão; empilha. */
+/* celular de 320px: nome comprido não passa da margem */
+@media(max-width: 359px){.site-case-title{font-size:var(--fs-h2)}}

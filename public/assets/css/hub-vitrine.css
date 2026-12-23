@@ -1,8 +1,9 @@
 /* Projetos, Sites e Identidade visual: o trabalho aparece na primeira tela.
    Cada página tem um formato: painéis (projetos), telas grandes (sites) e mural (marcas). */
 .hv-topo{padding-top:calc(var(--space-hero-top) - var(--space-12));padding-bottom:var(--space-10)}
+@media(max-width:767px){.hv-topo{padding-top:calc(var(--space-hero-top) - var(--space-4))}}
 .hv-topo h1{font-size:var(--fs-h1);font-weight:var(--fw-semibold);letter-spacing:var(--ls-display);line-height:1.05}
-.hv-lado{display:grid;gap:var(--space-6);margin-top:var(--space-4)}
+.hv-lado{display:grid;gap:var(--space-6) var(--grid-gap);margin-top:var(--space-4)}
 .hv-lado p{color:var(--soft);font-size:var(--fs-lead);line-height:var(--lh-body)}
 .hv-lado .btn-sweep{justify-self:start}
 .vt-zap{width:1.25rem;height:1.25rem;fill:currentColor}
@@ -43,7 +44,6 @@
  .hv-painel div{padding:var(--space-8)}.hv-p{aspect-ratio:3/2}
 }
 @media(min-width:1024px){
- .hv-lado{grid-template-columns:var(--span-7) auto}
  .hv-mural{grid-template-columns:repeat(12,minmax(0,1fr));row-gap:var(--space-12)}
  .hv-mural .hv-w{grid-column:span 8}.hv-mural .hv-t{grid-column:span 4}
  .hv-mural .hv-w .hv-img{aspect-ratio:auto;flex:1}

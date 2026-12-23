@@ -1,5 +1,5 @@
 /* Cases com vídeo: cenas lado a lado (computador + celular) e processo com quadros do Figma */
-.cv-scenes{display:grid;gap:var(--space-24);padding-bottom:var(--space-24)}
+.cv-scenes{display:grid;gap:var(--space-24);padding-bottom:var(--space-16)}
 .cv-row{display:grid;grid-template-columns:var(--span-4) var(--span-8);gap:var(--grid-gap);align-items:start}
 .cv-row:nth-child(even){grid-template-columns:var(--span-8) var(--span-4)}
 .cv-row:nth-child(even) .cv-text{order:2}
@@ -17,7 +17,7 @@
 .cv-row:nth-child(even) .cv-phone{right:auto;left:var(--space-6)}
 .cv-phone :is(video,img){display:block;width:100%;height:auto;aspect-ratio:390/844;object-fit:cover;border-radius:27px;background:#0b0f0e}
 
-.cv-proc{padding-block:var(--space-16) var(--space-24);border-top:1px solid var(--line)}
+.cv-proc{padding-block:var(--space-16) var(--space-10);border-top:1px solid var(--line)}
 .cv-proc-head{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--grid-gap);align-items:end;margin-bottom:var(--space-12)}
 .cv-proc-head p{margin:0;color:var(--soft);max-width:48ch}
 .cv-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:var(--grid-gap);margin:0 0 var(--space-12);padding:0;list-style:none;border-top:1px solid var(--line)}
@@ -41,7 +41,7 @@
   .cv-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:767px){
-  .cv-scenes{gap:var(--space-16)}
+  .cv-scenes{gap:var(--space-16);padding-bottom:var(--space-10)}
   .cv-bar{height:26px}.cv-bar span{font-size:10px}
   .cv-phone,.cv-row:nth-child(even) .cv-phone{width:34%;padding:5px;border-radius:24px}
   .cv-phone :is(video,img){border-radius:19px}

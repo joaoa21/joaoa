@@ -72,7 +72,7 @@
   --space-stack: 16px;                                    /* título e parágrafo */
   --space-group: clamp(24px, 1.333rem + 0.741vw, 32px);   /* entre grupos dentro de um bloco */
   --space-block: clamp(40px, 2rem + 2.222vw, 64px);       /* cabeçalho da seção e conteúdo */
-  --space-section: clamp(80px, 3.667rem + 5.926vw, 144px);/* padding vertical de seção */
+  --space-section: clamp(64px, 3.257rem + 3.048vw, 96px); /* padding vertical de seção */
   --space-section-sm: clamp(48px, 2.333rem + 2.963vw, 80px); /* seção de transição */
   --space-page-top: 144px;                                /* topo das páginas internas, abaixo do menu fixo */
   --space-hero-top: clamp(144px, 28svh, 320px);          /* topo do primeiro bloco das páginas internas: respira como a home */

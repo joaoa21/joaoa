@@ -100,7 +100,7 @@ export default {
     'Artes para redes sociais criadas por João Alberto': 'Social media artwork by João Alberto',
     'SOCIAL MEDIA': 'SOCIAL MEDIA',
     'Artes para shows e festas': 'Artwork for shows and parties',
-    'Peças para divulgar shows, festas, festivais e camarotes nas redes sociais, do anúncio do evento ao “é hoje”. Abaixo, artes que criei para eventos em Recife e no litoral de Pernambuco.': 'Pieces to promote concerts, parties, festivals and VIP boxes on social media, from the announcement to show day. Below, artwork I created for events in Recife and on the Pernambuco coast, in Brazil.',
+    'Peças para divulgar shows, festas, festivais e camarotes, do anúncio do evento ao “é hoje”. Trabalhos em Recife e no litoral de Pernambuco.': 'Pieces to promote concerts, parties, festivals and VIP boxes, from the announcement to show day. Work for events in Recife and on the coast of Pernambuco, Brazil.',
     'Pedir orçamento': 'Get a quote',
     'Ver as artes': 'See the artwork',
     'Da abertura das vendas à contagem regressiva': 'From ticket launch to countdown',

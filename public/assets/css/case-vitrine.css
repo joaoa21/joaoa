@@ -36,6 +36,7 @@
 .cx-intro-p p{font-size:var(--fs-lead);line-height:var(--lh-body);color:var(--fg)}
 .cx-intro-d{display:grid;gap:var(--space-5);justify-items:start;align-content:start}
 .cx-intro-d .case-meta{margin-top:0}
+@media(min-width:1024px) and (max-width:1279px){.cx-intro-d .case-meta{grid-template-columns:1fr}}
 
 .cx-corpo{display:grid;gap:var(--cx-gap,var(--grid-gap));padding-bottom:var(--space-section-sm)}
 .cx--solto{--cx-gap:var(--space-16)}
@@ -45,11 +46,11 @@
 .cx--junto .cx-linha{gap:0}
 .cx-texto{display:grid;gap:var(--space-6);padding-block:var(--space-16)}
 .cx--solto .cx-texto{padding-block:var(--space-6)}
-.cx-texto h2{font-size:var(--fs-h1);font-weight:var(--fw-semibold);letter-spacing:var(--ls-heading);line-height:var(--lh-heading)}
+.cx-texto h2{font-size:var(--fs-h2);font-weight:var(--fw-semibold);letter-spacing:var(--ls-heading);line-height:var(--lh-heading)}
 :is(.cx-texto,.cx-lado) p{color:var(--soft);font-size:var(--fs-lead);line-height:var(--lh-body)}
 :is(.cx-texto,.cx-lado) p+p{margin-top:var(--space-4)}
 :is(.cx-texto,.cx-lado) a{color:var(--fg);text-underline-offset:.2em}
-.cx-lado{display:grid;gap:var(--space-8);align-items:center;padding-block:var(--space-10)}
+.cx-lado{display:grid;gap:var(--space-8) var(--grid-gap);align-items:center;padding-block:var(--space-10)}
 .site-next-link:has(img[src*="/hubs/"]) img{aspect-ratio:1;object-fit:cover}
 
 @media(max-width:760px){

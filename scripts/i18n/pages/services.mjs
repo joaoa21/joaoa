@@ -94,7 +94,7 @@ export default {
     'Criação de Sites Profissionais | João Alberto': 'Website Design and Landing Pages | João Alberto',
     'SERVIÇOS': 'SERVICES',
     'Criação de sites': 'Website design',
-    'Sites profissionais para empresas, landing pages, lojas virtuais e e&#8288;-&#8288;commerce sob medida, do design ao código: bonitos, rápidos e feitos para trazer clientes. Trabalho com empresas de todo o Brasil.': 'Custom websites, landing pages and online stores, from design to code: beautiful, fast and built to bring in clients. Based in Recife, Brazil, working with clients anywhere.',
+    'Sites para empresas, landing pages, lojas virtuais e e&#8288;-&#8288;commerce sob medida, do design ao código. Trabalho com empresas de todo o Brasil.': 'Custom websites, landing pages and online stores, from design to code. Based in Recife, Brazil, working with clients anywhere.',
     'Pedir orçamento': 'Request a quote',
     'Ver projetos': 'View projects',
     'O que eu faço': 'What I do',

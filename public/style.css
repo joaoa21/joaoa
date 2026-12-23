@@ -614,7 +614,7 @@ h1, h2 {
   font-weight: var(--fw-semibold);
   font-size: var(--fs-h2);
   line-height: var(--lh-heading);
-  margin-bottom: var(--space-8);
+  margin-bottom: var(--space-4);
 }
 
 .about-copy p {
@@ -834,6 +834,7 @@ h1, h2 {
 }
 
 .contact-lines a {
+  position: relative;
   display: flex;
   align-items: center;
   gap: var(--space-3);
@@ -841,6 +842,13 @@ h1, h2 {
   text-decoration: none;
   font-size: var(--fs-small);
   transition: color var(--dur-base) var(--ease-out);
+}
+
+/* área de toque maior que a linha de texto */
+.contact-lines a::after {
+  content: "";
+  position: absolute;
+  inset: -10px 0;
 }
 
 .contact-lines a i {
@@ -1257,6 +1265,13 @@ footer {
 
 .contact-copy h2 .nowrap {
   white-space: nowrap;
+}
+
+@media (max-width: 359px) {
+  .contact-copy h2 .nowrap,
+  .contact-side .btn-sweep > span:first-child {
+    white-space: normal;
+  }
 }
 
 /* o texto nunca passa da largura do título */

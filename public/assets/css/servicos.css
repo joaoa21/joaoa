@@ -45,12 +45,20 @@ html.js:not(.reduce-motion) .svc-page .svc-actions { animation: svc-rise .9s var
 }
 
 .svc-link {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
   color: var(--fg);
   text-decoration: none;
   transition: color var(--dur-base) var(--ease-out);
+}
+
+/* área de toque maior que a linha de texto */
+.svc-link::after {
+  content: "";
+  position: absolute;
+  inset: -14px 0;
 }
 
 .svc-link i {
@@ -387,6 +395,13 @@ html.js:not(.reduce-motion) .svc-page .svc-actions { animation: svc-rise .9s var
   gap: var(--grid-gap);
 }
 
+/* quatro cards: uma linha só, sem sobrar um sozinho */
+@media (min-width: 1024px) {
+  .svc-cards:has(> :nth-child(4):last-child) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
 /* três por linha: cards mais compactos que os do hub */
 .svc-cards .pcard-body {
   gap: var(--space-2);
@@ -406,7 +421,6 @@ html.js:not(.reduce-motion) .svc-page .svc-actions { animation: svc-rise .9s var
 
 .svc-more {
   display: flex;
-  justify-content: center;
   margin-top: var(--space-10);
 }
 
