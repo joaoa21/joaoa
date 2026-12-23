@@ -66,6 +66,17 @@ function addSwitch(html, current, ptUrl, enUrl) {
   return html;
 }
 
+/* O blog só existe em português: sai do menu, da home, da página de links e do FAQ em inglês.
+   O currículo mantém, porque lá ele é um projeto. */
+function removeBlog(html) {
+  return html
+    .replace(/\s*<li><a href="\/blog\/">[\s\S]*?<\/li>/g, '')
+    .replace(/(?:<!-- =+ DO BLOG[^>]*-->\s*)?<section class="home-blog"[\s\S]*?<\/section>\s*/, '')
+    .replace(/<link href="\/assets\/css\/home-blog\.css"[^>]*>\s*<noscript>[\s\S]*?<\/noscript>\s*/, '')
+    .replace(/<script[^>]*src="\/assets\/js\/home-blog\.js"[^>]*><\/script>\s*/, '')
+    .replace(/ <a href="\/blog\/[a-z0-9-]+\/">[^<]*<\/a>\.(?=<\/p>)/g, '');
+}
+
 /* Nomes dos breadcrumbs (BreadcrumbList) nos dados estruturados. */
 const CRUMBS = { 'Início': 'Home', 'Projetos': 'Projects', 'Sites': 'Websites', 'Artes para shows e festas': 'Artwork for shows and parties' };
 
@@ -82,7 +93,7 @@ function jsonLd(html, dict) {
 /* Página em português (HTML pronto) → página em inglês.
    `assets` é a pasta onde estão os arquivos estáticos (public/ ou dist/), para achar og-nome-en.jpg. */
 export function toEnglish(pt, cfg, assets) {
-  let en = pt.replace(/<html lang="pt-BR"/, '<html lang="en"');
+  let en = removeBlog(pt).replace(/<html lang="pt-BR"/, '<html lang="en"');
   for (const [a, b] of cfg.raw || []) {
     if (!en.includes(a)) throw new Error(`[${cfg.pt}] trecho bruto não encontrado: ${a.slice(0, 80)}`);
     en = en.split(a).join(b);
@@ -112,7 +123,8 @@ export function toEnglish(pt, cfg, assets) {
   const { html, missing } = translate(en, { ...COMMON, ...cfg.dict });
   en = addSwitch(html, 'en', cfg.ptUrl, cfg.enUrl);
   const ignore = new Set([...KEEP, ...(cfg.keep || [])]);
-  const left = missing.filter((t) => !ignore.has(t) && /[ãõçáéíóúâêôà]|\b(de|do|da|para|com|em|e|o|os|as|seu|sua|que|um|uma|não|ver|mais)\b/i.test(t));
+  // tudo que não está no dicionário nem no KEEP é avisado; siglas de até 2 letras, não
+  const left = missing.filter((t) => !ignore.has(t) && /\p{L}{3}/u.test(t));
   return { html: en, left };
 }
 

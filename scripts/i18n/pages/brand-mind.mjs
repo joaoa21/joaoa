@@ -45,6 +45,7 @@ export default {
     'Posts, capacete e versões do logo da Mind': 'Posts, hard hat and Mind logo versions',
     'Símbolo da Mind e créditos do projeto': 'Mind symbol and project credits',
     'Navegação para a página anterior': 'Navigation to the previous page',
+    'Engenharia alinhada a tecnologia.': 'Engineering aligned with technology.',
     'IDENTIDADE VISUAL / INFRAESTRUTURA': 'BRAND IDENTITY / INFRASTRUCTURE',
     'Identidade visual: Mind': 'Mind: brand identity',
   },
