@@ -91,7 +91,6 @@ button:focus-visible {
   outline-offset: 4px;
 }
 
-
 /* ============ ESTADOS INICIAIS DAS ANIMAÇÕES ============
    A classe .js é aplicada no <head>, antes da primeira pintura.
    Assim, os elementos já nascem no estado inicial e não piscam
@@ -164,35 +163,6 @@ html.js:not(.reduce-motion):not(.motion-fallback) .hub-cta > *:not(.is-visible),
 html.js:not(.reduce-motion):not(.motion-fallback) footer:not(.is-visible) {
   will-change: opacity, transform;
 }
-
-/* ============ NUVEM (imagem girando em CSS, sem 3D) ============ */
-.nuvem {
-  position: absolute;
-  z-index: 1;
-  /* centro da nuvem na altura do bloco de título, que começa em --space-hero-top */
-  top: max(5rem, calc(var(--space-hero-top) + 12rem - min(13.5vw, 195px)));
-  right: 7vw;
-  width: min(27vw, 390px);
-  aspect-ratio: 1;
-  background: url(/assets/img/nuvem.webp) center / contain no-repeat;
-  pointer-events: none;
-  opacity: .6;
-  will-change: transform;
-  animation: nuvem-gira 240s linear infinite, nuvem-entra 1.6s ease .2s backwards;
-}
-
-@media (max-width: 767px) {
-  .nuvem {
-    top: 4.5rem;
-    right: 10vw;
-    width: 44vw;
-    background-image: url(/assets/img/nuvem-sm.webp);
-  }
-}
-
-@keyframes nuvem-gira { to { transform: rotate(360deg); } }
-@keyframes nuvem-entra { from { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .nuvem { animation: none; } }
 
 main,
 .site-nav,
@@ -938,11 +908,9 @@ footer {
   .build-badge i::after { animation: none; }
 }
 
-
 .pcard-body .build-badge {
   margin: calc(-1 * var(--space-1)) 0 var(--space-3);
 }
-
 
 /* ============ GRID COMPACTO (página Projetos) ============
    Três cards por fileira no desktop (3 + 2), com espaço para título e texto;

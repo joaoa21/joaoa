@@ -1,0 +1,55 @@
+/* Projetos, Sites e Identidade visual: o trabalho aparece na primeira tela.
+   Cada página tem um formato: painéis (projetos), telas grandes (sites) e mural (marcas). */
+.hv-topo{padding-top:calc(var(--space-hero-top) - var(--space-12));padding-bottom:var(--space-10)}
+.hv-topo h1{font-size:var(--fs-h1);font-weight:var(--fw-semibold);letter-spacing:var(--ls-display);line-height:1.05}
+.hv-lado{display:grid;gap:var(--space-6);margin-top:var(--space-4)}
+.hv-lado p{color:var(--soft);font-size:var(--fs-lead);line-height:var(--lh-body)}
+.hv-lado .btn-sweep{justify-self:start}
+.vt-zap{width:1.25rem;height:1.25rem;fill:currentColor}
+
+.hv-peca{display:flex;flex-direction:column;color:var(--fg);text-decoration:none}
+.hv-img{position:relative;display:block;overflow:hidden;border-radius:var(--radius-lg);background:var(--chip)}
+.hv-img :is(img,video){position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hv-leg{margin-top:var(--space-4)}
+.hv-leg h2{font-size:var(--fs-h3);font-weight:var(--fw-semibold);letter-spacing:var(--ls-heading);line-height:1.2}
+.hv-leg p{margin-top:var(--space-2);color:var(--soft);line-height:var(--lh-body)}
+.hv-tipo{display:block;margin-top:var(--space-1);color:var(--soft);font-size:var(--fs-small)}
+
+/* mural das marcas */
+.hv-mural{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-10) var(--grid-gap);padding-bottom:var(--space-section-sm)}
+.hv-mural .hv-w{grid-column:1/-1}
+.hv-mural .hv-w .hv-img{aspect-ratio:8/5}
+.hv-mural .hv-t .hv-img{aspect-ratio:4/5}
+
+/* telas grandes dos sites */
+.hv-sites{display:grid;gap:var(--space-12) var(--grid-gap);padding-bottom:var(--space-section-sm)}
+.hv-sites .hv-img{aspect-ratio:4/3}
+
+/* painéis das categorias */
+.hv-paineis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--grid-gap);padding-bottom:var(--space-section-sm)}
+.hv-painel{position:relative;display:flex;align-items:flex-end;overflow:hidden;border-radius:var(--radius-lg);aspect-ratio:1;background:var(--chip);color:var(--fg);text-decoration:none}
+.hv-painel :is(img,video){position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hv-painel::before{content:"";position:absolute;inset:35% 0 0;z-index:1;background:linear-gradient(transparent,color-mix(in oklch,var(--bg) 92%,transparent) 78%)}
+.hv-painel div{position:relative;z-index:2;padding:var(--space-4)}
+.hv-painel h2{font-size:var(--fs-h3);font-weight:var(--fw-semibold);letter-spacing:var(--ls-heading);line-height:1.1}
+.hv-painel p{margin-top:var(--space-2);line-height:1.4}
+.hv-g h2{font-size:var(--fs-h2)}
+@media(max-width:767px){.hv-g{grid-column:1/-1}.hv-largo{display:none}}
+@media(max-width:1023px){.hv-p p{display:none}}
+@media(min-width:768px){
+ .hv-lado{grid-template-columns:minmax(0,1fr) auto;align-items:end;justify-content:space-between}
+ .hv-sites{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:var(--space-16)}
+ .hv-sites .hv-w{grid-column:1/-1}.hv-sites .hv-w .hv-img{aspect-ratio:2}.hv-sites .hv-w :is(img,video){object-position:50% 22%}
+ .hv-painel div{padding:var(--space-8)}.hv-p{aspect-ratio:3/2}
+}
+@media(min-width:1024px){
+ .hv-lado{grid-template-columns:var(--span-7) auto}
+ .hv-mural{grid-template-columns:repeat(12,minmax(0,1fr));row-gap:var(--space-12)}
+ .hv-mural .hv-w{grid-column:span 8}.hv-mural .hv-t{grid-column:span 4}
+ .hv-mural .hv-w .hv-img{aspect-ratio:auto;flex:1}
+}
+@media(hover:hover) and (pointer:fine){
+ :is(.hv-peca,.hv-painel):hover h2{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.2em}
+}
+.hud{transition:opacity var(--dur-base) var(--ease-out)}
+html.vt-topo .hud{opacity:0}

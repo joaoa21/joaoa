@@ -1,8 +1,9 @@
 ---
 import Base from '../../../layouts/Base.astro';
-import Hud from '../../../components/Hud.astro';
 import SiteFooter from '../../../components/SiteFooter.astro';
+import Hud from '../../../components/Hud.astro';
 import SiteNav from '../../../components/SiteNav.astro';
+import Zap from '../../../components/Zap.astro';
 import Socials from '../../../components/Socials.astro';
 
 export const page = {
@@ -33,6 +34,7 @@ export const page = {
 <Fragment slot="head">
 <link href="/assets/css/icons.css" rel="stylesheet"/>
 <link href="/assets/css/hub.css" rel="stylesheet"/>
+<link href="/assets/css/hub-vitrine.css" rel="stylesheet"/>
 <script is:inline type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "CollectionPage",
@@ -107,47 +109,30 @@ export const page = {
 <script is:inline type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Início", "item": "https://joaoa.com.br/"}, {"@type": "ListItem", "position": 2, "name": "Projetos", "item": "https://joaoa.com.br/projetos/"}, {"@type": "ListItem", "position": 3, "name": "Sites", "item": "https://joaoa.com.br/projetos/sites/"}]}</script>
 </Fragment>
 <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
-<div aria-hidden="true" class="nuvem"></div>
-<!-- ============ HUD ============ -->
-<Hud />
 <!-- ============ NAVBAR ============ -->
+<Hud />
 <SiteNav current="projetos" />
 <main id="conteudo">
 <!-- ============ CABEÇALHO ============ -->
-<header class="hub-head">
+<header class="hv-topo wrap">
 <a class="hub-back-link mono" href="/projetos/" aria-label="Voltar para a página de projetos">
 <i aria-hidden="true" class="fa-solid fa-arrow-left"></i>
 <span>Voltar para projetos</span>
 </a>
-<div class="hub-label mono"><span></span>PORTFÓLIO</div>
-<h1 class="hub-title">Sites<span class="dot">.</span></h1>
-<p class="hub-desc">Sites institucionais e ferramentas web, do design ao código. Conheça cada projeto, explore a interface e acesse a experiência completa.</p>
+<h1>Sites<span class="dot">.</span></h1>
+<div class="hv-lado"><p>Sites institucionais, landing pages e ferramentas web, desenhados e programados por mim.</p><a class="btn-sweep" href="https://wa.me/5581988780144?text=Oi%20Jo%C3%A3o%21%20Vi%20seus%20sites%20e%20quero%20fazer%20o%20meu." rel="noopener" target="_blank"><span>Quero um site</span><span aria-hidden="true" class="sweep-ic"><Zap /></span></a></div>
 </header>
-<!-- ============ GRID DE CARDS ============ -->
-<section aria-label="Sites desenvolvidos por João Alberto" class="hub-grid hub-grid--sites"><a class="pcard site-card" href="/projetos/sites/mentor-money/">
-<div class="pcard-preview"><video class="pcard-video" muted playsinline loop preload="metadata" width="1200" height="750" poster="/assets/projetos/sites/mentor-money/cover.webp" aria-label="Landing page do Mentor Money no computador e no celular"><source src="/assets/projetos/sites/mentor-money/cover.mp4" type="video/mp4"/></video></div>
-<div class="pcard-body"><p class="site-card-kind mono">FINANÇAS COM IA</p><h2 class="pcard-title">Mentor Money</h2><p class="pcard-desc">Landing page de um assistente financeiro com IA no WhatsApp e no app, com cenas animadas pela rolagem.</p><ul class="site-tags" aria-label="Destaques"><li>Landing page</li><li>Animações de rolagem</li><li>Do Figma ao código</li></ul><span class="pcard-link">Conhecer o projeto <i aria-hidden="true" class="fa-solid fa-arrow-right"></i></span></div></a>
-<a class="pcard site-card" href="/projetos/sites/allure/">
-<div class="pcard-preview"><video class="pcard-video" muted playsinline loop preload="metadata" width="1200" height="750" poster="/assets/projetos/sites/allure/cover.webp" aria-label="Site da Allure no computador e no celular"><source src="/assets/projetos/sites/allure/cover.mp4" type="video/mp4"/></video></div>
-<div class="pcard-body"><p class="site-card-kind mono">LIMPEZA COM DRONE</p><h2 class="pcard-title">Allure</h2><p class="pcard-desc">Site institucional de limpeza com drone e conservação, com serviços em tela cheia que se substituem pela rolagem.</p><ul class="site-tags" aria-label="Destaques"><li>Site institucional</li><li>Animações de rolagem</li><li>Design e código</li></ul><span class="pcard-link">Conhecer o projeto <i aria-hidden="true" class="fa-solid fa-arrow-right"></i></span></div></a>
-<a class="pcard site-card" href="/projetos/sites/ide-sertao/">
-<div class="pcard-preview"><video class="pcard-video" muted playsinline loop preload="metadata" width="1200" height="750" poster="/assets/projetos/sites/ide-sertao/cover.webp" aria-label="Landing page do Ide Sertão Café no computador e no celular"><source src="/assets/projetos/sites/ide-sertao/cover.mp4" type="video/mp4"/></video></div>
-<div class="pcard-body"><p class="site-card-kind mono">CAFÉ MISSIONÁRIO</p><h2 class="pcard-title">Ide Sertão Café</h2><p class="pcard-desc">Landing page de um café missionário de Recife, com cenas pela rolagem e o pedido montado direto no WhatsApp.</p><ul class="site-tags" aria-label="Destaques"><li>Landing page</li><li>Animações de rolagem</li><li>Pedido no WhatsApp</li></ul><span class="pcard-link">Conhecer o projeto <i aria-hidden="true" class="fa-solid fa-arrow-right"></i></span></div></a>
-<a class="pcard site-card" href="/projetos/sites/ms-corretora/">
-<div class="pcard-preview"><img alt="Site da MS Corretora de Seguros no computador e no celular" decoding="async" width="1200" height="750" src="/assets/projetos/sites/ms-corretora/cover.webp?v=2026102901"/></div>
-<div class="pcard-body"><p class="site-card-kind mono">INSTITUCIONAL</p><h2 class="pcard-title">MS Corretora</h2><p class="pcard-desc">Site institucional de uma corretora de seguros: coberturas, seguradoras parceiras e cotação pelo WhatsApp.</p><ul class="site-tags" aria-label="Destaques"><li>Site institucional</li><li>Cotação pelo WhatsApp</li><li>Página de produtos</li></ul><span class="pcard-link">Conhecer o projeto <i aria-hidden="true" class="fa-solid fa-arrow-right"></i></span></div></a>
-<a class="pcard site-card" href="/projetos/sites/novo-save/">
-<div class="pcard-preview"><img alt="Portal Novo Save no computador e no celular" decoding="async" width="1200" height="750" src="/assets/projetos/sites/novo-save/cover.webp"/></div>
-<div class="pcard-body"><p class="site-card-kind mono">PORTAL DE GAMES</p><h2 class="pcard-title">Novo Save</h2><p class="pcard-desc">Portal de games com cara de revista: manchete, últimas notícias, guias, reviews e uma página por jogo, com painel de publicação e busca.</p><ul class="site-tags" aria-label="Destaques"><li>Portal de notícias</li><li>Página por jogo</li><li>Painel de publicação</li></ul><span class="pcard-link">Conhecer o projeto <i aria-hidden="true" class="fa-solid fa-arrow-right"></i></span></div></a>
-<a class="pcard site-card" href="/projetos/sites/kompres/">
-<div class="pcard-preview"><img alt="Kompres no computador e no celular" decoding="async" width="1200" height="750" src="/assets/projetos/sites/kompres/cover.webp?v=2026112901"/></div>
-<div class="pcard-body"><p class="site-card-kind mono">IMAGENS &amp; PDF</p><h2 class="pcard-title">Kompres</h2><p class="pcard-desc">Mais de 30 ferramentas de imagem e PDF no navegador: comprimir, recortar, marca d'água, remover fundo com IA e organizar PDFs.</p><ul class="site-tags" aria-label="Destaques"><li>+30 ferramentas</li><li>IA no navegador</li><li>Imagens e PDF</li></ul><span class="pcard-link">Conhecer o projeto <i aria-hidden="true" class="fa-solid fa-arrow-right"></i></span></div></a>
-<a class="pcard site-card" href="/projetos/sites/portal-do-debate/">
-<div class="pcard-preview"><img alt="Blog Portal do Debate no computador e no celular" decoding="async" loading="lazy" width="1200" height="750" src="/assets/projetos/sites/portal-do-debate/cover.webp"/></div>
-<div class="pcard-body"><p class="site-card-kind mono">BLOG EM WORDPRESS</p><h2 class="pcard-title">Portal do Debate</h2><p class="pcard-desc">Blog de jornalismo político de Pernambuco, em WordPress com tema próprio feito do zero, sem page builder.</p><ul class="site-tags" aria-label="Destaques"><li>Blog</li><li>WordPress</li><li>Tema próprio</li></ul><span class="pcard-link">Conhecer o projeto <i aria-hidden="true" class="fa-solid fa-arrow-right"></i></span></div></a>
-<a class="pcard site-card" href="/projetos/sites/clube-de-ouro/">
-<div class="pcard-preview"><img alt="Clube de Ouro no computador e no celular" decoding="async" width="1200" height="750" src="/assets/projetos/sites/clube-de-ouro/cover.webp?v=2026102901"/></div>
-<div class="pcard-body"><p class="site-card-kind mono">PRODUTO DIGITAL</p><h2 class="pcard-title">Clube de Ouro</h2><p class="pcard-desc">Programa de fidelidade gamificado de uma plataforma de iGaming, com dez níveis, leaderboard e loja de recompensas.</p><ul class="site-tags" aria-label="Destaques"><li>Design e front-end</li><li>10 níveis</li><li>Leaderboard e loja</li></ul><span class="pcard-link">Conhecer o projeto <i aria-hidden="true" class="fa-solid fa-arrow-right"></i></span></div></a></section>
+<section aria-label="Sites desenvolvidos por João Alberto" class="wrap hv-sites">
+<a class="hv-peca hv-w" href="/projetos/sites/mentor-money/"><span class="hv-img"><img alt="Landing page do Mentor Money num notebook" decoding="async" fetchpriority="high" width="1920" height="1200" src="/assets/home/cena-mentor-money-1440.webp" srcset="/assets/home/cena-mentor-money-1024.webp 1024w, /assets/home/cena-mentor-money-1440.webp 1440w, /assets/home/cena-mentor-money-1920.webp 1920w" sizes="(min-width: 1280px) 1216px, 100vw"/><video class="pcard-video" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1" src="/assets/home/cena-mentor-money.mp4"></video></span><div class="hv-leg"><h2>Mentor Money</h2><p>Landing page de um assistente financeiro com IA no WhatsApp e no app, com cenas animadas pela rolagem.</p></div></a>
+<a class="hv-peca hv-m" href="/projetos/sites/ms-corretora/"><span class="hv-img"><img alt="Site da MS Corretora num notebook" decoding="async" loading="lazy" width="1184" height="888" src="/assets/home/obra-ms-corretora-768.webp" srcset="/assets/home/obra-ms-corretora-480.webp 480w, /assets/home/obra-ms-corretora-768.webp 768w, /assets/home/obra-ms-corretora-1184.webp 1184w" sizes="(min-width: 768px) 592px, 100vw"/><video class="pcard-video" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1" src="/assets/home/obra-ms-corretora.mp4"></video></span><div class="hv-leg"><h2>MS Corretora</h2><p>Site institucional de uma corretora de seguros: coberturas, seguradoras parceiras e cotação pelo WhatsApp.</p></div></a>
+<a class="hv-peca hv-m" href="/projetos/sites/allure/"><span class="hv-img"><img alt="Site da Allure num notebook" decoding="async" loading="lazy" width="1184" height="888" src="/assets/home/obra-allure-768.webp" srcset="/assets/home/obra-allure-480.webp 480w, /assets/home/obra-allure-768.webp 768w, /assets/home/obra-allure-1184.webp 1184w" sizes="(min-width: 768px) 592px, 100vw"/><video class="pcard-video" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1" src="/assets/home/obra-allure.mp4"></video></span><div class="hv-leg"><h2>Allure</h2><p>Site institucional de limpeza com drone e conservação, com serviços em tela cheia que se substituem pela rolagem.</p></div></a>
+<a class="hv-peca hv-w" href="/projetos/sites/mansao-moendo/"><span class="hv-img"><img alt="Site da Mansão Moendo na Ladeira num notebook" decoding="async" loading="lazy" width="1920" height="1200" src="/assets/home/cena-mansao-moendo-1440.webp" srcset="/assets/home/cena-mansao-moendo-1024.webp 1024w, /assets/home/cena-mansao-moendo-1440.webp 1440w, /assets/home/cena-mansao-moendo-1920.webp 1920w" sizes="(min-width: 1280px) 1216px, 100vw"/><video class="pcard-video" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1" src="/assets/home/cena-mansao-moendo.mp4"></video></span><div class="hv-leg"><h2>Mansão Moendo na Ladeira</h2><p>Site de um day use no Carnaval de Olinda, da programação ao ingresso, com cenas animadas pela rolagem.</p></div></a>
+<a class="hv-peca hv-m" href="/projetos/sites/ide-sertao/"><span class="hv-img"><img alt="Landing page do Ide Sertão Café num celular" decoding="async" loading="lazy" width="1184" height="888" src="/assets/home/obra-ide-sertao-768.webp" srcset="/assets/home/obra-ide-sertao-480.webp 480w, /assets/home/obra-ide-sertao-768.webp 768w, /assets/home/obra-ide-sertao-1184.webp 1184w" sizes="(min-width: 768px) 592px, 100vw"/><video class="pcard-video" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1" src="/assets/home/obra-ide-sertao.mp4"></video></span><div class="hv-leg"><h2>Ide Sertão Café</h2><p>Landing page de um café missionário de Recife, com cenas pela rolagem e o pedido montado direto no WhatsApp.</p></div></a>
+<a class="hv-peca hv-m" href="/projetos/sites/novo-save/"><span class="hv-img"><img alt="Portal Novo Save num celular" decoding="async" loading="lazy" width="1184" height="888" src="/assets/hubs/site-novo-save-768.webp" srcset="/assets/hubs/site-novo-save-480.webp 480w, /assets/hubs/site-novo-save-768.webp 768w, /assets/hubs/site-novo-save-1184.webp 1184w" sizes="(min-width: 768px) 592px, 100vw"/></span><div class="hv-leg"><h2>Novo Save</h2><p>Portal de games com cara de revista: manchete, últimas notícias, guias, reviews e uma página por jogo, com painel de publicação e busca.</p></div></a>
+<a class="hv-peca hv-m" href="/projetos/sites/kompres/"><span class="hv-img"><img alt="Kompres num notebook" decoding="async" loading="lazy" width="1184" height="888" src="/assets/home/obra-kompres-768.webp" srcset="/assets/home/obra-kompres-480.webp 480w, /assets/home/obra-kompres-768.webp 768w, /assets/home/obra-kompres-1184.webp 1184w" sizes="(min-width: 768px) 592px, 100vw"/><video class="pcard-video" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1" src="/assets/home/obra-kompres.mp4"></video></span><div class="hv-leg"><h2>Kompres</h2><p>Mais de 30 ferramentas de imagem e PDF no navegador: comprimir, recortar, marca d'água, remover fundo com IA e organizar PDFs.</p></div></a>
+<a class="hv-peca hv-m" href="/projetos/sites/portal-do-debate/"><span class="hv-img"><img alt="Portal do Debate num celular" decoding="async" loading="lazy" width="1184" height="888" src="/assets/home/obra-portal-do-debate-768.webp" srcset="/assets/home/obra-portal-do-debate-480.webp 480w, /assets/home/obra-portal-do-debate-768.webp 768w, /assets/home/obra-portal-do-debate-1184.webp 1184w" sizes="(min-width: 768px) 592px, 100vw"/><video class="pcard-video" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1" src="/assets/home/obra-portal-do-debate.mp4"></video></span><div class="hv-leg"><h2>Portal do Debate</h2><p>Blog de jornalismo político de Pernambuco, em WordPress com tema próprio feito do zero, sem page builder.</p></div></a>
+<a class="hv-peca hv-w" href="/projetos/sites/clube-de-ouro/"><span class="hv-img"><img alt="Clube de Ouro num notebook" decoding="async" loading="lazy" width="2160" height="1029" src="/assets/hubs/site-clube-de-ouro-1200.webp" srcset="/assets/hubs/site-clube-de-ouro-800.webp 800w, /assets/hubs/site-clube-de-ouro-1200.webp 1200w, /assets/hubs/site-clube-de-ouro-1632.webp 1632w, /assets/hubs/site-clube-de-ouro-2160.webp 2160w" sizes="(min-width: 1280px) 1216px, 100vw"/></span><div class="hv-leg"><h2>Clube de Ouro</h2><p>Programa de fidelidade gamificado de uma plataforma de iGaming, com dez níveis, leaderboard e loja de recompensas.</p></div></a>
+</section>
 <!-- ============ VOLTAR ============ -->
 <section aria-label="Navegação de retorno" class="hub-back-section">
 <a class="btn-sweep btn-sweep-back" href="/projetos/">
@@ -158,10 +143,7 @@ export const page = {
 <!-- ============ CTA ============ -->
 <section aria-labelledby="titulo-contato" class="hub-cta">
 <h2 id="titulo-contato">Vamos trabalhar juntos<span class="dot">?</span></h2>
-<a class="btn-sweep" href="https://wa.me/5581988780144?text=Oi%20Jo%C3%A3o!" rel="noopener" target="_blank">
-<span>Entre em contato</span>
-<span aria-hidden="true" class="sweep-ic"><i class="fa-solid fa-arrow-right"></i></span>
-</a>
+<a class="btn-sweep" href="https://wa.me/5581988780144?text=Oi%20Jo%C3%A3o%21%20Vi%20seus%20sites%20e%20quero%20fazer%20o%20meu." rel="noopener" target="_blank"><span>Quero um site</span><span aria-hidden="true" class="sweep-ic"><Zap /></span></a>
 <a class="cta-service-link mono" href="/criacao-de-sites/">Como funciona a criação de sites <i aria-hidden="true" class="fa-solid fa-arrow-right"></i></a>
 <Socials />
 </section>
@@ -171,6 +153,7 @@ export const page = {
 <script is:inline src="https://cdn.jsdelivr.net/npm/lenis@1.3.13/dist/lenis.min.js"></script>
 <script is:inline src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
 <script is:inline src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
+<script is:inline src="/assets/js/vitrine.js" defer></script>
 <script is:inline src="/assets/js/hub.js" type="module"></script>
 <script is:inline src="/assets/js/lang-menu.js" defer></script>
 </Base>

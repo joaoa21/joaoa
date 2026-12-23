@@ -44,36 +44,41 @@ const REAL = [
   { n: '08', type: 'promo', pt: 'Giros extras na recarga', en: 'Extra spins on top-ups' },
 ];
 
+/* `lead`: emails que abrem o grupo em destaque, com as versões clara, escura e celular lado a lado.
+   Cada destaque ocupa duas das quatro colunas: some os emails com os destaques e feche em múltiplo de 4. */
 export const GROUPS = [
   {
-    id: 'crm',
-    pt: { title: 'CRM em produção', text: 'Campanhas da rotina de CRM de uma plataforma de entretenimento, disparadas para a base pelo Smartico: promoções, torneios, missões e o conteúdo do dia.' },
-    en: { title: 'CRM in production', text: 'Campaigns from the CRM routine of an entertainment platform, sent to its user base through Smartico: promotions, tournaments, missions and the daily content.' },
-    real: true,
+    id: 'ecommerce',
+    pt: { title: 'Lojas e varejo', text: 'Lançamento, carrinho abandonado, pedido a caminho e oferta da semana: do primeiro contato até a entrega.' },
+    en: { title: 'Stores and retail', text: 'Launch, abandoned cart, order on its way and weekly offers: from first contact to delivery.' },
+    brands: ['ide-sertao', 'cestao', 'flora-sophia'],
+    lead: ['ide-sertao-lancamento', 'cestao-hortifruti', 'flora-sophia-cbd-day'],
   },
   {
     id: 'saas',
-    pt: { title: 'Produto e SaaS', text: 'Lançamento de recurso, dica de uso, relatório semanal e emails de conta: a comunicação que acompanha a pessoa do cadastro ao uso diário.' },
-    en: { title: 'Product and SaaS', text: 'Feature launches, product tips, weekly reports and account emails: the messages that follow people from sign-up to daily use.' },
-    brands: ['kompres', 'email-generator', 'trackik', 'authik', 'propostaria'],
+    pt: { title: 'Produto e SaaS', text: 'Primeiros passos, recurso novo, dica de uso, relatório semanal e emails de conta: a comunicação que acompanha a pessoa do cadastro ao uso diário.' },
+    en: { title: 'Product and SaaS', text: 'First steps, new features, product tips, weekly reports and account emails: the messages that follow people from sign-up to daily use.' },
+    brands: ['mentor-money', 'kompres', 'trackik', 'authik'],
+    lead: ['mentor-money-boas-vindas', 'kompres-pdf', 'trackik-mapa-de-calor'],
   },
   {
-    id: 'ecommerce',
-    pt: { title: 'E-commerce', text: 'Carrinho abandonado, pedido a caminho, coleção nova e liquidação: os momentos em que o email mais pesa na venda.' },
-    en: { title: 'E-commerce', text: 'Abandoned cart, order on its way, new collection and sale: the moments where email drives the most revenue.' },
-    brands: ['mare', 'lume', 'flora-sophia'],
-  },
-  {
-    id: 'finance',
-    pt: { title: 'Finanças e seguros', text: 'Resumo do mês, alerta de acesso, renovação e boas-vindas. Assuntos em que clareza e confiança vêm antes de qualquer oferta.' },
-    en: { title: 'Finance and insurance', text: 'Monthly summary, sign-in alert, renewal and welcome. Topics where clarity and trust come before any offer.' },
-    brands: ['nimbus', 'ms-corretora'],
+    id: 'servicos',
+    pt: { title: 'Serviços e eventos', text: 'Renovação, boas-vindas, apresentação de um serviço novo e abertura de ingressos, cada um com a cara da marca.' },
+    en: { title: 'Services and events', text: 'Renewal, welcome, a new service and ticket sales, each one in the brand’s own look.' },
+    brands: ['mansao-moendo', 'ms-corretora', 'allure'],
   },
   {
     id: 'content',
     pt: { title: 'Conteúdo e newsletter', text: 'Curadoria da semana e guias que levam o leitor de volta ao site, com hierarquia clara entre destaque e lista.' },
     en: { title: 'Content and newsletter', text: 'Weekly picks and guides that bring readers back to the site, with a clear hierarchy between the lead story and the list.' },
     brands: ['novo-save'],
+    lead: ['novo-save-save-da-semana', 'novo-save-extraction-shooters'],
+  },
+  {
+    id: 'crm',
+    pt: { title: 'CRM em produção', text: 'Campanhas da rotina de CRM de uma plataforma de entretenimento, disparadas para a base pelo Smartico: promoções, torneios, missões e o conteúdo do dia.' },
+    en: { title: 'CRM in production', text: 'Campaigns from the CRM routine of an entertainment platform, sent to its user base through Smartico: promotions, tournaments, missions and the daily content.' },
+    real: true,
   },
 ];
 
@@ -86,13 +91,26 @@ function webpSize(file) {
   return [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff];
 }
 
+/* Linhas de quatro: destaque + dois simples, depois dois simples + destaque; sem simples, dois destaques. */
+function alterna(items) {
+  const leads = items.filter((x) => x.lead);
+  const rest = items.filter((x) => !x.lead);
+  const out = [];
+  leads.forEach((l, i) => { const r = rest.splice(0, 2); out.push(...(i % 2 ? [...r, l] : [l, ...r])); });
+  return [...out, ...rest];
+}
+
 const PREVIEWS = '/assets/email-design/previews';
 
 /* Prévias refeitas com o mesmo nome de arquivo: o ?v= fura o cache de 30 dias das imagens.
    Ao regravar a prévia de um email, acrescente (ou troque) a versão dele aqui. */
 const VERSIONS = {
-  'kompres-tamanho-maximo': '2026102901',
-  'lume-colecao': '2026102901',
+  'trackik-resumo-semanal': '2026122301',
+  'kompres-remover-fundo': '2026122301',
+  'kompres-tamanho-maximo': '2026122301',
+  'kompres-pdf': '2026122301',
+  'ms-corretora-renovacao': '2026122301',
+  'ms-corretora-boas-vindas': '2026122301',
 };
 
 /** Grupos com os emails prontos para a página: textos em PT e EN, imagens e endereços. */
@@ -119,7 +137,7 @@ export async function catalog() {
           const [w, h] = webpSize(path.join(ROOT, 'public', `${base}-claro.webp`));
           const v = VERSIONS[`${slug}-${e.id}`] ? `?v=${VERSIONS[`${slug}-${e.id}`]}` : '';
           items.push({
-            key: `${slug}-${e.id}`, type: e.type, brand: { pt: mod.brand.name, en: mod.brand.name },
+            key: `${slug}-${e.id}`, type: e.type, lead: g.lead?.includes(`${slug}-${e.id}`), brand: { pt: mod.brand.name, en: mod.brand.name },
             subject: { pt: e.copy.pt.subject, en: e.copy.en.subject },
             html: `/projetos/email-design/emails/${slug}-${e.id}.html`,
             img: { light: `${base}-claro.webp${v}`, dark: `${base}-escuro.webp${v}`, mobile: `${base}-celular.webp${v}`, w, h },
@@ -127,7 +145,10 @@ export async function catalog() {
         }
       }
     }
-    out.push({ ...g, items });
+    // cada linha tem quatro colunas: se a conta não fecha, sobraria um buraco na grade
+    const colunas = items.reduce((n, x) => n + (x.lead ? 2 : 1), 0);
+    if (colunas % 4) throw new Error(`Email Design: o grupo "${g.id}" ocupa ${colunas} colunas; ajuste os destaques (lead) para fechar em múltiplo de 4.`);
+    out.push({ ...g, items: alterna(items) });
   }
   return out;
 }

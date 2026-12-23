@@ -32,9 +32,20 @@
 .ed-group[hidden]{display:none}
 .ed-group-text{color:var(--soft);font-size:var(--fs-small,1rem);line-height:var(--lh-body);margin-top:var(--space-4)}
 .ed-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--grid-gap)}
+/* destaque: duas colunas, com o email claro, o escuro e o do celular saindo pela base */
+.ed-card--lead{grid-column:span 2}
+.ed-card--lead .ed-meta{flex:none}
+.ed-card--lead .ed-thumb{display:grid;grid-template-columns:5fr 5fr 3fr;align-items:start;gap:var(--space-3);flex:1 0 auto;aspect-ratio:15/7;contain:size;padding:var(--space-5) var(--space-5) 0;background:var(--stone-3)}
+.ed-card--lead .ed-thumb img{height:auto;border-radius:var(--radius-sm);box-shadow:var(--shadow-sm)}
+.ed-card--lead .ed-thumb img:nth-child(2){margin-top:var(--space-10)}
+.ed-card--lead .ed-thumb img:nth-child(3){margin-top:var(--space-20);border-radius:var(--radius-md)}
+.is-filtered .ed-card--lead{grid-column:auto}
+.is-filtered .ed-card--lead .ed-thumb{display:block;flex:none;contain:none;aspect-ratio:1;padding:0}
+.is-filtered .ed-card--lead .ed-thumb img{border-radius:0;box-shadow:none;height:100%}
+.is-filtered .ed-card--lead .ed-thumb img+img{display:none}
 .ed-card{display:flex;flex-direction:column;min-width:0;border:1px solid var(--line);border-radius:var(--radius-md);overflow:hidden;background:var(--chip)}
 .ed-card[hidden]{display:none}
-.ed-thumb{display:block;width:100%;aspect-ratio:4/5;padding:0;border:0;background:var(--white);cursor:zoom-in;overflow:hidden}
+.ed-thumb{display:block;width:100%;aspect-ratio:1;padding:0;border:0;background:var(--white);cursor:zoom-in;overflow:hidden}
 .ed-thumb img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform var(--dur-slow) var(--ease-out)}
 .ed-meta{display:flex;flex-direction:column;gap:var(--space-2);flex:1;padding:var(--space-4) var(--space-4) var(--space-4);border-top:1px solid var(--line)}
 .ed-kicker{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-1) var(--space-2);color:var(--muted);font-size:var(--fs-label);letter-spacing:var(--ls-label);text-transform:uppercase}
@@ -101,9 +112,13 @@
 .ed-viewer-body img{display:block;width:100%;max-width:640px;height:auto;margin:0 auto;border-radius:var(--radius-sm);box-shadow:0 0 0 1px var(--v-line)}
 .ed-viewer-body.is-mobile img{max-width:390px;border-radius:var(--radius-xl);box-shadow:0 0 0 8px var(--ink-4)}
 
-@media (max-width: 1023px){.ed-skills-list,.ed-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width: 1023px){
+  .ed-skills-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 @media (max-width: 767px){
   .ed-skills-list{grid-template-columns:1fr}
+  .ed-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ed-card--lead .ed-thumb{flex:none;aspect-ratio:8/5;padding:var(--space-4) var(--space-4) 0}
   .ed-skills-list li{padding:var(--space-5)}
   .ed-meta{padding:var(--space-3) var(--space-3) var(--space-3)}
   .ed-subject{font-size:var(--fs-small)}
@@ -120,4 +135,6 @@
   .ed-viewer-body{padding:var(--space-3)}
   .ed-viewer-body.is-mobile img{box-shadow:0 0 0 5px var(--ink-4);border-radius:var(--radius-lg)}
 }
-@media (max-width: 479px){.ed-grid{grid-template-columns:1fr}}
+
+/* sem imagem ao lado do título, o topo encurta para o trabalho aparecer antes */
+.hub-head { padding-top: var(--space-page-top); }

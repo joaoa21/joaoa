@@ -38,7 +38,7 @@ export default {
     'Portfólio de email design de João Alberto: emails HTML responsivos, com modo escuro e compatíveis com o Outlook, para CRM, lançamentos, transacionais e newsletters.': 'Email design portfolio by João Alberto: responsive HTML emails with dark mode and Outlook support, for CRM, launches, transactional emails and newsletters.',
     'Emails HTML de João Alberto no modo claro, no escuro e no celular': 'HTML emails by João Alberto in light mode, dark mode and on mobile',
     'Email Design': 'Email Design',
-    'Emails HTML que funcionam do Gmail ao Outlook, no modo claro e no escuro. Campanhas de CRM em produção e sequências para SaaS, e-commerce, finanças e conteúdo.': 'HTML emails that work from Gmail to Outlook, in light and dark mode. CRM campaigns in production and sequences for SaaS, e-commerce, finance and content.',
+    'Emails HTML que funcionam do Gmail ao Outlook, no modo claro e no escuro. Sequências para lojas, produtos, serviços e eventos, e campanhas de CRM em produção.': 'HTML emails that work from Gmail to Outlook, in light and dark mode. Sequences for stores, products, services and events, plus CRM campaigns in production.',
     'Em cada email': 'In every email',
     'HTML para email': 'Email HTML',
     'Layout em tabelas e estilos inline, pensado para Gmail, Apple Mail e Outlook.': 'Table-based layout and inline styles, built for Gmail, Apple Mail and Outlook.',
@@ -61,7 +61,6 @@ export default {
     'Celular': 'Mobile',
     'Fechar a prévia': 'Close the preview',
     'CRM': 'CRM',
-    'Maré Café': 'Maré Café',
   },
   jsonDict: {
     'Email Design | João Alberto': 'Email Design | João Alberto',

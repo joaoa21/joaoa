@@ -34,7 +34,7 @@
 
 <style>
 /* ============================================================
-   CLUBE DE OURO — DESIGN SYSTEM
+   CLUBE DE OURO - DESIGN SYSTEM
    Display: Chakra Petch  |  Texto: Manrope
    ============================================================ */
 :root{
@@ -733,7 +733,7 @@ footer{margin-top:28px;padding:40px 0 48px;border-top:1px solid var(--line);
     </div>
 
     <div class="callout reveal" style="margin-top:34px">
-      <strong>Importante:</strong> cada atividade elegível gera pontos em dois contadores independentes —
+      <strong>Importante:</strong> cada atividade elegível gera pontos em dois contadores independentes -
       <strong>Pontos de XP</strong> e <strong>Pontos de Leaderboard</strong>. A pontuação é registrada
       separadamente em cada um, então os Pontos de XP não são somados aos Pontos de Leaderboard.
     </div>
@@ -830,7 +830,7 @@ footer{margin-top:28px;padding:40px 0 48px;border-top:1px solid var(--line);
     <div class="callout reveal">
       <strong>Regras especiais:</strong> no Crash Games, apostas encerradas com multiplicador inferior a 1.50x
       não geram pontos. No Sportsbook, somente apostas no pré-jogo liquidadas como <strong>vencidas</strong>
-      ou <strong>perdidas</strong> são consideradas — outros status de liquidação não geram pontos.
+      ou <strong>perdidas</strong> são consideradas - outros status de liquidação não geram pontos.
     </div>
   </div>
 </section>
@@ -1148,7 +1148,7 @@ const FAQ = [
   { cat:"xp", q:"Os Pontos de XP viram Pontos de Leaderboard?",
     a:"Não. São dois contadores independentes. A mesma atividade registra pontos nos dois ao mesmo tempo, mas eles nunca são somados entre si: o XP define o seu nível e o Leaderboard define a sua posição nos rankings." },
   { cat:"niveis", q:"Quantos níveis existem e como avanço?",
-    a:"São 10 níveis, do Rei de Papel ao Imperador. A evolução acontece automaticamente quando você atinge o total de Pontos de XP exigido pelo nível seguinte — de 300 XP no Rei de Ferro até 7.000.000 XP no Imperador." },
+    a:"São 10 níveis, do Rei de Papel ao Imperador. A evolução acontece automaticamente quando você atinge o total de Pontos de XP exigido pelo nível seguinte - de 300 XP no Rei de Ferro até 7.000.000 XP no Imperador." },
   { cat:"niveis", q:"O que muda a cada nível?",
     a:"Cada nível tem o seu próprio mini-game exclusivo. Além disso, novas vantagens vão sendo desbloqueadas conforme você sobe: Raspadinha Premiada, Benefício Clube do Ouro, eventos e promoções exclusivas, saque priorizado, cashbacks VIP, gerente dedicado. O cashback de Sportsbook também sobe a cada nível, de 1% no Rei de Ferro até 15% no Imperador. O comparativo acima mostra exatamente onde cada uma entra." },
   { cat:"premios", q:"O que são Pepitas e como consigo?",
@@ -1156,7 +1156,7 @@ const FAQ = [
   { cat:"premios", q:"Onde eu uso as Pepitas?",
     a:"Na Loja Jogo de Ouro, trocando por Freebets, giros de cassino, rodadas no Aviator e fichas de Cassino ao Vivo. Conforme você avança de nível, missões com premiações maiores em Pepitas vão sendo liberadas." },
   { cat:"premios", q:"Como funcionam as premiações do Leaderboard?",
-    a:"Existem três classificações independentes — diária, semanal e mensal — premiando do 1º ao 10º lugar. Os valores vão de 250 Pepitas até 20.000 Pepitas para o 1º lugar mensal, conforme os períodos de apuração vigentes." },
+    a:"Existem três classificações independentes (diária, semanal e mensal) premiando do 1º ao 10º lugar. Os valores vão de 250 Pepitas até 20.000 Pepitas para o 1º lugar mensal, conforme os períodos de apuração vigentes." },
   { cat:"geral", q:"Preciso me inscrever no Clube de Ouro?",
     a:"Não. O sistema contabiliza automaticamente as suas atividades elegíveis. A participação está sujeita à elegibilidade da conta, à validação das atividades e aos termos da campanha." },
   { cat:"geral", q:"As regras podem mudar?",
@@ -1222,7 +1222,7 @@ const FAQ = [
 })();
 
 /* ================================================================
-   HERO — navegação entre elos
+   HERO - navegação entre elos
    ================================================================ */
 (function eloBrowser(){
   const CURRENT = 1; // nível do usuário (1..10)
@@ -1346,12 +1346,12 @@ const FAQ = [
             const v = lv[b.key];
             return v > 0
               ? '<td><span class="m-val' + (lv.max ? ' is-top' : '') + '">' + v + '%</span></td>'
-              : '<td><span class="m-no">—</span></td>';
+              : '<td><span class="m-no">-</span></td>';
           }
           if(b.everyLevel) return '<td><span class="m-first"><i class="fa-solid fa-check"></i></span></td>';
           if(lv.n === b.at) return '<td><span class="m-first"><i class="fa-solid fa-check"></i></span></td>';
           if(lv.n > b.at)  return '<td><i class="fa-solid fa-check m-yes"></i></td>';
-          return '<td><span class="m-no">—</span></td>';
+          return '<td><span class="m-no">-</span></td>';
         }).join("") +
       '</tr>').join("")
   ).join("") + '</tbody>';

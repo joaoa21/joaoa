@@ -1,5 +1,5 @@
 // Native dialog provides focus containment and Escape-to-close behavior.
-const artwork = [...document.querySelectorAll('.gallery-item img, .card img, .widget img, .gamif-card img, .banner img')].filter(img=>!img.closest('a, button'));
+const artwork = [...document.querySelectorAll('.gallery-item img, .card img, .widget img, .gamif-card img, .banner img, .sm-peca img')].filter(img=>!img.closest('a, button'));
 const en=document.documentElement.lang.startsWith('en');
 if(artwork.length){
  const dialog=document.createElement('dialog'); dialog.className='art-viewer'; dialog.setAttribute('aria-label',en?'Artwork preview':'Visualização da peça');

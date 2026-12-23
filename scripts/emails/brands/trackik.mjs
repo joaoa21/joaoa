@@ -40,7 +40,7 @@ export const emails = [
       en: {
         subject: 'Your week on Trackik: yoursite.com',
         preheader: '1,284 visitors, 12% more than last week. See what drove the growth.',
-        kicker: 'Weekly summary · Oct 20–26', title: 'A week on the rise.',
+        kicker: 'Weekly summary · Oct 20 to 26', title: 'A week on the rise.',
         intro: '**yoursite.com** had its best week of the month. Saturday and Sunday brought most of the visits.',
         alt: 'Bar chart of visits during the week, with the last two days highest.',
         stats: [{ label: 'Visitors', value: '1,284', delta: '+12%' }, { label: 'Visits', value: '1,937', delta: '+8%' }, { label: 'Clicks', value: '4,560', delta: '+15%' }],

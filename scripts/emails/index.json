@@ -1,5 +1,11 @@
 [
   {
+    "brand": "allure",
+    "id": "drone",
+    "type": "launch",
+    "subject": "Fachada limpa, sem andaime na frente do prédio"
+  },
+  {
     "brand": "authik",
     "id": "confirmar-email",
     "type": "transactional",
@@ -12,22 +18,34 @@
     "subject": "A senha da sua conta no Trackik foi alterada"
   },
   {
-    "brand": "email-generator",
-    "id": "modelos",
-    "type": "launch",
-    "subject": "Oito modelos de email, um clique para trocar"
-  },
-  {
-    "brand": "email-generator",
-    "id": "avisos",
-    "type": "tip",
-    "subject": "Antes de enviar, o gerador confere o seu email"
+    "brand": "cestao",
+    "id": "hortifruti",
+    "type": "promo",
+    "subject": "Quinta e sexta do Hortifruti: melancia a R$ 1,59 o quilo"
   },
   {
     "brand": "flora-sophia",
     "id": "cbd-day",
     "type": "promo",
     "subject": "VIP early access: up to 50% off for National CBD Day"
+  },
+  {
+    "brand": "ide-sertao",
+    "id": "lancamento",
+    "type": "launch",
+    "subject": "Um hábito diário. Um propósito eterno."
+  },
+  {
+    "brand": "ide-sertao",
+    "id": "carrinho",
+    "type": "cart",
+    "subject": "Marina, seu café ainda está separado"
+  },
+  {
+    "brand": "ide-sertao",
+    "id": "pedido-enviado",
+    "type": "transactional",
+    "subject": "Seu café saiu de Recife"
   },
   {
     "brand": "kompres",
@@ -48,28 +66,22 @@
     "subject": "Tudo o que o Kompres faz com PDF"
   },
   {
-    "brand": "lume",
-    "id": "colecao",
+    "brand": "mansao-moendo",
+    "id": "ingressos",
     "type": "launch",
-    "subject": "Outono no Atelier Lume: a coleção Terra chegou"
+    "subject": "Bora subir a ladeira? Ingressos à venda"
   },
   {
-    "brand": "lume",
-    "id": "sale",
-    "type": "promo",
-    "subject": "Só para quem assina: 30% em toda a coleção de verão"
+    "brand": "mentor-money",
+    "id": "boas-vindas",
+    "type": "onboarding",
+    "subject": "Manda o primeiro gasto pro Mentor"
   },
   {
-    "brand": "mare",
-    "id": "carrinho",
-    "type": "cart",
-    "subject": "Seu café ficou esperando"
-  },
-  {
-    "brand": "mare",
-    "id": "pedido-enviado",
-    "type": "transactional",
-    "subject": "Seu pedido #4821 saiu para entrega"
+    "brand": "mentor-money",
+    "id": "resumo-semanal",
+    "type": "report",
+    "subject": "Sua semana em números: R$ 763,73"
   },
   {
     "brand": "ms-corretora",
@@ -81,7 +93,7 @@
     "brand": "ms-corretora",
     "id": "boas-vindas",
     "type": "welcome",
-    "subject": "Bem-vindo à MS Corretora"
+    "subject": "Agora você tem uma corretora do seu lado"
   },
   {
     "brand": "nimbus",
@@ -106,18 +118,6 @@
     "id": "extraction-shooters",
     "type": "content",
     "subject": "Quer jogar extraction shooter sem grupo? Comece por aqui"
-  },
-  {
-    "brand": "propostaria",
-    "id": "proposta-assinada",
-    "type": "transactional",
-    "subject": "Marina Alves assinou a proposta \"Reforma do apartamento 802\""
-  },
-  {
-    "brand": "propostaria",
-    "id": "primeira-proposta",
-    "type": "onboarding",
-    "subject": "Sua primeira proposta pode sair hoje"
   },
   {
     "brand": "trackik",

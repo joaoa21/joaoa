@@ -6,13 +6,103 @@ import SiteNav from '../../../components/SiteNav.astro';
 import Socials from '../../../components/Socials.astro';
 
 export const page = {
-  updated: "2026-11-18",
+  updated: "2026-12-23",
   title: "Social Media: Posts, Carrosséis e Stories | João Alberto",
   description: "Design para redes sociais: posts, carrosséis, stories e campanhas para varejo, saúde, serviços, eventos e shows.",
   ogType: "article",
   ogImage: "/assets/img/og-social-media.jpg",
   ogImageAlt: "Mural de posts de redes sociais criados por João Alberto",
 };
+
+const feed = (n) => `/assets/projetos/social-media/feed/${n}.webp`;
+
+/* Cada cliente é um caso: a peça que abre a campanha em tamanho grande e os desdobramentos em volta. */
+const cestao = [
+  ['43', 'Capa da campanha São João de Ofertas do Cestão, com bandeirinhas e balões', true],
+  ['16', 'Capa da campanha Quinta e Sexta do Hortifruti'],
+  ['23', 'Ofertas de maçã e banana da campanha do Hortifruti'],
+  ['02', 'Capa da campanha Segunda e Terça da Carne'],
+  ['09', 'Ofertas de peito bovino e linguiça da campanha da Carne'],
+  ['49', 'Ofertas de limpeza da campanha São João de Ofertas'],
+  ['53', 'Receita de brigadeiro de milho para o São João do Cestão'],
+  ['30', 'Capa da campanha Fim de Semana Baratíssimo'],
+  ['37', 'Ofertas de creme e cerveja do Fim de Semana Baratíssimo'],
+];
+const ofertas = [
+  ['34', 'Arte do Dia das Crianças do Cestão, com um menino de braços cruzados'],
+  ['cestao-01', 'Ofertas de carne paulista e charque dianteiro da campanha da Carne'],
+  ['cestao-02', 'Ofertas de mamão e uva da campanha do Hortifruti'],
+  ['cestao-03', 'Ofertas de feijão e cerveja da campanha São João de Ofertas'],
+  ['cestao-04', 'Ofertas de café e sandália do Fim de Semana Baratíssimo'],
+  ['41', 'Arte com a prateleira do Cestão: encontre tudo o que você precisa para sua receita favorita'],
+  ['cestao-05', 'Ofertas de bisteca e carne moída da campanha da Carne'],
+  ['cestao-06', 'Ofertas de tomate e abóbora da campanha do Hortifruti'],
+  ['cestao-07', 'Ofertas de amendoim e bebida da campanha São João de Ofertas'],
+  ['cestao-08', 'Ofertas de biscoito e creme de leite do Fim de Semana Baratíssimo'],
+  ['47', 'Arte de dica do Cestão: carne certa para cozinha é no Cestão'],
+  ['cestao-09', 'Ofertas de contrafilé e chambaril da campanha da Carne'],
+  ['cestao-10', 'Ofertas de macaxeira e batata-doce da campanha do Hortifruti'],
+  ['cestao-11', 'Ofertas de óleo e macarrão da campanha São João de Ofertas'],
+  ['cestao-12', 'Ofertas de flocão e leite condensado do Fim de Semana Baratíssimo'],
+  ['58', 'Arte São João Arretado no Cestão, com a prateleira de cafés enfeitada'],
+  ['cestao-13', 'Ofertas de presunto, peixe e frango da campanha da Carne'],
+  ['cestao-14', 'Ofertas de cará e goiaba da campanha do Hortifruti'],
+];
+const encartes = [
+  ['encarte-1', 'Encarte da campanha do Hortifruti, com a lista de frutas e verduras'],
+  ['encarte-2', 'Encarte da campanha da Carne, com cortes e preços'],
+  ['encarte-3', 'Encarte da campanha São João de Ofertas'],
+  ['encarte-4', 'Encarte da campanha Fim de Semana Baratíssimo'],
+];
+const verano = [
+  ['verano-01', 'Capa da programação do Réveillon Verano e do Sunset Carneiros: os sons que embalam'],
+  ['verano-02', 'Arte com as atrações do Abre Mar, em 30 de dezembro'],
+  ['verano-03', 'Arte com as atrações do Réveillon Verano, em 31 de dezembro'],
+  ['verano-13', 'Arte de atração confirmada no Sunset Carneiros: Lipe Lucena'],
+];
+const eventos = [
+  { nome: 'Encontro de Brotos', texto: 'Festa com cara de anos 70', pecas: [['48', 'Arte de primeiro lote da festa Encontro de Brotos, com retratos ilustrados'], ['25', 'Arte do dia da festa Encontro de Brotos: é hoje'], ['71', 'Arte do DJ Sidade na festa Encontro de Brotos']] },
+  { nome: 'Camarotes do Galo', texto: 'Majestic e Maluco Beleza, no Carnaval do Recife', pecas: [['67', 'Arte de virada de lote do Camarote Majestic'], ['22', 'Arte de início das vendas do Camarote Maluco Beleza'], ['79', 'Arte de virada de lote do Camarote Majestic, com músicos de máscara']] },
+  { nome: 'Tamandaré Sunset', texto: 'Festival de verão na praia', pecas: [['42', 'Arte com a marca do festival Tamandaré Sunset'], ['18', 'Arte com as atrações de cada dia do Tamandaré Sunset'], ['76', 'Arte com outras atrações do Tamandaré Sunset, em amarelo']] },
+  { nome: 'Mirante do Paço', texto: 'Shows de Alcione, Diogo Nogueira e José Augusto', pecas: [['08', 'Arte do show Alcione 50 anos no Mirante do Paço'], ['56', 'Arte do show de Diogo Nogueira no Mirante do Paço'], ['64', 'Arte do show de José Augusto e Rubens Mendes no Mirante do Paço, em Recife']] },
+];
+const OAB = '/projetos/oab/assets/';
+const oabFeed = [
+  ['arte-2', 'arte2', 'Peça institucional com candidato e mensagem principal da campanha'],
+  ['grande-dia', 'grande-dia', 'Peça O grande dia chegou, anunciando a inauguração do comitê e a apresentação da chapa'],
+  ['faltam-3', 'faltam3', 'Peça de contagem regressiva faltam três dias para a campanha'],
+  ['propostas', 'propostas', 'Peça de apresentação das seis novas propostas para a OAB Pernambuco'],
+  ['feed', 'FEED', 'Peça de divulgação da Mega Adesivação da campanha'],
+  ['convite', 'CONVITE', 'Convite digital para evento da campanha Renova OAB'],
+  ['feed-2', 'FEED2', 'Peça de contagem regressiva faltam dois dias para a campanha'],
+  ['pesquisa-1', 'PESQUISA1', 'Peça de divulgação do resultado de pesquisa eleitoral da OAB Pernambuco'],
+  ['debate-feed', 'DEBATE%20FEED', 'Peça de divulgação de debate ao vivo da campanha OAB Pernambuco'],
+  ['feed-3', 'FEED3', 'Peça para personalização da foto de perfil da campanha OAB Pernambuco'],
+  ['radio-jornal', 'radio-jornal', 'Peça de divulgação do debate na Rádio Jornal'],
+  ['e-hoje', 'e-hoje', 'Peça É hoje, Renova Já, convocando para o evento de 13 de novembro no comitê'],
+  ['recife-ordinario-feed', 'RECIFE%20ORDIN%C3%81RIO%20FEED', 'Peça de divulgação de entrevista ao Recife Ordinário'],
+];
+const oabRua = [
+  ['painel', 'Aplicação da identidade visual em estrutura de comunicação externa', 1184, 790, 6],
+  ['site', 'Mockup do website da campanha OAB Pernambuco em notebook', 1184, 790, 6],
+  ['folder', 'Folder impresso com propostas da campanha', 768, 960, 4],
+  ['panfleto', 'Panfleto da Caravana da Renovação da campanha', 768, 960, 4],
+  ['cracha', 'Crachá e cordão de identificação da equipe de campanha', 768, 960, 4],
+];
+const adesivos = [
+  'Adesivo circular Almir e Fernanda 200',
+  'Adesivo circular com mensagem Pronto, preparado e querendo',
+  'Adesivo circular com mensagem A renovação começa agora',
+  'Adesivo circular Bora com o Renova',
+  'Adesivo circular com mensagem A ordem é renovar',
+  'Variação de adesivo circular Bora com o Renova',
+];
+const servicos = [
+  { nome: 'Farmácia do Trabalhador', tipo: 'Saúde', texto: 'Dicas de saúde e ofertas, com o vermelho da rede e o coração da marca.', pecas: [['12', 'Post sobre dor de estômago da Farmácia do Trabalhador'], ['26', 'Post sobre cuidar dos sintomas da Farmácia do Trabalhador'], ['05', 'Post com dicas de compressa fria e quente da Farmácia do Trabalhador'], ['19', 'Post de oferta de Carmed da Farmácia do Trabalhador']] },
+  { nome: 'Center Prime', tipo: 'Proteção veicular', texto: 'Benefícios explicados em uma frase, com o carro sempre em cena.', pecas: [['60', 'Post de rastreamento para carros da Center Prime'], ['44', 'Post sobre problema na estrada da Center Prime'], ['50', 'Post de proteção por um preço baixo da Center Prime'], ['21', 'Post de benefícios do plano completo da Center Prime']] },
+  { nome: 'Sun Brasil', tipo: 'Energia solar', texto: 'Conteúdo que ensina e um convite para pedir o orçamento.', pecas: [['10', 'Post da Semana Mundial do Meio Ambiente da Sun Brasil'], ['03', 'Post sobre conta de energia da Sun Brasil'], ['38', 'Post do Dia Mundial da Energia da Sun Brasil'], ['17', 'Post de orçamento personalizado da Sun Brasil']] },
+  { nome: 'ControlBar', tipo: 'Sistema para bares', texto: 'Carrossel que segura a leitura com uma provocação e fecha no contato.', pecas: [['13', 'Post de abertura do carrossel: se você ignorar esse post, o bar do seu evento nunca vai bater'], ['20', 'Post do ControlBar sobre vendas e estoque em tempo real'], ['06', 'Post do ControlBar com pedido de orçamento'], ['27', 'Post de contato do ControlBar']] },
+];
 ---
 <Base {...page}>
 <Fragment slot="boot">
@@ -54,16 +144,56 @@ export const page = {
 <a class="skip-link" href="#conteudo">Ir para o conteúdo</a><Hud /><SiteNav current="projetos" /><main class="case-shell site-case sm-case" id="conteudo">
 <section class="site-intro case-container sm-intro">
 <a class="case-back-link mono" href="/projetos/"><i aria-hidden="true" class="fa-solid fa-arrow-left"></i> Voltar para projetos</a>
-<p class="case-kicker mono"><span class="case-rule"></span>PROJETOS / REDES SOCIAIS</p><h1 class="site-case-title case-reveal">Social Media<span class="dot">.</span></h1><p class="site-lead case-reveal">Posts, carrosséis e stories para eventos, shows e marcas de varejo, saúde e serviços.</p>
+<h1 class="site-case-title case-reveal">Social Media<span class="dot">.</span></h1><p class="site-lead case-reveal">Posts, carrosséis e stories para varejo, eventos, campanhas, saúde e serviços. Cada cliente com a sua linguagem.</p>
+<nav class="sm-indice" aria-label="Clientes desta página"><a href="#cestao">O Cestão</a><a href="#eventos">Shows e festas</a><a href="#oab">OAB/PE 2024</a><a href="#servicos">Saúde e serviços</a><a href="#stories">Stories</a></nav>
 </section>
-<section class="sm-feed" aria-labelledby="titulo-feed">
-<div class="case-container"><div class="sm-head"><h2 id="titulo-feed">Feed<span class="dot">.</span></h2>
-<div class="sm-arrows"><button type="button" class="sm-arrow" data-feed-prev aria-label="Voltar o feed"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 15l-6-6-6 6"/></svg></button><button type="button" class="sm-arrow" data-feed-next aria-label="Avançar o feed"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div></div></div>
-<div class="sm-wall"><ul class="sm-feed-col"><li class="sm-feed-item"><img src="/assets/projetos/social-media/feed/01.webp" alt="" width="600" height="750" decoding="async"></li><li class="sm-feed-item"><img src="/assets/projetos/social-media/feed/06.webp" alt="" width="600" height="600" decoding="async"></li><li class="sm-feed-item"><img src="/assets/projetos/social-media/feed/16.webp" alt="" width="600" height="750" decoding="async"></li><li class="sm-feed-item"><img src="/assets/projetos/social-media/feed/21.webp" alt="" width="600" height="598" decoding="async"></li><li class="sm-feed-item"><img src="/assets/projetos/social-media/feed/26.webp" alt="" width="600" height="600" decoding="async"></li><li class="sm-feed-item"><img src="/assets/projetos/social-media/feed/31.webp" alt="" width="600" height="752" decoding="async"></li><li class="sm-feed-item"><img src="/assets/projetos/social-media/feed/36.webp" alt="" width="600" height="750" decoding="async"></li><li class="sm-feed-item"><img src="/assets/projetos/social-media/feed/41.webp" alt="" width="600" height="750" decoding="async"></li><li class="sm-feed-item"><img src="/assets/projetos/social-media/feed/46.webp" alt="" width="600" height="685" decoding="async"></li><li class="sm-feed-item"><img src="/assets/projetos/social-media/feed/51.webp" alt="" width="600" height="750" decoding="async"></li><li class="sm-feed-item"><img src="/assets/projetos/social-media/feed/56.webp" alt="" width="600" height="750" decoding="async"></li><li class="sm-feed-item"><img src="/assets/projetos/social-media/feed/61.webp" alt="" width="600" height="750" decoding="async"></li><li class="sm-feed-item"><img src="/assets/projetos/social-media/feed/66.webp" alt="" width="600" height="750" decoding="async"></li></ul><ul class="sm-feed-col"><li class="sm-feed-item"><img src="/assets/projetos/social-media/feed/02.webp" alt="" width="600" height="750" decoding="async"></li><li class="sm-feed-item"><img src="/assets/projetos/social-media/feed/07.webp" alt="" width="600" height="598" decoding="async"></li><li class="sm-feed-item"><img src="/assets/projetos/social-media/feed/12.webp" alt="" width="600" height="600" decoding="async"></li><li class="sm-feed-item"><img src="/assets/projetos/social-media/feed/17.webp" alt="" width="600" height="561" decoding="async"></li><li class="sm-feed-item"><img src="/assets/projetos/social-media/feed/22.webp" alt="" width="600" height="750" decoding="async"></li><li class="sm-feed-item"><img src="/assets/projetos/social-media/feed/27.webp" alt="" width="600" height="600" decoding="async"></li><li class="sm-feed-item"><img src="/assets/projetos/social-media/feed/32.webp" alt="" width="600" height="750" decoding="async"></li><li class="sm-feed-item"><img src="/assets/projetos/social-media/feed/37.webp" alt="" width="600" height="750" decoding="async"></li><li class="sm-feed-item"><img src="/assets/projetos/social-media/feed/42.webp" alt="" width="600" height="750" decoding="async"></li><li class="sm-feed-item"><img src="/assets/projetos/social-media/feed/47.webp" alt="" width="600" height="749" decoding="async"></li><li class="sm-feed-item"><img src="/assets/projetos/social-media/feed/52.webp" alt="" width="600" height="674" decoding="async"></li><li class="sm-feed-item"><img src="/assets/projetos/social-media/feed/57.webp" alt="" width="600" height="677" decoding="async"></li><li class="sm-feed-item"><img src="/assets/projetos/social-media/feed/62.webp" alt="" width="600" height="600" decoding="async"></li><li class="sm-feed-item"><img src="/assets/projetos/social-media/feed/67.webp" alt="" width="600" height="750" decoding="async"></li></ul><ul class="sm-feed-col"><li class="sm-feed-item"><img src="/assets/projetos/social-media/feed/03.webp" alt="" width="600" height="596" decoding="async"></li><li class="sm-feed-item"><img src="/assets/projetos/social-media/feed/08.webp" alt="" width="600" height="750" decoding="async"></li><li class="sm-feed-item"><img src="/assets/projetos/social-media/feed/13.webp" alt="" width="600" height="600" decoding="async"></li><li class="sm-feed-item"><img src="/assets/projetos/social-media/feed/18.webp" alt="" width="600" height="750" decoding="async"></li><li class="sm-feed-item"><img src="/assets/projetos/social-media/feed/23.webp" alt="" width="600" height="750" decoding="async"></li><li class="sm-feed-item"><img src="/assets/projetos/social-media/feed/28.webp" alt="" width="600" height="746" decoding="async"></li><li class="sm-feed-item"><img src="/assets/projetos/social-media/feed/33.webp" alt="" width="600" height="600" decoding="async"></li><li class="sm-feed-item"><img src="/assets/projetos/social-media/feed/38.webp" alt="" width="600" height="608" decoding="async"></li><li class="sm-feed-item"><img src="/assets/projetos/social-media/feed/43.webp" alt="" width="600" height="750" decoding="async"></li><li class="sm-feed-item"><img src="/assets/projetos/social-media/feed/48.webp" alt="" width="600" height="750" decoding="async"></li><li class="sm-feed-item"><img src="/assets/projetos/social-media/feed/53.webp" alt="" width="600" height="749" decoding="async"></li><li class="sm-feed-item"><img src="/assets/projetos/social-media/feed/58.webp" alt="" width="600" height="750" decoding="async"></li><li class="sm-feed-item"><img src="/assets/projetos/social-media/feed/63.webp" alt="" width="600" height="750" decoding="async"></li><li class="sm-feed-item"><img src="/assets/projetos/social-media/feed/68.webp" alt="" width="600" height="750" decoding="async"></li></ul><ul class="sm-feed-col"><li class="sm-feed-item"><img src="/assets/projetos/social-media/feed/04.webp" alt="" width="600" height="750" decoding="async"></li><li class="sm-feed-item"><img src="/assets/projetos/social-media/feed/09.webp" alt="" width="600" height="750" decoding="async"></li><li class="sm-feed-item"><img src="/assets/projetos/social-media/feed/14.webp" alt="" width="600" height="748" decoding="async"></li><li class="sm-feed-item"><img src="/assets/projetos/social-media/feed/19.webp" alt="" width="600" height="600" decoding="async"></li><li class="sm-feed-item"><img src="/assets/projetos/social-media/feed/24.webp" alt="" width="600" height="749" decoding="async"></li><li class="sm-feed-item"><img src="/assets/projetos/social-media/feed/29.webp" alt="" width="600" height="750" decoding="async"></li><li class="sm-feed-item"><img src="/assets/projetos/social-media/feed/34.webp" alt="" width="600" height="750" decoding="async"></li><li class="sm-feed-item"><img src="/assets/projetos/social-media/feed/39.webp" alt="" width="600" height="750" decoding="async"></li><li class="sm-feed-item"><img src="/assets/projetos/social-media/feed/44.webp" alt="" width="600" height="600" decoding="async"></li><li class="sm-feed-item"><img src="/assets/projetos/social-media/feed/49.webp" alt="" width="600" height="750" decoding="async"></li><li class="sm-feed-item"><img src="/assets/projetos/social-media/feed/54.webp" alt="" width="600" height="750" decoding="async"></li><li class="sm-feed-item"><img src="/assets/projetos/social-media/feed/59.webp" alt="" width="600" height="750" decoding="async"></li><li class="sm-feed-item"><img src="/assets/projetos/social-media/feed/64.webp" alt="" width="600" height="750" decoding="async"></li><li class="sm-feed-item"><img src="/assets/projetos/social-media/feed/69.webp" alt="" width="600" height="750" decoding="async"></li></ul><ul class="sm-feed-col"><li class="sm-feed-item"><img src="/assets/projetos/social-media/feed/05.webp" alt="" width="600" height="600" decoding="async"></li><li class="sm-feed-item"><img src="/assets/projetos/social-media/feed/10.webp" alt="" width="600" height="602" decoding="async"></li><li class="sm-feed-item"><img src="/assets/projetos/social-media/feed/15.webp" alt="" width="600" height="750" decoding="async"></li><li class="sm-feed-item"><img src="/assets/projetos/social-media/feed/20.webp" alt="" width="600" height="600" decoding="async"></li><li class="sm-feed-item"><img src="/assets/projetos/social-media/feed/25.webp" alt="" width="600" height="750" decoding="async"></li><li class="sm-feed-item"><img src="/assets/projetos/social-media/feed/30.webp" alt="" width="600" height="750" decoding="async"></li><li class="sm-feed-item"><img src="/assets/projetos/social-media/feed/35.webp" alt="" width="600" height="641" decoding="async"></li><li class="sm-feed-item"><img src="/assets/projetos/social-media/feed/40.webp" alt="" width="600" height="637" decoding="async"></li><li class="sm-feed-item"><img src="/assets/projetos/social-media/feed/45.webp" alt="" width="600" height="750" decoding="async"></li><li class="sm-feed-item"><img src="/assets/projetos/social-media/feed/50.webp" alt="" width="600" height="600" decoding="async"></li><li class="sm-feed-item"><img src="/assets/projetos/social-media/feed/55.webp" alt="" width="600" height="600" decoding="async"></li><li class="sm-feed-item"><img src="/assets/projetos/social-media/feed/60.webp" alt="" width="600" height="600" decoding="async"></li><li class="sm-feed-item"><img src="/assets/projetos/social-media/feed/65.webp" alt="" width="600" height="750" decoding="async"></li></ul></div>
+
+<section class="sm-caso sm-segue case-container" id="cestao" aria-labelledby="titulo-cestao">
+<div class="sm-topo"><h2 id="titulo-cestao">O Cestão<span class="dot">.</span></h2><div><p>Supermercado com oferta nova toda semana. Cada dia ganhou uma campanha com título próprio: a capa anuncia e as peças de preço seguem a mesma cena.</p><a class="sm-link" href="/projetos/identidade-visual/supermercado-cestao/">Ver a identidade visual do Cestão</a></div></div>
+<div class="sm-mosaico">{cestao.map(([n, alt, grande]) => <figure class:list={['sm-peca', { 'sm-grande': grande }]}><img alt={alt} decoding="async" height="750" loading={grande ? 'eager' : 'lazy'} src={feed(n)} width="600"/></figure>)}</div>
+<div class="sm-sub sm-sub-ofertas"><h3>Ofertas da semana e datas</h3><div class="sm-arrows"><button type="button" class="sm-arrow" data-ofertas-prev aria-label="Anteriores"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><button type="button" class="sm-arrow" data-ofertas-pausa aria-pressed="false" aria-label="Pausar"><svg class="ic-pausa" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg><svg class="ic-play" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button><button type="button" class="sm-arrow" data-ofertas-next aria-label="Próximos"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button></div></div>
 </section>
-<section class="sm-stories" aria-labelledby="titulo-stories">
+<div class="sm-window sm-ofertas"><ul class="sm-faixa" data-trilho="ofertas" aria-label="Ofertas da semana e datas">{ofertas.map(([n, alt]) => <li class="sm-peca"><img alt={alt} decoding="async" height="750" loading="lazy" src={feed(n)} width="600"/></li>)}</ul></div>
+<section class="sm-caso case-container" aria-labelledby="titulo-encartes">
+<div class="sm-sub"><h3 id="titulo-encartes">Encartes completos</h3></div>
+<div class="sm-encartes">{encartes.map(([n, alt]) => <figure class="sm-peca"><img alt={alt} decoding="async" height="1200" loading="lazy" src={feed(n)} width="800"/></figure>)}</div>
+</section>
+
+<section class="sm-caso case-container" id="eventos" aria-labelledby="titulo-eventos">
+<div class="sm-topo"><h2 id="titulo-eventos">Shows e festas<span class="dot">.</span></h2><div><p>Do primeiro lote ao “é hoje”: festas, festivais, shows e camarotes de Recife e do litoral de Pernambuco, cada um com o seu clima.</p><a class="sm-link" href="/artes-para-shows-e-festas/">Ver todas as artes de eventos</a></div></div>
+<div class="sm-sub"><h3>Réveillon Verano e Sunset Carneiros</h3></div>
+<div class="sm-encartes sm-verano">{verano.map(([n, alt]) => <figure class="sm-peca"><img alt={alt} decoding="async" height="800" loading="lazy" src={`/assets/projetos/eventos/${n}.webp`} width="600"/></figure>)}</div>
+<div class="sm-colunas">{eventos.map((e) => <article><h3>{e.nome}</h3><p>{e.texto}</p>{e.pecas.map(([n, alt]) => <figure class="sm-peca"><img alt={alt} decoding="async" height="750" loading="lazy" src={feed(n)} width="600"/></figure>)}</article>)}</div>
+</section>
+
+<section class="sm-caso sm-oab" id="oab" aria-labelledby="titulo-oab">
+<div class="case-container">
+<figure class="sm-peca sm-mural"><img alt="Aplicações da campanha OAB Pernambuco 2024 em peças de comunicação" decoding="async" height="1600" loading="lazy" src={`${OAB}mural.webp`} width="2400"/></figure>
+<div class="sm-topo"><h2 id="titulo-oab">Campanha OAB/PE 2024<span class="dot">.</span></h2><div><p>Identidade visual e comunicação de uma campanha à presidência da OAB Pernambuco. Criei a linguagem e a levei para redes sociais, WhatsApp, email, site, impressos, rua e comitê.</p>
+<dl class="sm-dados"><div><dt>Atuação</dt><dd>Direção de arte e design</dd></div><div><dt>Escopo</dt><dd>Identidade, digital, impresso e web</dd></div><div><dt>Ano</dt><dd>2024</dd></div></dl></div></div>
+<div class="sm-sub"><h3>Peças para redes e mobilização</h3><div class="sm-arrows"><button type="button" class="sm-arrow" data-faixa-prev aria-label="Anteriores"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><button type="button" class="sm-arrow" data-faixa-pausa aria-pressed="false" aria-label="Pausar"><svg class="ic-pausa" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg><svg class="ic-play" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button><button type="button" class="sm-arrow" data-faixa-next aria-label="Próximos"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button></div></div>
+</div>
+<div class="sm-window"><ul class="sm-faixa" data-trilho="faixa" aria-label="Peças para redes e mobilização">{oabFeed.map(([t, f, alt]) => <li class="sm-peca"><img alt={alt} data-full={`${OAB}${f}.webp`} decoding="async" height="900" loading="lazy" src={`${OAB}thumbs/${t}.webp`} width="720"/></li>)}</ul></div>
+<div class="case-container">
+<div class="sm-tiras">
+<figure class="sm-peca"><img alt="Composição horizontal de propostas e compromissos da campanha" data-full={`${OAB}GRID%20PERFIL.webp`} decoding="async" height="480" loading="lazy" src={`${OAB}thumbs/grid-perfil.webp`} width="1440"/></figure>
+<figure class="sm-peca"><img alt="Sequência horizontal de peças cadastrais da campanha" data-full={`${OAB}cadastral.webp`} decoding="async" height="450" loading="lazy" src={`${OAB}thumbs/cadastral.webp`} width="1440"/></figure>
+<figure class="sm-peca"><img alt="Faixa digital de agradecimento pela marca de vinte mil apoiadores" data-full={`${OAB}POST%2020K.webp`} decoding="async" height="450" loading="lazy" src={`${OAB}thumbs/post-20k.webp`} width="1440"/></figure>
+</div>
+<div class="sm-sub"><h3>Rua, impressos e site</h3></div>
+<div class="sm-rua">{oabRua.map(([f, alt, w, h, c]) => <figure class={`sm-peca sm-c${c}`}><img alt={alt} decoding="async" height={h} loading="lazy" src={`${OAB}rua-${f}.webp`} width={w}/></figure>)}</div>
+<div class="sm-adesivos">{adesivos.map((alt, i) => <figure class="sm-peca"><img alt={alt} data-full={`${OAB}PRAGUINHA${i + 1}.webp`} decoding="async" height="720" loading="lazy" src={`${OAB}thumbs/praguinha-${i + 1}.webp`} width="720"/></figure>)}</div>
+</div>
+</section>
+
+<section class="sm-caso case-container" id="servicos" aria-labelledby="titulo-servicos">
+<div class="sm-topo"><h2 id="titulo-servicos">Saúde e serviços<span class="dot">.</span></h2><div><p>Conteúdo do dia a dia para marcas que precisam explicar o que fazem em poucos segundos.</p></div></div>
+<div class="sm-pares">{servicos.map((c) => <article><div class="sm-quadra">{c.pecas.map(([n, alt]) => <figure class="sm-peca"><img alt={alt} decoding="async" height="600" loading="lazy" src={feed(n)} width="600"/></figure>)}</div><h3>{c.nome}</h3><span class="sm-tipo">{c.tipo}</span><p>{c.texto}</p></article>)}</div>
+</section>
+
+<section class="sm-stories" id="stories" aria-labelledby="titulo-stories">
 <div class="case-container"><div class="sm-head"><h2 id="titulo-stories">Stories<span class="dot">.</span></h2>
-<div class="sm-arrows"><button type="button" class="sm-arrow" data-sm-prev aria-label="Anteriores"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><button type="button" class="sm-arrow" data-sm-next aria-label="Próximos"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button></div></div></div>
+<div class="sm-arrows"><button type="button" class="sm-arrow" data-sm-prev aria-label="Anteriores"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><button type="button" class="sm-arrow" data-sm-pausa aria-pressed="false" aria-label="Pausar"><svg class="ic-pausa" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg><svg class="ic-play" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button><button type="button" class="sm-arrow" data-sm-next aria-label="Próximos"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button></div></div></div>
 <div class="sm-window"><ol class="sm-rail" aria-label="Peças por marca e evento">
 <li class="sm-story"><div class="sm-story-card" data-stories='["/assets/projetos/social-media/st/brotos-01.webp", "/assets/projetos/social-media/st/brotos-02.webp", "/assets/projetos/social-media/st/brotos-03.webp", "/assets/projetos/social-media/st/brotos-04.webp", "/assets/projetos/social-media/st/brotos-05.webp"]' role="img" aria-label="Peças de Encontro de Brotos">
 <img src="/assets/projetos/social-media/st/brotos-01.webp" alt="" width="720" height="1280" loading="lazy" decoding="async"><span class="sm-story-bars" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></span>
@@ -115,10 +245,10 @@ export const page = {
 <span class="sm-story-meta"><span class="sm-story-avatar" aria-hidden="true">OC</span><span class="sm-story-name">Supermercado O Cestão</span></span></div></li>
 </ol></div>
 </section>
-<p class="hub-related">Vai divulgar um show ou uma festa? <a href="/artes-para-shows-e-festas/">Veja as artes para shows e festas</a></p>
+
 <section class="case-cta"><h2 class="case-reveal">Vamos alinhar as suas redes<span class="dot">?</span></h2><a class="btn-sweep case-reveal" href="/#contato"><span>Fale comigo</span><span aria-hidden="true" class="sweep-ic"><i class="fa-solid fa-arrow-right"></i></span></a>
 <Socials />
 </section>
-</main><SiteFooter /><script is:inline src="https://cdn.jsdelivr.net/npm/lenis@1.3.13/dist/lenis.min.js"></script><script is:inline src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script><script is:inline src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script><script is:inline src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js"></script><script is:inline src="/assets/js/hub.js" type="module"></script><script is:inline src="/assets/js/case.js" type="module"></script><script is:inline src="/assets/js/lang-menu.js" defer></script>
+</main><SiteFooter /><script is:inline src="https://cdn.jsdelivr.net/npm/lenis@1.3.13/dist/lenis.min.js"></script><script is:inline src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script><script is:inline src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script><script is:inline src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js"></script><script is:inline src="/assets/js/hub.js" type="module"></script><script is:inline src="/assets/js/case.js" type="module"></script><script is:inline src="/assets/js/gallery.js" defer></script><script is:inline src="/assets/js/lang-menu.js" defer></script>
 <script is:inline src="/assets/js/social.js" defer></script>
 </Base>

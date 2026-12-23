@@ -36,6 +36,8 @@ const LANG_JS = '<script src="/assets/js/lang-menu.js" defer></script>';
 function removeSwitch(html) {
   return html
     .replace(/<!--lang-->[\s\S]*?<!--\/lang-->/, '<!--LANG-SWITCH-->')
+    // o Astro tira os comentários do HTML: sem os marcadores, vale o próprio seletor
+    .replace(/<details class="lang-menu lang-switch">[\s\S]*?<\/details>/, '<!--LANG-SWITCH-->')
     // formatos antigos (link simples com a bandeira do outro idioma)
     .replace(/<li class="nav-lang">[\s\S]*?<\/li>/, '<!--LANG-SWITCH-->')
     .replace(/<a class="toolbar-lang"[\s\S]*?<\/a>\n?/, '<!--LANG-SWITCH-->')
@@ -65,7 +67,7 @@ function addSwitch(html, current, ptUrl, enUrl) {
 }
 
 /* Nomes dos breadcrumbs (BreadcrumbList) nos dados estruturados. */
-const CRUMBS = { 'Início': 'Home', 'Projetos': 'Projects', 'Sites': 'Websites', 'Campanha OAB/PE': 'OAB/PE Campaign' };
+const CRUMBS = { 'Início': 'Home', 'Projetos': 'Projects', 'Sites': 'Websites', 'Artes para shows e festas': 'Artwork for shows and parties' };
 
 /* Dados estruturados: endereços da própria página e idioma. */
 function jsonLd(html, dict) {
@@ -88,6 +90,16 @@ export function toEnglish(pt, cfg, assets) {
   // imagens de compartilhamento em inglês, quando existem (og-nome-en.jpg)
   en = en.replace(/\/assets\/img\/(og-[a-z0-9-]+?)\.jpg/g, (m, n) => (!n.endsWith('-en') && fs.existsSync(path.join(assets, 'assets/img', n + '-en.jpg')) ? '/assets/img/' + n + '-en.jpg' : m));
   // mensagem pronta do WhatsApp
+  en = en.replace(/\?text=(Oi%20Jo%C3%A3o(?:!|%21)%20Vi[^"]+)/g, (tudo, texto) => {
+    const pt = decodeURIComponent(texto);
+    const caso = pt.match(/Vi o case (.+) no site e quero falar sobre (.+)\./);
+    const msg = caso ? `I saw the ${caso[1]} case on your website and want to talk about ${caso[2] === 'a minha marca' ? 'my brand' : 'my website'}.`
+      : /suas marcas/.test(pt) ? 'I saw your brand work and want to create mine.'
+      : /seus sites/.test(pt) ? 'I saw your websites and want one for my business.'
+      : /seus projetos/.test(pt) ? 'I saw your projects and want to talk about mine.'
+      : 'I saw your website and want to talk about a project.';
+    return `?text=${encodeURIComponent('Hi João! ' + msg)}`;
+  });
   en = en.split('?text=Oi%20Jo%C3%A3o!').join('?text=Hi%20Jo%C3%A3o!');
   en = removeSwitch(en);
   en = absolutize(en, cfg.ptUrl);

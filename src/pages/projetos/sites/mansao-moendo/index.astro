@@ -1,0 +1,80 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import Hud from '../../../../components/Hud.astro';
+import SiteFooter from '../../../../components/SiteFooter.astro';
+import SiteNav from '../../../../components/SiteNav.astro';
+import Zap from '../../../../components/Zap.astro';
+import Socials from '../../../../components/Socials.astro';
+
+export const page = {
+  updated: "2026-12-23",
+  title: "Mansão Moendo na Ladeira | Sites | João Alberto",
+  description: "Site do day use Mansão Moendo na Ladeira, no Carnaval de Olinda: programação, open bar, espaço e ingressos numa página animada pela rolagem, do design ao código.",
+  ogType: "article",
+  ogImage: "/assets/projetos/sites/mansao-moendo/og.jpg",
+  ogImageAlt: "Site da Mansão Moendo na Ladeira num notebook",
+};
+---
+<Base {...page}>
+<Fragment slot="boot">
+<script is:inline>(()=>{const root=document.documentElement;root.classList.add("js");if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)root.classList.add("reduce-motion");const releaseMotion=()=>root.classList.add("motion-fallback");window.__hubMotionFallback=window.setTimeout(releaseMotion,2200);window.__caseMotionFallback=window.setTimeout(releaseMotion,2200);})();</script>
+</Fragment>
+<Fragment slot="head">
+<link href="/assets/css/icons.css" rel="stylesheet"/>
+<link href="/assets/css/hub.css" rel="stylesheet"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700&family=Inter:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link href="/assets/css/case.css" rel="stylesheet"/>
+<link href="/assets/css/portfolio.css" rel="stylesheet"/>
+<link href="/assets/css/sites.css" rel="stylesheet"/>
+<link href="/assets/css/case-video.css" rel="stylesheet"/>
+<link href="/assets/css/case-vitrine.css" rel="stylesheet"/>
+<link rel="stylesheet" href="/assets/css/contact-socials.css"/>
+<link href="/assets/css/nav-projects.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<noscript><link href="/assets/css/nav-projects.css" rel="stylesheet"/></noscript>
+<link href="/assets/css/lang-menu.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<noscript><link href="/assets/css/lang-menu.css" rel="stylesheet"/></noscript>
+<script is:inline type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": "Site Mansão Moendo na Ladeira",
+  "mainEntityOfPage": "https://joaoa.com.br/projetos/sites/mansao-moendo/",
+  "image": "https://joaoa.com.br/assets/projetos/sites/mansao-moendo/og.jpg",
+  "description": "Site do day use Mansão Moendo na Ladeira, no Carnaval de Olinda: programação, open bar, espaço e ingressos numa página animada pela rolagem, do design ao código.",
+  "genre": "Site",
+  "creator": {
+    "@id": "https://joaoa.com.br/#person"
+  },
+  "inLanguage": "pt-BR"
+}
+</script>
+<script is:inline type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Início", "item": "https://joaoa.com.br/"}, {"@type": "ListItem", "position": 2, "name": "Projetos", "item": "https://joaoa.com.br/projetos/"}, {"@type": "ListItem", "position": 3, "name": "Sites", "item": "https://joaoa.com.br/projetos/sites/"}, {"@type": "ListItem", "position": 4, "name": "Mansão Moendo na Ladeira", "item": "https://joaoa.com.br/projetos/sites/mansao-moendo/"}]}</script>
+</Fragment>
+<a class="skip-link" href="#conteudo">Ir para o conteúdo</a><Hud /><SiteNav current="projetos" /><main class="case-shell site-case site-case--mansao" id="conteudo">
+<section class="cx-abre cx-abre--gigante cx-mansao">
+<div class="cx-abre-txt case-container"><a class="case-back-link mono" href="/projetos/sites/"><i aria-hidden="true" class="fa-solid fa-arrow-left"></i> Voltar para sites</a><p class="case-kicker mono"><span class="case-rule"></span>SITES / EVENTO</p><h1 class="site-case-title case-reveal">Mansão Moendo<br>na Ladeira<span class="dot">.</span></h1><p class="site-lead case-reveal">O Carnaval de Olinda, da programação ao ingresso.</p></div><div class="cx-abre-m"><figure class="cx-m cx-video"><img src="/assets/home/cena-mansao-moendo-1440.webp" srcset="/assets/home/cena-mansao-moendo-1024.webp 1024w, /assets/home/cena-mansao-moendo-1440.webp 1440w, /assets/home/cena-mansao-moendo-1920.webp 1920w" sizes="100vw" alt="Site da Mansão Moendo na Ladeira num notebook" width="1920" height="1200" fetchpriority="high" decoding="async"><video class="pcard-video" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1" src="/assets/home/cena-mansao-moendo.mp4"></video></figure></div>
+</section>
+<section class="cx-intro case-container case-reveal"><div class="cx-intro-p"><p>A Mansão Moendo na Ladeira, by DeLux, é um day use com open bar no Carnaval de Olinda, de 6 a 9 de fevereiro de 2027. O site leva a pessoa da programação até o ingresso, com o estandarte, o papangu e o caboclo entrando em cena pela rolagem.</p><p>Para divulgar um evento, veja também as <a href="/artes-para-shows-e-festas/">artes para shows e festas</a>.</p></div><div class="cx-intro-d"><a class="btn-sweep" href="https://zigaweb.com/exemplos/mansao-moendo/" target="_blank" rel="noopener"><span>Ver a demonstração</span><span aria-hidden="true" class="sweep-ic"><i class="fa-solid fa-arrow-right"></i></span></a></div></section>
+<section class="cv-scenes case-container" aria-label="Cenas do site da Mansão Moendo no computador e no celular">
+<article class="cv-row">
+<div class="cv-text case-reveal"><span class="mono">01 / 03</span><h3>O evento na primeira tela</h3><p>Data, horário, endereço, o que está incluso e a contagem regressiva aparecem antes de rolar. Logo abaixo, as atrações de cada um dos quatro dias.</p></div>
+<figure class="cv-media case-reveal" data-cv aria-label="O evento na primeira tela: vídeo da cena no computador e no celular"><div class="cv-browser"><div class="cv-bar" aria-hidden="true"><i></i><i></i><i></i><span>Mansão Moendo na Ladeira</span></div><video src="/assets/projetos/sites/mansao-moendo/d-1.mp4" poster="/assets/projetos/sites/mansao-moendo/d-1.webp" width="1440" height="900" muted playsinline loop preload="none" aria-hidden="true"></video></div><div class="cv-phone"><video src="/assets/projetos/sites/mansao-moendo/m-1.mp4" poster="/assets/projetos/sites/mansao-moendo/m-1.webp" width="540" height="1168" muted playsinline loop preload="none" aria-hidden="true"></video></div></figure>
+</article>
+<article class="cv-row">
+<div class="cv-text case-reveal"><span class="mono">02 / 03</span><h3>O cardápio se empilha</h3><p>Cada item do open bar é um cartão. Ao rolar, um sobe por cima do outro, e a lista inteira cabe numa tela.</p></div>
+<figure class="cv-media case-reveal" data-cv aria-label="O cardápio se empilha: vídeo da cena no computador e no celular"><div class="cv-browser"><div class="cv-bar" aria-hidden="true"><i></i><i></i><i></i><span>Mansão Moendo na Ladeira</span></div><video src="/assets/projetos/sites/mansao-moendo/d-2.mp4" poster="/assets/projetos/sites/mansao-moendo/d-2.webp" width="1440" height="900" muted playsinline loop preload="none" aria-hidden="true"></video></div><div class="cv-phone"><video src="/assets/projetos/sites/mansao-moendo/m-2.mp4" poster="/assets/projetos/sites/mansao-moendo/m-2.webp" width="540" height="1168" muted playsinline loop preload="none" aria-hidden="true"></video></div></figure>
+</article>
+<article class="cv-row">
+<div class="cv-text case-reveal"><span class="mono">03 / 03</span><h3>Do espaço ao ingresso</h3><p>A varanda e os ambientes da casa vêm primeiro. Em seguida, os três ingressos lado a lado, para comparar e comprar.</p></div>
+<figure class="cv-media case-reveal" data-cv aria-label="Do espaço ao ingresso: vídeo da cena no computador"><div class="cv-browser"><div class="cv-bar" aria-hidden="true"><i></i><i></i><i></i><span>Mansão Moendo na Ladeira</span></div><video src="/assets/projetos/sites/mansao-moendo/d-3.mp4" poster="/assets/projetos/sites/mansao-moendo/d-3.webp" width="1440" height="900" muted playsinline loop preload="none" aria-hidden="true"></video></div></figure>
+</article>
+</section>
+<section class="site-next case-container case-reveal"><div><p class="mono">CONTINUE EXPLORANDO</p><h2>Outro site, outra ideia.</h2></div><a class="site-next-link" href="/projetos/sites/allure/"><img src="/assets/projetos/sites/allure/cover.webp" alt="" width="1200" height="750" loading="lazy"/><span>Allure</span><i aria-hidden="true" class="fa-solid fa-arrow-right"></i></a></section>
+<section aria-label="Navegação para a página anterior" class="case-back-section case-reveal"><a class="btn-sweep btn-sweep-back" href="/projetos/sites/"><span>Voltar aos sites</span><span aria-hidden="true" class="sweep-ic"><i class="fa-solid fa-arrow-left"></i></span></a></section><section class="case-cta"><h2 class="case-reveal">Vamos criar seu próximo site<span class="dot">?</span></h2><a class="btn-sweep case-reveal" href="https://wa.me/5581988780144?text=Oi%20Jo%C3%A3o%21%20Vi%20o%20case%20Mans%C3%A3o%20Moendo%20no%20site%20e%20quero%20falar%20sobre%20o%20meu%20site." rel="noopener" target="_blank"><span>Chamar no WhatsApp</span><span aria-hidden="true" class="sweep-ic"><Zap /></span></a>
+<a class="cta-service-link case-reveal mono" href="/criacao-de-sites/">Como funciona a criação de sites <i aria-hidden="true" class="fa-solid fa-arrow-right"></i></a>
+<Socials />
+</section>
+</main><SiteFooter /><script is:inline src="https://cdn.jsdelivr.net/npm/lenis@1.3.13/dist/lenis.min.js"></script><script is:inline src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script><script is:inline src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script><script is:inline src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js"></script><script is:inline src="/assets/js/hub.js" type="module"></script><script is:inline src="/assets/js/case.js" type="module"></script><script is:inline src="/assets/js/case-video.js" defer></script><script is:inline src="/assets/js/vitrine.js" defer></script><script is:inline src="/assets/js/lang-menu.js" defer></script>
+</Base>

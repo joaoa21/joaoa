@@ -37,6 +37,7 @@
     const filter = button.dataset.filter;
     filterButtons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
     placePill(button, true);
+    document.querySelector('.ed-page').classList.toggle('is-filtered', filter !== 'all');
     cards.forEach((card) => {
       card.hidden = filter !== 'all' && card.dataset.filter !== filter;
       // depois de filtrar, os cards aparecem direto (sem esperar a animação de entrada)

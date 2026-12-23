@@ -29,9 +29,8 @@
   --lm-hover: var(--line, color-mix(in oklch, var(--paper) 10%, transparent));
 }
 
-/* temas claros: barra do currículo e tema claro da página de links */
-.cv-toolbar .lang-menu,
-html.light .lang-menu {
+/* tema claro: barra do currículo */
+.cv-toolbar .lang-menu {
   --lm-bg: color-mix(in oklch, var(--paper-2) 98%, transparent);
   --lm-fg: var(--ink);
   --lm-soft: color-mix(in oklch, var(--ink) 70%, transparent);

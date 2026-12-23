@@ -110,7 +110,7 @@ Um grid só, igual em todas as páginas: 1216px de conteúdo, 12 colunas de 72px
 2. **Margem mínima `--gutter`:** 24px no celular, 64px no desktop.
 3. **Vão entre colunas e entre cards é sempre `--grid-gap`.** Com ele, 2, 3, 4 ou 6 cards iguais já caem nas colunas.
 4. **Divisão desigual usa `--span-N`** (largura de N colunas): `grid-template-columns: var(--span-7) var(--span-4); justify-content: space-between`. Nada de `1.25fr .75fr`, `18rem 1fr` ou `max-width: 46rem`.
-5. **Cabeçalho de seção:** título em até 8 colunas. O texto de apoio usa a largura toda quando não há nada ao lado, de preferência numa linha só no desktop (até cerca de 100 caracteres). Com imagem ou nuvem ao lado, fica em 7 colunas. Alinha com o título, nunca com o número antes dele. `text-wrap: balance` só em títulos e texto centralizado. Perguntas frequentes, 9 colunas; texto corrido, `--container-text`.
+5. **Cabeçalho de seção:** título em até 8 colunas. O texto de apoio usa a largura toda quando não há nada ao lado, de preferência numa linha só no desktop (até cerca de 100 caracteres). Com imagem ao lado, fica em 7 colunas. Alinha com o título, nunca com o número antes dele. `text-wrap: balance` só em títulos e texto centralizado. Perguntas frequentes, 9 colunas; texto corrido, `--container-text`.
 6. **Abaixo de 1024px `--span-N` vale 100%:** a divisão desigual empilha, ou ganha uma própria (4 + 4 no tablet).
 7. **Página nova** usa `.wrap` (largura) e `.cols` (12, 8 ou 4 colunas), que estão no `base.css`.
 

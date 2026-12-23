@@ -1,105 +1,95 @@
-/* MS Corretora de Seguros (mscorretoraseguros.com.br). Cliente: o João fez o site.
-   Estes emails são um CONCEITO, não foram pedidos nem enviados pela corretora.
-   Coberturas reais do site: auto, moto, viagem, residencial, empresarial e vida.
-   Cliente, veículo e datas são fictícios. */
-import { brandBuilder } from '../kit.mjs';
+/* MS Corretora de Seguros (mscorretoraseguros.com.br): o João fez o site. Emails de conceito,
+   no visual do site novo (STIX Two Text, Public Sans, azul-marinho e laranja) e com as fotos dele.
+   Coberturas e textos vêm do site. Cliente, veículo e datas são exemplos. */
+import { botao, colunas, documento, foto, icone, linha, rodape, tabela, texto } from '../pecas.mjs';
 
 const SITE = 'https://mscorretoraseguros.com.br';
 export const brand = { slug: 'ms-corretora', name: 'MS Corretora', kind: 'client', site: SITE };
 
-export const build = brandBuilder(() => ({
-  c: { bg: '#eef1f7', card: '#ffffff', bar: '#0c1f4a', text: '#1a1a2e', head: '#0c1f4a', muted: '#5d6573', accent: '#c05508', onAccent: '#ffffff', kicker: '#c05508', line: '#d6dcea', tile: '#f3f6fc' },
-  d: { bg: '#07122b', card: '#0f1c3d', text: '#e8eefb', head: '#ffffff', muted: '#a9b4cc', line: '#22335c', tile: '#152a55', accentText: '#f59a52' },
-  f: { head: "'Bricolage Grotesque', Helvetica, Arial, sans-serif", text: "'DM Sans', Helvetica, Arial, sans-serif", mono: "'DM Sans', Arial, sans-serif" },
-  fontsLink: '<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet">',
-  radius: 12, btnRadius: 8, h1: 32, h1Weight: 700, h1Spacing: '-0.6px',
-  header: 'bar',
-  logo: { file: 'logo-dark.png', dark: 'logo-dark.png', w: 85, h: 26, alt: 'MS Corretora de Seguros' },
-  footer: {
-    pt: { tagline: 'MS Corretora de Seguros: auto, moto, viagem, residencial, empresarial e vida.', reason: 'Você recebeu este email porque é cliente da MS Corretora.' },
-    en: { tagline: 'MS Insurance Brokers: car, motorcycle, travel, home, business and life.', reason: 'You are receiving this email because you are an MS Insurance Brokers client.' },
-  },
-}));
+const D = "'STIX Two Text', Georgia, 'Times New Roman', serif";
+const B = "'Public Sans', Helvetica, Arial, sans-serif";
+const C = { azul: '#0c1f4a', laranja: '#f28019', laranjaTx: '#b94f06', papel: '#eff1f5', branco: '#ffffff', suave: '#5d6982', fio: '#d6dce8', pessego: '#ffd3a8', claro: '#ccd4e5' };
+const ESCURO = `
+    .dm-bg { background: #07122b !important; }
+    .dm-card { background: #0f1c3d !important; }
+    .dm-tile { background: #182a55 !important; }
+    .dm-text { color: #ffffff !important; }
+    .dm-head { color: #ffffff !important; }
+    .dm-muted { color: #b4bfd6 !important; }
+    .dm-line { border-color: #2a3c66 !important; }
+    .dm-accent { color: #f7a45a !important; }`;
+const RODAPE = {
+  pt: ['MS Corretora de Seguros · SUSEP 202093510 · Recife, PE', 'Você recebeu este email porque é cliente da MS.'],
+  en: ['MS Insurance Brokers · SUSEP 202093510 · Recife, Brazil', 'You are receiving this email because you are an MS client.'],
+};
+const topo = (a, t) => linha(colunas([
+  { w: '40%', fixa: true, valign: 'middle', html: `<a href="${SITE}">${icone({ src: `${a}/logo.png`, w: 98, h: 30, alt: 'MS Corretora de Seguros' })}</a>` },
+  { w: '60%', fixa: true, valign: 'middle', align: 'right', html: texto(t, { f: B, s: 13, lh: 18, c: C.suave, cls: 'dm-muted', align: 'right' }) },
+]), { pad: '8px 40px 24px', cls: 'px' });
 
 export const emails = [
   {
-    id: 'renovacao',
-    type: 'reminder',
+    id: 'renovacao', type: 'reminder',
     copy: {
       pt: {
-        subject: 'Carlos, seu seguro auto vence em 30 dias',
-        preheader: 'Renove com antecedência e evite ficar sem cobertura. A gente cota com as parceiras para você.',
-        kicker: 'Lembrete de renovação', title: 'Seu seguro auto vence em 30 dias.',
-        intro: 'Olá, Carlos. Para você não ficar nenhum dia sem proteção, já podemos cotar a renovação com as seguradoras parceiras e trazer a melhor opção.',
-        alt: 'Um carro azul-marinho ao lado de um calendário com um dia marcado em laranja.',
-        rowsTitle: 'Sua apólice',
-        rows: [['Veículo', 'Onix Plus 2022'], ['Cobertura', 'Compreensiva'], ['Vencimento', '26 nov. 2026']],
-        text: 'Mudou algo no último ano? Novo endereço, outro motorista ou garagem diferente: conte para a gente na cotação.',
-        cta: 'Cotar a renovação',
+        subject: 'Carlos, seu seguro auto vence em 30 dias', preheader: 'Comparamos as propostas das seguradoras e mostramos o que cada uma cobre, antes de você assinar.',
+        topo: 'Seguro auto', alt: 'Casal sentado no porta-malas do carro à beira de um lago, de braços abertos.',
+        titulo: 'Seu seguro auto vence em 30 dias.', texto: 'Carlos, já podemos comparar as propostas das seguradoras e mostrar o que cada uma cobre. Assim você decide com calma, sem ficar um dia descoberto.',
+        dados: [['Veículo', 'Onix Plus 2022'], ['Cobertura', 'Compreensiva'], ['Vencimento', '22 jan. 2027']], cta: 'Cotar a renovação',
+        confere: 'Vale conferir antes de renovar', itens: [['Colisão, incêndio e roubo', 'A base da cobertura compreensiva.'], ['Danos a terceiros', 'Prejuízos que você causar a outras pessoas.'], ['Assistência 24 horas', 'Guincho, pane seca, troca de pneu e chaveiro.'], ['Carro reserva', 'Enquanto o seu está na oficina.']],
+        nota: 'Mudou de endereço, de garagem ou tem outro motorista? Conte na cotação: isso muda a proposta.', vale: 'Vale o que estiver na apólice contratada.',
       },
       en: {
-        subject: 'Carlos, your car insurance expires in 30 days',
-        preheader: "Renew early and never go uncovered. We'll get quotes from our partner insurers for you.",
-        kicker: 'Renewal reminder', title: 'Your car insurance expires in 30 days.',
-        intro: "Hi Carlos. So you're never without cover for a single day, we can already get renewal quotes from our partner insurers and bring you the best option.",
-        alt: 'A navy car next to a calendar with one day marked in orange.',
-        rowsTitle: 'Your policy',
-        rows: [['Vehicle', 'Onix Plus 2022'], ['Coverage', 'Comprehensive'], ['Expires', 'Nov 26, 2026']],
-        text: 'Anything changed this year? A new address, another driver or a different garage: let us know in the quote.',
-        cta: 'Get a renewal quote',
+        subject: 'Carlos, your car insurance expires in 30 days', preheader: 'We compare the insurers’ offers and show what each one covers, before you sign.',
+        topo: 'Car insurance', alt: 'A couple sitting in the trunk of their car by a lake, arms wide open.',
+        titulo: 'Your car insurance expires in 30 days.', texto: 'Carlos, we can already compare offers from the insurers and show you what each one covers. You decide without rushing, and without a single uncovered day.',
+        dados: [['Vehicle', 'Onix Plus 2022'], ['Coverage', 'Comprehensive'], ['Expires', 'Jan 22, 2027']], cta: 'Get a renewal quote',
+        confere: 'Worth checking before you renew', itens: [['Collision, fire and theft', 'The core of comprehensive cover.'], ['Third-party damage', 'Losses you may cause to other people.'], ['24-hour assistance', 'Towing, empty tank, tire change and locksmith.'], ['Courtesy car', 'While yours is in the repair shop.']],
+        nota: 'New address, new garage or another driver? Tell us in the quote: it changes the offer.', vale: 'The contracted policy always prevails.',
       },
     },
-    rows: (k, c, lang) => [
-      k.header({ href: SITE }),
-      k.open({ top: false }),
-      k.hero({ art: 'renovacao', alt: c.alt, bg: '#e8eefb', top: false }),
-      k.intro(c), k.rows(c.rows, { title: c.rowsTitle }), k.text(c.text),
-      k.cta({ href: SITE, label: c.cta }), k.space(36),
-      k.close(), k.footer(lang),
+    linhas: (a, c, lang) => [
+      topo(a, c.topo),
+      linha(foto({ src: `${a}/renovacao.jpg`, h: 334, alt: c.alt }), { bg: C.azul }),
+      linha(texto(c.titulo, { tag: 'h1', f: D, s: 40, lh: 46, w: 600, ls: -0.8, c: C.azul, mb: 16, cls: 'h1 dm-head' }) + texto(c.texto, { f: B, s: 17, lh: 27, c: C.suave, cls: 'dm-muted' }), { bg: C.branco, pad: '40px 40px 28px', cls: 'px dm-card' }),
+      linha(colunas(c.dados.map((d, i) => ({ w: '33%', cls: 'stack-gap', pad: '0 12px 0 0', html: `<div class="dm-line" style="border-top:3px solid ${i === 2 ? C.laranja : C.fio};padding:12px 0 0;">${texto(d[0], { f: B, s: 13, lh: 19, c: C.suave, mb: 2, cls: 'dm-muted' })}${texto(d[1], { f: B, s: 16, lh: 23, w: 600, c: C.azul, cls: 'dm-head' })}</div>` }))) + `<div style="padding:32px 0 0;">${botao({ href: SITE, label: c.cta, bg: C.laranja, color: C.azul, radius: 6, font: B })}</div>`, { bg: C.branco, pad: '0 28px 44px 40px', cls: 'px dm-card' }),
+      linha(texto(c.confere, { tag: 'h2', f: D, s: 27, lh: 34, w: 600, c: C.branco, mb: 20 }) + tabela(c.itens.map((x) => `<tr><td style="border-top:1px solid #2f4272;padding:14px 0;">${texto(x[0], { f: B, s: 16, lh: 24, w: 600, c: C.branco, mb: 2 })}${texto(x[1], { f: B, s: 15, lh: 22, c: C.claro })}</td></tr>`).join('')), { bg: C.azul, pad: '40px 40px 26px', cls: 'px' }),
+      linha(texto(c.nota, { f: B, s: 16, lh: 25, c: C.azul, mb: 8, cls: '' }) + texto(c.vale, { f: B, s: 13, lh: 19, c: '#6b3a12' }), { bg: C.pessego, pad: '28px 40px', cls: 'px' }),
+      rodape(lang, { f: B, c: C.suave, linhas: RODAPE[lang] }),
     ],
   },
   {
-    id: 'boas-vindas',
-    type: 'welcome',
+    id: 'boas-vindas', type: 'welcome',
     copy: {
       pt: {
-        subject: 'Bem-vindo à MS Corretora',
-        preheader: 'Seu seguro está com a gente. Veja o que mais podemos proteger.',
-        kicker: 'Boas-vindas', title: 'Agora você tem uma corretora do seu lado.',
-        intro: 'Obrigado pela confiança. A partir de hoje, renovação, dúvida ou sinistro: é só chamar a gente, que cuidamos da conversa com a seguradora.',
-        alt: 'Um escudo laranja com um sinal de aprovado, cercado por ícones de carro, casa, coração e avião.',
-        tiles: [
-          { title: 'Seguro auto e moto', text: 'Cobertura para o dia a dia e para a estrada.' },
-          { title: 'Seguro residencial', text: 'Proteção para a casa e o que tem dentro.' },
-          { title: 'Seguro de vida', text: 'Tranquilidade para quem depende de você.' },
-          { title: 'Seguro viagem', text: 'Assistência para viajar sem preocupação.' },
-        ],
-        more: 'Tem empresa? Fazemos **seguro empresarial** também.',
-        cta: 'Falar com a MS Corretora',
+        subject: 'Agora você tem uma corretora do seu lado', preheader: 'Dúvida, renovação ou sinistro: fale com a gente, que a conversa com a seguradora é nossa.',
+        topo: 'Boas-vindas', alt: 'Casal sorrindo um para o outro, com as chaves e as caixas da mudança.',
+        titulo: 'Agora você tem uma corretora do seu lado.', texto: 'Obrigado pela confiança. Dúvida, renovação ou sinistro: fale com a gente primeiro. A conversa com a seguradora é nossa.', cta: 'Salvar o nosso contato',
+        numeros: [['+15 anos', 'de mercado'], ['+2 mil', 'clientes'], ['Todo o Brasil', 'a partir do Recife']],
+        mais: 'O que mais podemos proteger', cards: [['auto', 'Seguro Auto', 'Roubo, colisão e danos a terceiros.', 'Casal no porta-malas do carro à beira de um lago'], ['casa', 'Residencial', 'Incêndio, roubo e danos elétricos.', 'Pai e filha deitados abraçados em casa'], ['viagem', 'Seguro Viagem', 'Despesas médicas, bagagem e cancelamento.', 'Mulher com mochila e mala num aeroporto'], ['empresa', 'Empresarial', 'Imóvel, estoque e equipamentos.', 'Dona de loja sorrindo entre araras de roupa']],
       },
       en: {
-        subject: 'Welcome to MS Insurance Brokers',
-        preheader: "Your policy is with us. Here's what else we can protect.",
-        kicker: 'Welcome', title: 'You now have a broker on your side.',
-        intro: 'Thanks for trusting us. From today on, renewals, questions or claims: just reach out and we handle the conversation with the insurer.',
-        alt: 'An orange shield with a check mark, surrounded by car, house, heart and plane icons.',
-        tiles: [
-          { title: 'Car and motorcycle', text: 'Cover for daily driving and the open road.' },
-          { title: 'Home insurance', text: 'Protection for your home and what is inside.' },
-          { title: 'Life insurance', text: 'Peace of mind for the people who rely on you.' },
-          { title: 'Travel insurance', text: 'Assistance so you can travel worry-free.' },
-        ],
-        more: 'Run a business? We do **business insurance** too.',
-        cta: 'Talk to MS Insurance Brokers',
+        subject: 'You now have a broker on your side', preheader: 'Questions, renewals or claims: talk to us, and we handle the insurer.',
+        topo: 'Welcome', alt: 'A couple smiling at each other, with the keys and boxes from their move.',
+        titulo: 'You now have a broker on your side.', texto: 'Thank you for trusting us. Questions, renewals or claims: talk to us first. Dealing with the insurer is our job.', cta: 'Save our contact',
+        numeros: [['15+ years', 'in the market'], ['2,000+', 'clients'], ['All of Brazil', 'from Recife']],
+        mais: 'What else we can protect', cards: [['auto', 'Car insurance', 'Theft, collision and third-party damage.', 'A couple in the trunk of their car by a lake'], ['casa', 'Home insurance', 'Fire, theft and electrical damage.', 'Father and daughter cuddling at home'], ['viagem', 'Travel insurance', 'Medical costs, luggage and cancellation.', 'A woman with a backpack and suitcase at an airport'], ['empresa', 'Business insurance', 'Premises, stock and equipment.', 'A shop owner smiling between clothing racks']],
       },
     },
-    rows: (k, c, lang) => [
-      k.header({ href: SITE }),
-      k.open({ top: false }),
-      k.hero({ art: 'boas-vindas', alt: c.alt, bg: '#0c1f4a', top: false }),
-      k.intro(c), k.tiles(c.tiles), k.text(c.more, { top: 8 }),
-      k.cta({ href: SITE, label: c.cta }), k.space(36),
-      k.close(), k.footer(lang),
-    ],
+    linhas: (a, c, lang) => {
+      const card = (x) => foto({ src: `${a}/${x[0]}.jpg`, w: 264, h: 180, alt: x[3], raio: '4px' }) + texto(x[1], { f: D, s: 21, lh: 27, w: 600, c: C.azul, mb: 4, cls: 'dm-head' }).replace('margin:0 0', 'margin:14px 0') + texto(x[2], { f: B, s: 15, lh: 22, c: C.suave, mb: 28, cls: 'dm-muted' });
+      const par = (i) => colunas([{ w: '50%', pad: '0 8px 0 0', cls: 'ms-card', html: card(c.cards[i]) }, { w: '50%', pad: '0 0 0 8px', cls: 'ms-card', html: card(c.cards[i + 1]) }]);
+      return [
+        topo(a, c.topo),
+        linha(foto({ src: `${a}/boas-vindas.jpg`, h: 334, alt: c.alt }), { bg: C.azul }),
+        linha(texto(c.titulo, { tag: 'h1', f: D, s: 40, lh: 46, w: 600, ls: -0.8, c: C.branco, mb: 16, cls: 'h1' }) + texto(c.texto, { f: B, s: 17, lh: 27, c: C.claro, mb: 28 }) + botao({ href: SITE, label: c.cta, bg: C.laranja, color: C.azul, radius: 6, font: B }), { bg: C.azul, pad: '16px 40px 44px', cls: 'px' }),
+        linha(colunas(c.numeros.map((n) => ({ w: '33%', cls: 'stack-gap', pad: '0 10px 0 0', html: texto(n[0], { f: D, s: 25, lh: 31, w: 600, c: C.azul }) + texto(n[1], { f: B, s: 14, lh: 20, c: '#6b3a12' }) }))), { bg: C.pessego, pad: '26px 30px 26px 40px', cls: 'px' }),
+        linha(texto(c.mais, { tag: 'h2', f: D, s: 27, lh: 34, w: 600, c: C.azul, mb: 24, cls: 'dm-head' }) + par(0) + par(2), { bg: C.branco, pad: '40px 40px 12px', cls: 'px dm-card' }),
+        rodape(lang, { f: B, c: C.suave, linhas: RODAPE[lang] }),
+      ];
+    },
   },
 ];
+
+const CSS = '@media only screen and (max-width: 620px) { .ms-card { padding: 0 !important; } .ms-card .fluid { max-width: 100% !important; } }';
+export const build = (e, lang, a) => documento({ lang, copy: e.copy[lang], bg: C.papel, dark: ESCURO, css: CSS, fontes: 'family=STIX+Two+Text:wght@600&family=Public+Sans:wght@400;600;700', linhas: e.linhas(a, e.copy[lang], lang) });

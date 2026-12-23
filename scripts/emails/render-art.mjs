@@ -2,6 +2,7 @@
 // Cada <section data-art="nome" data-w="600" data-h="320"> vira assets/email-design/<marca>/<nome>.png.
 // data-w="auto" usa a largura do conteúdo (logos).
 // Uso: node scripts/emails/render-art.mjs kompres
+// Com data-ext="jpg" sai em JPG (artes com foto, que em PNG pesariam demais).
 // PNG (e não WebP) porque o Outlook para Windows não mostra WebP.
 import { spawn } from 'node:child_process';
 import fs from 'node:fs/promises';
@@ -43,11 +44,12 @@ await send('Page.navigate', { url: pathToFileURL(source).href });
 await sleep(2500);
 await ev(`document.fonts.ready.then(() => { document.body.style.background = 'transparent'; return true; })`);
 
-const arts = await ev(`[...document.querySelectorAll('section[data-art]')].map((s) => { const r = s.getBoundingClientRect(); return { name: s.dataset.art, x: r.x + scrollX, y: r.y + scrollY, w: s.dataset.w === 'auto' ? Math.ceil(r.width) : Number(s.dataset.w), h: Number(s.dataset.h) }; })`);
+const arts = await ev(`[...document.querySelectorAll('section[data-art]')].map((s) => { const r = s.getBoundingClientRect(); return { name: s.dataset.art, jpg: s.dataset.ext === 'jpg', x: r.x + scrollX, y: r.y + scrollY, w: s.dataset.w === 'auto' ? Math.ceil(r.width) : Number(s.dataset.w), h: Number(s.dataset.h) }; })`);
 for (const a of arts) {
-  const shot = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true, clip: { x: a.x, y: a.y, width: a.w, height: a.h, scale: 1 } });
-  await fs.writeFile(path.join(out, `${a.name}.png`), Buffer.from(shot.data, 'base64'));
-  console.log(`assets/email-design/${brand}/${a.name}.png  ${a.w * 2}x${a.h * 2}`);
+  const shot = await send('Page.captureScreenshot', { ...(a.jpg ? { format: 'jpeg', quality: 80 } : { format: 'png' }), captureBeyondViewport: true, clip: { x: a.x, y: a.y, width: a.w, height: a.h, scale: 1 } });
+  const ext = a.jpg ? 'jpg' : 'png';
+  await fs.writeFile(path.join(out, `${a.name}.${ext}`), Buffer.from(shot.data, 'base64'));
+  console.log(`assets/email-design/${brand}/${a.name}.${ext}  ${a.w * 2}x${a.h * 2}`);
 }
 ws.close();
 chrome.kill();

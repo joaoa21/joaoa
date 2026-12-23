@@ -4,6 +4,16 @@ import Hud from '../../components/Hud.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
 import SiteNav from '../../components/SiteNav.astro';
 import Socials from '../../components/Socials.astro';
+import Zap from '../../components/Zap.astro';
+
+const fita = ['mentor-money', 'mansao-moendo', 'ide-sertao', 'ms-corretora', 'portal-do-debate', 'allure', 'kompres'];
+const conjunto = (id) => [480, 768, 1184].map((w) => `/assets/home/obra-${id}-${w}.webp ${w}w`).join(', ');
+const projetos = [
+  { id: 'mentor-money', nome: 'Mentor Money', alt: 'Landing page do Mentor Money num notebook', texto: 'Landing page de um assistente financeiro com IA no WhatsApp e no app, com cenas animadas pela rolagem.' },
+  { id: 'mansao-moendo', nome: 'Mansão Moendo na Ladeira', alt: 'Site da Mansão Moendo na Ladeira num notebook', texto: 'Site de um day use no Carnaval de Olinda, da programação ao ingresso, com cenas animadas pela rolagem.' },
+  { id: 'ms-corretora', nome: 'MS Corretora', alt: 'Site da MS Corretora num notebook', texto: 'Site institucional de uma corretora de seguros, com coberturas, seguradoras parceiras e cotação pelo WhatsApp.' },
+  { id: 'allure', nome: 'Allure', alt: 'Site da Allure num notebook', texto: 'Site institucional de limpeza com drone e conservação, com serviços em tela cheia que se substituem pela rolagem.' },
+];
 
 export const page = {
   updated: "2026-11-05",
@@ -37,6 +47,8 @@ export const page = {
 <link href="/assets/css/sites.css" rel="stylesheet"/>
 <link href="/assets/css/servicos.css?v=2026121804" rel="stylesheet"/>
 <link href="/assets/css/services-list.css" rel="stylesheet"/>
+<link href="/assets/css/hub-vitrine.css" rel="stylesheet"/>
+<link href="/assets/css/servicos-vitrine.css" rel="stylesheet"/>
 <link href="/assets/css/brief.css" rel="stylesheet" media="print" onload="this.media='all'"/>
 <noscript><link href="/assets/css/brief.css" rel="stylesheet"/></noscript>
 <script is:inline type="application/ld+json">{
@@ -95,86 +107,70 @@ export const page = {
 <noscript><link href="/assets/css/lang-menu.css" rel="stylesheet"/></noscript>
 </Fragment>
 <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
-<div aria-hidden="true" class="nuvem"></div>
 <!-- ============ HUD ============ -->
 <Hud />
 <!-- ============ NAVBAR ============ -->
 <SiteNav current="servicos" cta="#contato" />
 <main id="conteudo">
 <!-- ============ CABEÇALHO ============ -->
-<header class="hub-head">
-<div class="hub-label mono"><span></span>SERVIÇOS</div>
-<h1 class="hub-title">Criação de sites<span class="dot">.</span></h1>
-<p class="hub-desc">Sites profissionais para empresas, landing pages, lojas virtuais e e&#8288;-&#8288;commerce sob medida, do design ao código: bonitos, rápidos e feitos para trazer clientes. Trabalho com empresas de todo o Brasil.</p>
-<div class="svc-actions">
-<a class="btn-sweep" href="https://wa.me/5581988780144?text=Oi%20Jo%C3%A3o!%20Quero%20um%20or%C3%A7amento%20de%20site." rel="noopener" target="_blank"><span>Pedir orçamento</span><span aria-hidden="true" class="sweep-ic"><i class="fa-solid fa-arrow-right"></i></span></a>
-<a class="svc-link svc-link--down mono" href="#projetos">Ver projetos <i aria-hidden="true" class="fa-solid fa-arrow-right"></i></a>
-</div>
+<header class="hv-topo sv-topo wrap">
+<h1>Criação de sites<span class="dot">.</span></h1>
+<div class="hv-lado"><p>Sites profissionais para empresas, landing pages, lojas virtuais e e&#8288;-&#8288;commerce sob medida, do design ao código: bonitos, rápidos e feitos para trazer clientes. Trabalho com empresas de todo o Brasil.</p><div class="svc-actions"><a class="btn-sweep" href="https://wa.me/5581988780144?text=Oi%20Jo%C3%A3o!%20Quero%20um%20or%C3%A7amento%20de%20site." rel="noopener" target="_blank"><span>Pedir orçamento</span><span aria-hidden="true" class="sweep-ic"><Zap /></span></a><a class="vt-link" href="#projetos">Ver projetos</a></div></div>
 </header>
+<div class="sv-fita" data-fita>
+<div class="sv-fita-t" aria-hidden="true">{[...fita, ...fita].map((id, i) => <img src={`/assets/home/obra-${id}-768.webp`} srcset={conjunto(id)} sizes="(min-width: 1024px) 592px, 78vw" width="1184" height="888" alt="" loading={i < 3 ? 'eager' : 'lazy'} fetchpriority={i ? undefined : 'high'} decoding="async" />)}</div>
+<div class="wrap"><button class="vt-pausa" type="button" aria-pressed="false" aria-label="Pausar animações" data-pausar="Pausar animações" data-continuar="Continuar animações"><svg class="p1" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2h3v14H4zM11 2h3v14h-3z"/></svg><svg class="p2" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2l12 7-12 7z"/></svg></button></div>
+</div>
 
 <!-- ============ O QUE EU FAÇO ============ -->
 <section aria-labelledby="titulo-servicos" class="svc-section" id="servicos">
 <div class="svc-head">
-<p class="svc-label mono"><span></span>O que eu faço</p>
 <h2 class="svc-title" id="titulo-servicos">Todo tipo de projeto web<span class="dot">.</span></h2>
 <p class="svc-lead">Cada site é desenhado do zero para o seu negócio, sem template pronto, e desenvolvido por mim do layout ao código.</p>
 </div>
-<div class="svc-acc">
-<details class="svc-item"><summary><span class="svc-item-n mono">01.</span><h3>Sites institucionais</h3><span aria-hidden="true" class="svc-item-ic"></span></summary><div class="svc-item-body"><p>Apresentam a sua empresa com clareza e passam confiança: o que você faz, por que escolher você e o contato sempre à mão.</p><p class="svc-item-ex mono">Exemplos: <a href="/projetos/sites/ms-corretora/">MS Corretora</a> · <a href="/projetos/sites/allure/">Allure</a></p></div></details>
-<details class="svc-item"><summary><span class="svc-item-n mono">02.</span><h3>Landing pages</h3><span aria-hidden="true" class="svc-item-ic"></span></summary><div class="svc-item-body"><p>Páginas focadas numa única ação, como vender, captar contatos ou divulgar uma campanha, com a mensagem certa em cada dobra.</p><p class="svc-item-ex mono">Exemplos: <a href="/projetos/sites/mentor-money/">Mentor Money</a> · <a href="/projetos/sites/ide-sertao/">Ide Sertão Café</a></p></div></details>
-<details class="svc-item"><summary><span class="svc-item-n mono">03.</span><h3>Portfólios</h3><span aria-hidden="true" class="svc-item-ic"></span></summary><div class="svc-item-body"><p>Para profissionais e estúdios mostrarem o trabalho com o cuidado que ele merece, em páginas rápidas e fáceis de navegar.</p><p class="svc-item-ex mono">Exemplo: <a href="/projetos/">este portfólio</a></p></div></details>
-<details class="svc-item"><summary><span class="svc-item-n mono">04.</span><h3>Lojas virtuais e <span class="nowrap">e-commerce</span></h3><span aria-hidden="true" class="svc-item-ic"></span></summary><div class="svc-item-body"><p>E-commerce e catálogos com produtos bem apresentados, fotos que carregam rápido e um caminho curto até a compra ou o pedido pelo WhatsApp.</p></div></details>
-<details class="svc-item"><summary><span class="svc-item-n mono">05.</span><h3>Redesign de sites</h3><span aria-hidden="true" class="svc-item-ic"></span></summary><div class="svc-item-body"><p>Seu site está antigo, lento ou não funciona bem no celular? Dá para modernizar sem perder o que já funciona.</p></div></details>
-<details class="svc-item"><summary><span class="svc-item-n mono">06.</span><h3>Projetos personalizados</h3><span aria-hidden="true" class="svc-item-ic"></span></summary><div class="svc-item-body"><p>Ferramentas web, sistemas e produtos digitais sob medida, além de emails HTML que funcionam no Gmail e no Outlook. Se o que você precisa não está nesta lista, me conta.</p><p class="svc-item-ex mono">Exemplos: <a href="/projetos/sites/kompres/">Kompres</a> · <a href="/projetos/sites/clube-de-ouro/">Clube de Ouro</a></p></div></details>
-</div>
+<ul class="sv-lista">
+<li><h3>Sites institucionais</h3><div><p>Apresentam a sua empresa com clareza e passam confiança: o que você faz, por que escolher você e o contato sempre à mão.</p><p class="svc-item-ex mono">Exemplos: <a href="/projetos/sites/ms-corretora/">MS Corretora</a> · <a href="/projetos/sites/allure/">Allure</a></p></div></li>
+<li><h3>Landing pages</h3><div><p>Páginas focadas numa única ação, como vender, captar contatos ou divulgar uma campanha, com a mensagem certa em cada dobra.</p><p class="svc-item-ex mono">Exemplos: <a href="/projetos/sites/mentor-money/">Mentor Money</a> · <a href="/projetos/sites/ide-sertao/">Ide Sertão Café</a></p></div></li>
+<li><h3>Portfólios</h3><div><p>Para profissionais e estúdios mostrarem o trabalho com o cuidado que ele merece, em páginas rápidas e fáceis de navegar.</p><p class="svc-item-ex mono">Exemplo: <a href="/projetos/">este portfólio</a></p></div></li>
+<li><h3>Lojas virtuais e <span class="nowrap">e-commerce</span></h3><div><p>E-commerce e catálogos com produtos bem apresentados, fotos que carregam rápido e um caminho curto até a compra ou o pedido pelo WhatsApp.</p></div></li>
+<li><h3>Redesign de sites</h3><div><p>Seu site está antigo, lento ou não funciona bem no celular? Dá para modernizar sem perder o que já funciona.</p></div></li>
+<li><h3>Projetos personalizados</h3><div><p>Ferramentas web, sistemas e produtos digitais sob medida, além de emails HTML que funcionam no Gmail e no Outlook. Se o que você precisa não está nesta lista, me conta.</p><p class="svc-item-ex mono">Exemplos: <a href="/projetos/sites/kompres/">Kompres</a> · <a href="/projetos/sites/clube-de-ouro/">Clube de Ouro</a></p></div></li>
+</ul>
 <p class="brief-cta">Na dúvida sobre o que pedir? Me conta a ideia e eu ajudo a escolher. <a class="brief-open" href="https://wa.me/5581988780144?text=Oi%20Jo%C3%A3o!" rel="noopener" target="_blank">Começar meu projeto</a></p>
 </section>
-<!-- ============ COMO EU FAÇO ============ -->
-<section aria-labelledby="titulo-ferramentas" class="svc-section" id="ferramentas">
+<!-- ============ PROJETOS ============ -->
+<section aria-labelledby="titulo-projetos" class="svc-section" id="projetos">
 <div class="svc-head">
-<p class="svc-label mono"><span></span>Ferramentas</p>
-<h2 class="svc-title" id="titulo-ferramentas">Como eu faço<span class="dot">.</span></h2>
-<p class="svc-lead">Escolho a ferramenta pelo que o projeto precisa, não o contrário. Estas são as que uso no dia a dia.</p>
+<h2 class="svc-title" id="titulo-projetos">Alguns sites que eu criei<span class="dot">.</span></h2>
 </div>
-<div class="build-groups">
-<div class="build-group"><h3>Design & identidade</h3><ul class="build-chips"><li>Figma</li><li>Photoshop</li><li>Illustrator</li><li>Identidade visual</li></ul></div>
-<div class="build-group"><h3>Desenvolvimento web</h3><ul class="build-chips"><li>HTML & CSS</li><li>JavaScript</li><li>Astro</li><li>GSAP</li><li>Three.js</li><li>Git & GitHub</li><li>Netlify</li></ul></div>
-<div class="build-group"><h3>Email & CRM</h3><ul class="build-chips"><li>Email HTML</li><li>Gmail e Outlook</li><li>Gamificação</li><li>Programas de fidelidade</li></ul></div>
-<div class="build-group"><h3>IA aplicada</h3><ul class="build-chips"><li>IA no desenvolvimento</li><li>Imagens e key visuals com IA</li></ul></div>
+<div class="hv-sites">
+{projetos.map((p) => (
+<a class="hv-peca hv-m" href={`/projetos/sites/${p.id}/`}><span class="hv-img"><img alt={p.alt} decoding="async" loading="lazy" width="1184" height="888" src={`/assets/home/obra-${p.id}-768.webp`} srcset={conjunto(p.id)} sizes="(min-width: 768px) 592px, 100vw" /><video class="pcard-video" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1" src={`/assets/home/obra-${p.id}.mp4`}></video></span><div class="hv-leg"><h3>{p.nome}</h3><p>{p.texto}</p></div></a>
+))}
 </div>
-<p class="brief-cta">Não precisa entender de ferramenta: essa parte fica comigo. <a class="brief-open" href="https://wa.me/5581988780144?text=Oi%20Jo%C3%A3o!" rel="noopener" target="_blank">Começar meu projeto</a></p>
+<div class="vt-mais"><a class="btn-sweep" href="https://wa.me/5581988780144?text=Oi%20Jo%C3%A3o!%20Quero%20um%20or%C3%A7amento%20de%20site." rel="noopener" target="_blank"><span>Quero um site assim</span><span aria-hidden="true" class="sweep-ic"><Zap /></span></a><a class="vt-link" href="/projetos/sites/">Ver todos os sites</a></div>
 </section>
-
 <!-- ============ COMO FUNCIONA ============ -->
-<section aria-labelledby="titulo-processo" class="svc-section" id="como-funciona">
+<section aria-labelledby="titulo-processo" class="svc-section sv-claro" data-theme="light" id="como-funciona">
 <div class="svc-head">
-<p class="svc-label mono"><span></span>Como funciona</p>
 <h2 class="svc-title" id="titulo-processo">Da primeira conversa ao site no ar, em quatro passos<span class="dot">.</span></h2>
 </div>
-<ol class="svc-steps">
-<li class="svc-step">
-<span class="svc-step-n mono">1</span>
+<ol class="vt-passos">
+<li>
 <h3>Conversa</h3>
 <p>Entendo o seu negócio, quem você quer alcançar e o que o site precisa resolver. Referências são bem-vindas.</p>
-<div aria-hidden="true" class="svc-step-visual svc-chips"><span>Objetivo</span><span>Público</span><span class="is-on">Referências</span></div>
 </li>
-<li class="svc-step">
-<span class="svc-step-n mono">2</span>
+<li>
 <h3>Proposta</h3>
 <p>Você recebe escopo, prazo e valor definidos antes de começar. Sem surpresa no meio do caminho.</p>
-<div aria-hidden="true" class="svc-step-visual"><span class="svc-pill mono"><span class="svc-shimmer" data-text="Escopo · Prazo · Valor">Escopo · Prazo · Valor</span></span></div>
 </li>
-<li class="svc-step">
-<span class="svc-step-n mono">3</span>
+<li>
 <h3>Design e código</h3>
 <p>Desenho o layout, ajustamos juntos e eu desenvolvo o site, testando no celular, no tablet e no computador.</p>
-<div aria-hidden="true" class="svc-step-visual"><span class="svc-wire"><i></i><i></i><i></i><i></i></span></div>
 </li>
-<li class="svc-step">
-<span class="svc-step-n mono">4</span>
+<li>
 <h3>Site no ar</h3>
 <p>Publico, conecto o domínio e deixo tudo pronto para o Google encontrar. Você recebe o site funcionando.</p>
-<div aria-hidden="true" class="svc-step-visual"><span class="svc-status mono"><b></b>No ar</span></div>
 </li>
 </ol>
 </section>
@@ -182,7 +178,6 @@ export const page = {
 <!-- ============ O QUE TODO SITE INCLUI ============ -->
 <section aria-labelledby="titulo-inclui" class="svc-section svc-includes">
 <div class="svc-head">
-<p class="svc-label mono"><span></span>Em todo projeto</p>
 <h2 class="svc-title" id="titulo-inclui">O que todo site inclui<span class="dot">.</span></h2>
 <p class="svc-lead">O básico bem feito, que muita gente esquece, já vem em todo projeto.</p>
 </div>
@@ -197,45 +192,24 @@ export const page = {
 </ul>
 </section>
 
-<!-- ============ PROJETOS ============ -->
-<section aria-labelledby="titulo-projetos" class="svc-section svc-section--cards" id="projetos">
+<!-- ============ COMO EU FAÇO ============ -->
+<section aria-labelledby="titulo-ferramentas" class="svc-section" id="ferramentas">
 <div class="svc-head">
-<p class="svc-label mono"><span></span>Na prática</p>
-<h2 class="svc-title" id="titulo-projetos">Alguns sites que eu criei<span class="dot">.</span></h2>
+<h2 class="svc-title" id="titulo-ferramentas">Como eu faço<span class="dot">.</span></h2>
+<p class="svc-lead">Escolho a ferramenta pelo que o projeto precisa, não o contrário. Estas são as que uso no dia a dia.</p>
 </div>
-<div class="svc-cards">
-<a class="pcard site-card" href="/projetos/sites/mentor-money/">
-<div class="pcard-preview"><video class="pcard-video" muted playsinline loop preload="metadata" width="1200" height="750" poster="/assets/projetos/sites/mentor-money/cover.webp" aria-label="Landing page do Mentor Money no computador e no celular"><source src="/assets/projetos/sites/mentor-money/cover.mp4" type="video/mp4"/></video></div>
-<div class="pcard-body"><p class="site-card-kind mono">LANDING PAGE</p><h3 class="pcard-title">Mentor Money</h3><p class="pcard-desc">Landing page de um assistente financeiro com IA no WhatsApp e no app, com cenas animadas pela rolagem.</p><span class="pcard-link">Ver projeto <i aria-hidden="true" class="fa-solid fa-arrow-right"></i></span></div>
-</a>
-<a class="pcard site-card" href="/projetos/sites/allure/">
-<div class="pcard-preview"><video class="pcard-video" muted playsinline loop preload="metadata" width="1200" height="750" poster="/assets/projetos/sites/allure/cover.webp" aria-label="Site da Allure no computador e no celular"><source src="/assets/projetos/sites/allure/cover.mp4" type="video/mp4"/></video></div>
-<div class="pcard-body"><p class="site-card-kind mono">INSTITUCIONAL</p><h3 class="pcard-title">Allure</h3><p class="pcard-desc">Site institucional de limpeza com drone e conservação, com serviços em tela cheia que se substituem pela rolagem.</p><span class="pcard-link">Ver projeto <i aria-hidden="true" class="fa-solid fa-arrow-right"></i></span></div>
-</a>
-<a class="pcard site-card" href="/projetos/sites/ide-sertao/">
-<div class="pcard-preview"><video class="pcard-video" muted playsinline loop preload="metadata" width="1200" height="750" poster="/assets/projetos/sites/ide-sertao/cover.webp" aria-label="Landing page do Ide Sertão Café no computador e no celular"><source src="/assets/projetos/sites/ide-sertao/cover.mp4" type="video/mp4"/></video></div>
-<div class="pcard-body"><p class="site-card-kind mono">LANDING PAGE</p><h3 class="pcard-title">Ide Sertão Café</h3><p class="pcard-desc">Landing page de um café missionário, com cenas pela rolagem e o pedido montado direto no WhatsApp.</p><span class="pcard-link">Ver projeto <i aria-hidden="true" class="fa-solid fa-arrow-right"></i></span></div>
-</a>
-<a class="pcard site-card" href="/projetos/sites/ms-corretora/">
-<div class="pcard-preview"><img alt="Site da MS Corretora de Seguros no computador e no celular" decoding="async" height="750" loading="lazy" src="/assets/projetos/sites/ms-corretora/cover.webp?v=2026102901" width="1200"/></div>
-<div class="pcard-body"><p class="site-card-kind mono">INSTITUCIONAL</p><h3 class="pcard-title">MS Corretora</h3><p class="pcard-desc">Site institucional de uma corretora de seguros, com coberturas, seguradoras parceiras e cotação pelo WhatsApp.</p><span class="pcard-link">Ver projeto <i aria-hidden="true" class="fa-solid fa-arrow-right"></i></span></div>
-</a>
-<a class="pcard site-card" href="/projetos/sites/kompres/">
-<div class="pcard-preview"><img alt="Kompres no computador e no celular" decoding="async" height="750" loading="lazy" src="/assets/projetos/sites/kompres/cover.webp?v=2026112901" width="1200"/></div>
-<div class="pcard-body"><p class="site-card-kind mono">IMAGENS &amp; PDF</p><h3 class="pcard-title">Kompres</h3><p class="pcard-desc">Mais de 30 ferramentas de imagem e PDF, com IA, direto no navegador.</p><span class="pcard-link">Ver projeto <i aria-hidden="true" class="fa-solid fa-arrow-right"></i></span></div>
-</a>
-<a class="pcard site-card" href="/projetos/sites/portal-do-debate/">
-<div class="pcard-preview"><img alt="Blog Portal do Debate no computador e no celular" decoding="async" height="750" loading="lazy" src="/assets/projetos/sites/portal-do-debate/cover.webp" width="1200"/></div>
-<div class="pcard-body"><p class="site-card-kind mono">BLOG EM WORDPRESS</p><h3 class="pcard-title">Portal do Debate</h3><p class="pcard-desc">Blog de jornalismo político de Pernambuco, em WordPress com tema próprio feito do zero, sem page builder.</p><span class="pcard-link">Ver projeto <i aria-hidden="true" class="fa-solid fa-arrow-right"></i></span></div>
-</a>
+<div class="build-groups">
+<div class="build-group"><h3>Design & identidade</h3><ul class="build-chips"><li>Figma</li><li>Photoshop</li><li>Illustrator</li><li>Identidade visual</li></ul></div>
+<div class="build-group"><h3>Desenvolvimento web</h3><ul class="build-chips"><li>HTML & CSS</li><li>JavaScript</li><li>Astro</li><li>GSAP</li><li>Three.js</li><li>Git & GitHub</li><li>Netlify</li></ul></div>
+<div class="build-group"><h3>Email & CRM</h3><ul class="build-chips"><li>Email HTML</li><li>Gmail e Outlook</li><li>Gamificação</li><li>Programas de fidelidade</li></ul></div>
+<div class="build-group"><h3>IA aplicada</h3><ul class="build-chips"><li>IA no desenvolvimento</li><li>Imagens e key visuals com IA</li></ul></div>
 </div>
-<p class="svc-more"><a class="svc-link mono" href="/projetos/">Ver todos os projetos <i aria-hidden="true" class="fa-solid fa-arrow-right"></i></a></p>
+<p class="brief-cta">Não precisa entender de ferramenta: essa parte fica comigo. <a class="brief-open" href="https://wa.me/5581988780144?text=Oi%20Jo%C3%A3o!" rel="noopener" target="_blank">Começar meu projeto</a></p>
 </section>
 
 <!-- ============ PERGUNTAS FREQUENTES ============ -->
 <section aria-labelledby="titulo-faq" class="svc-section svc-faq">
 <div class="svc-head">
-<p class="svc-label mono"><span></span>Dúvidas</p>
 <h2 class="svc-title" id="titulo-faq">Perguntas frequentes<span class="dot">.</span></h2>
 </div>
 <div class="svc-faq-list">
@@ -270,7 +244,7 @@ export const page = {
 <!-- ============ CTA ============ -->
 <section aria-labelledby="titulo-contato" class="hub-cta" id="contato">
 <h2 id="titulo-contato">Vamos criar o seu site<span class="dot">?</span></h2>
-<a class="btn-sweep" href="https://wa.me/5581988780144?text=Oi%20Jo%C3%A3o!%20Quero%20um%20or%C3%A7amento%20de%20site." rel="noopener" target="_blank"><span>Pedir orçamento</span><span aria-hidden="true" class="sweep-ic"><i class="fa-solid fa-arrow-right"></i></span></a>
+<a class="btn-sweep" href="https://wa.me/5581988780144?text=Oi%20Jo%C3%A3o!%20Quero%20um%20or%C3%A7amento%20de%20site." rel="noopener" target="_blank"><span>Pedir orçamento</span><span aria-hidden="true" class="sweep-ic"><Zap /></span></a>
 <Socials />
 </section>
 <!-- ============ COMEÇAR MEU PROJETO (modal) ============ -->
@@ -318,7 +292,7 @@ export const page = {
 <script is:inline defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
 <script is:inline defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
 <script is:inline src="/assets/js/hub.js" type="module"></script>
-<script is:inline src="/assets/js/servicos-motion.js" type="module"></script>
+<script is:inline src="/assets/js/fita.js" defer></script>
 <script is:inline src="/assets/js/faq.js" defer></script>
-<script is:inline src="/assets/js/lang-menu.js" defer></script><script is:inline src="/assets/js/brief.js" defer></script><script is:inline src="/assets/js/services-list.js" defer></script>
+<script is:inline src="/assets/js/lang-menu.js" defer></script><script is:inline src="/assets/js/brief.js" defer></script>
 </Base>

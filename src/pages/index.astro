@@ -5,6 +5,39 @@ import SiteFooter from '../components/SiteFooter.astro';
 import SiteNav from '../components/SiteNav.astro';
 import Socials from '../components/Socials.astro';
 
+import Zap from '../components/Zap.astro';
+
+const ZAP = "https://wa.me/5581988780144?text=Oi%20Jo%C3%A3o!%20Vi%20o%20seu%20site%20e%20quero%20falar%20sobre%20um%20projeto.";
+const EM_PE = '(max-width: 767px), (max-aspect-ratio: 1/1)';
+const conjunto = (nome, larguras) => larguras.map((w) => `/assets/home/${nome}-${w}.webp ${w}w`).join(', ');
+const cenas = [
+  { id: 'mentor-money', video: true, nome: 'Mentor Money', tipo: 'Landing page', alt: 'Landing page do Mentor Money aberta num notebook' },
+  { id: 'luna', nome: 'Luna Advocacia', tipo: 'Identidade visual', alt: 'Sala de reunião com a marca Luna em latão na parede de nogueira' },
+  { id: 'mansao-moendo', video: true, nome: 'Mansão Moendo', tipo: 'Site de evento', alt: 'Site da Mansão Moendo na Ladeira num notebook' },
+  { id: 'mind', nome: 'Mind', tipo: 'Identidade visual', alt: 'Contêineres empilhados num porto formando a marca Mind em azul' },
+];
+const sites = [
+  { id: 'mentor-money', nome: 'Mentor Money', tipo: 'Finanças com IA', alt: 'Landing page do Mentor Money num notebook' },
+  { id: 'mansao-moendo', nome: 'Mansão Moendo', tipo: 'Evento', alt: 'Site da Mansão Moendo na Ladeira num notebook' },
+  { id: 'ms-corretora', nome: 'MS Corretora', tipo: 'Seguros', alt: 'Site da MS Corretora num notebook' },
+  { id: 'allure', nome: 'Allure', tipo: 'Limpeza com drone', alt: 'Site da Allure num notebook' },
+  { id: 'ide-sertao', nome: 'Ide Sertão Café', tipo: 'Café', alt: 'Landing page do Ide Sertão Café num celular' },
+  { id: 'portal-do-debate', nome: 'Portal do Debate', tipo: 'Blog de política', alt: 'Portal do Debate num celular' },
+];
+const marcas = [
+  { id: 'mind', larga: true, nome: 'Mind', tipo: 'Infraestrutura', alt: 'Símbolo da Mind pintado em azul num pátio de concreto, visto de cima' },
+  { id: 'venda-bar-arretado', nome: 'Venda', tipo: 'Bar', alt: 'Fachada do Venda Bar Arretado ao anoitecer, com o letreiro na entrada' },
+  { id: 'luna-advocacia', nome: 'Luna', tipo: 'Advocacia', alt: 'Livros encadernados em tecido verde-escuro com a marca da Luna na capa' },
+  { id: 'supermercado-cestao', nome: 'O Cestão', tipo: 'Supermercado', alt: 'Pai e filha brincando com o carrinho do Cestão no corredor' },
+  { id: 'weld-inox', nome: 'Weld Inox', tipo: 'Inox', alt: 'Soldador de costas com a jaqueta da Weld Inox, entre faíscas' },
+  { id: 'braco-forte', larga: true, nome: 'Braço Forte', tipo: 'Locações', alt: 'Costas do uniforme cinza com a marca Braço Forte, num canteiro de obra' },
+];
+const frentes = [
+  { href: '/projetos/email-design/', img: '/assets/projetos/5-sm.webp?v=2026122302', nome: 'Email Design', texto: 'Emails HTML que funcionam no Gmail e no Outlook.' },
+  { href: '/projetos/social-media/', img: '/assets/projetos/6-sm.webp', nome: 'Social Media', texto: 'Posts, carrosséis e stories.' },
+  { href: '/artes-para-shows-e-festas/', img: '/assets/projetos/eventos-sm.webp', nome: 'Shows e festas', texto: 'Do primeiro lote ao “é hoje”.' },
+];
+
 export const page = {
   updated: "2026-11-18",
   title: "João Alberto | Web Designer em Recife e Criação de Sites",
@@ -17,7 +50,7 @@ export const page = {
 <script is:inline>
       (() => {
         const root = document.documentElement;
-        root.classList.add("js", "home-motion");
+        root.classList.add("js", "home-motion", "vt-topo");
 
         if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
           root.classList.add("reduce-motion");
@@ -41,9 +74,9 @@ export const page = {
     </style>
 <link href="/assets/css/icons.css" rel="stylesheet" media="print" onload="this.media='all'"/>
 <noscript><link href="/assets/css/icons.css" rel="stylesheet"/></noscript>
-<link rel="preload" as="image" href="/assets/img/nuvem-sm.webp" media="(max-width: 767px)" fetchpriority="high" />
 <link href="/style.css" rel="stylesheet" />
 <link href="/assets/css/mobile-home.css" rel="stylesheet" />
+<link href="/assets/css/home-vitrine.css" rel="stylesheet" />
 <link href="/assets/css/brief.css" rel="stylesheet" media="print" onload="this.media='all'"/>
 <noscript><link href="/assets/css/brief.css" rel="stylesheet"/></noscript>
 <link href="/assets/css/home-blog.css" rel="stylesheet" media="print" onload="this.media='all'" />
@@ -159,202 +192,84 @@ export const page = {
     <!-- ============ HUD ============ -->
     <Hud deg />
     <!-- ============ NAVBAR ============ -->
-    <SiteNav home />
+    <SiteNav home cta={ZAP} />
     <main id="main-content" tabindex="-1">
-      <!-- ============ HERO · DARK ============ -->
-      <section class="hero" data-theme="dark" id="topo">
-        <div class="nuvem-slot" aria-hidden="true"><div class="nuvem"></div></div>
-        <h1 class="hero-title">
-          <span class="hero-role mono">Web designer e desenvolvedor front-end</span>
-          <span class="line"><em>Design digital</em></span>
-          <span class="line"
-            ><em>&amp; web<b class="dot">.</b></em></span
-          >
-        </h1>
-        <div class="hero-profile">
-                    <div class="hero-intro">
-            <p class="hero-lead">
-              Interfaces, sites, emails e campanhas para marcas e produtos
-              digitais, do layout ao código.
-            </p>
+      <!-- ============ HERO ============ -->
+      <section class="vt-hero" data-theme="dark" id="topo">
+        <div class="vt-cenas">
+          {cenas.map((c, i) => (
+            <div class:list={['vt-cena', !i && 'ativa']} hidden={i > 0}>
+              <picture>
+                <source media={EM_PE} srcset={conjunto(`cena-${c.id}-em-pe`, [480, 750, 1080])} sizes="max(100vw, 46svh)" />
+                <img src={`/assets/home/cena-${c.id}-1440.webp`} srcset={conjunto(`cena-${c.id}`, [1024, 1440, 1920])} sizes="max(100vw, 160svh)" width="1920" height="1200" alt={c.alt} fetchpriority={i ? undefined : 'high'} loading={i ? 'lazy' : 'eager'} decoding="async" />
+              </picture>
+              {c.video && <video muted playsinline loop preload="none" aria-hidden="true" tabindex="-1" data-deitada={`/assets/home/cena-${c.id}.mp4`} data-em-pe={`/assets/home/cena-${c.id}-em-pe.mp4`}></video>}
+            </div>
+          ))}
+        </div>
+        <div class="wrap vt-base">
+          <h1>Sites e identidade visual para a sua empresa</h1>
+          <div class="vt-lado">
+            <p>Sou João Alberto, web designer e desenvolvedor front-end. <br class="vt-ponto" />Você fala direto com quem desenha e programa.</p>
+            <div class="vt-acoes">
+              <a class="btn-sweep" href={ZAP} rel="noopener" target="_blank"><span>Chamar no WhatsApp</span><span aria-hidden="true" class="sweep-ic"><Zap /></span></a>
+              <a class="vt-link" href="#projetos">Ver projetos</a>
+            </div>
+          </div>
+          <div class="vt-troca">
+            <div class="vt-nomes" role="group" aria-label="Projetos em destaque">
+              {cenas.map((c, i) => <button type="button" aria-pressed={String(!i)}><i aria-hidden="true"></i><b>{c.nome}</b><span>{c.tipo}</span></button>)}
+            </div>
+            <button class="vt-pausa" type="button" aria-pressed="false" aria-label="Pausar animações" data-pausar="Pausar animações" data-continuar="Continuar animações"><svg class="p1" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2h3v14H4zM11 2h3v14h-3z"/></svg><svg class="p2" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2l12 7-12 7z"/></svg></button>
           </div>
         </div>
-        <div class="hero-cta">
-          <a class="btn-sweep" href="#projetos"><span>Ver projetos</span><span aria-hidden="true" class="sweep-ic"><i class="fa-solid fa-arrow-right"></i></span></a>
-          <a class="btn-reveal" href="#sobre"
-            ><span class="rv-txt">Sobre mim</span></a
-          >
-        </div>
       </section>
-      <!-- ============ SOBRE · LIGHT ============ -->
-      <section class="about" data-theme="light" id="sobre">
-        <div class="sec-head mono"><span aria-hidden="true" class="sec-ic"><i class="fa-solid fa-user"></i></span><span>SOBRE</span></div>
-        <div class="about-grid">
-          <div class="about-copy">
-            <h2>
-              Do layout<br />ao código<span class="dot">.</span>
-            </h2>
-            <img alt="Foto de João Alberto" class="about-photo" decoding="async" height="300" loading="lazy" src="/assets/img/joao.webp" width="300" />
-            <p>
-              Sou designer e desenvolvedor front-end: desenho a interface e
-              também coloco no ar. Mais recentemente, atuei num time de CRM,
-              criando banners, pop-ups, emails em HTML e a identidade visual de
-              missões, torneios e programas de fidelidade.
-            </p>
-            <p>
-              Antes, passei por agências como diretor de arte e diretor de
-              criação, liderando equipes em projetos de branding, identidade
-              visual e campanhas para diferentes segmentos.
-            </p>
-            <p>
-              Também crio ferramentas e produtos próprios, como o Kompres.
-            </p>
-          </div>
-          
-        </div>
+      <!-- ============ SITES ============ -->
+      <section class="vt-sec" data-theme="dark" id="projetos">
+        <div class="vt-cab"><h2>Sites que eu criei<span class="dot">.</span></h2><p>Desenhados e programados por mim, do layout ao código.</p></div>
+        <ul class="vt-grade vt-2">
+          {sites.map((p) => (
+            <li><a href={`/projetos/sites/${p.id}/`}>
+              <span class="vt-tela"><img src={`/assets/home/obra-${p.id}-768.webp`} srcset={conjunto(`obra-${p.id}`, [480, 768, 1184])} sizes="(min-width: 768px) 592px, 100vw" width="1184" height="888" alt={p.alt} loading="lazy" decoding="async" /><video src={`/assets/home/obra-${p.id}.mp4`} muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video></span>
+              <div class="vt-leg"><h3>{p.nome}</h3><span>{p.tipo}</span></div>
+            </a></li>
+          ))}
+        </ul>
+        <div class="vt-mais"><a class="btn-sweep" href={ZAP} rel="noopener" target="_blank"><span>Quero um site assim</span><span aria-hidden="true" class="sweep-ic"><Zap /></span></a><a class="vt-link" href="/projetos/sites/">Ver todos os sites</a></div>
       </section>
-      <!-- ============ PROJETOS · DARK ============ -->
-      <section
-        class="projects"
-        data-theme="dark"
-        id="projetos"
-      >
-        <div class="sec-head mono">
-          <span aria-hidden="true" class="sec-ic"><i class="fa-solid fa-layer-group"></i></span><span>PROJETOS</span>
-        </div>
-        <h2 class="projects-title">
-          Projetos selecionados<span class="dot">.</span>
-        </h2>
-        <div class="proj-list">
-          <a class="proj" href="./projetos/identidade-visual/">
-            <span class="proj-i mono">/01</span>
-            <div class="proj-thumb">
-              <img
-                alt="Seleção de marcas e aplicações de identidade visual"
-                decoding="async"
-                height="320"
-                loading="lazy"
-                src="./assets/projetos/2-sm.webp"
-                width="480"
-              />
-            </div>
-            <div class="proj-info">
-              <h3>Identidade Visual</h3>
-              <p class="mono">BRANDING · MARCAS</p>
-            </div>
-            <span aria-hidden="true" class="proj-arrow"
-              ><i aria-hidden="true" class="fa-solid fa-arrow-right"></i
-            ></span>
-          </a>
-          <a class="proj" href="./projetos/sites/">
-            <span class="proj-i mono">/02</span>
-            <div class="proj-thumb">
-              <img
-                alt="Prévia da ferramenta web Kompres"
-                decoding="async"
-                height="320"
-                loading="lazy"
-                src="./assets/projetos/3-sm.webp?v=2026121802"
-                width="480"
-              />
-            </div>
-            <div class="proj-info">
-              <h3>Sites</h3>
-              <p class="mono">INSTITUCIONAL · LANDING PAGE · FERRAMENTAS WEB</p>
-            </div>
-            <span aria-hidden="true" class="proj-arrow"
-              ><i aria-hidden="true" class="fa-solid fa-arrow-right"></i
-            ></span>
-          </a>
-          <a class="proj" href="./projetos/email-design/">
-            <span class="proj-i mono">/03</span>
-            <div class="proj-thumb">
-              <img
-                alt="Prévia de emails HTML no modo claro e no escuro"
-                decoding="async"
-                height="320"
-                loading="lazy"
-                src="./assets/projetos/5-sm.webp?v=2026102901"
-                width="480"
-              />
-            </div>
-            <div class="proj-info">
-              <h3>Email Design</h3>
-              <p class="mono">CRM · LANÇAMENTOS · TRANSACIONAIS</p>
-            </div>
-            <span aria-hidden="true" class="proj-arrow"
-              ><i aria-hidden="true" class="fa-solid fa-arrow-right"></i
-            ></span>
-          </a>
-          <a class="proj" href="./projetos/social-media/">
-            <span class="proj-i mono">/04</span>
-            <div class="proj-thumb">
-              <img
-                alt="Mural de posts de redes sociais"
-                decoding="async"
-                height="320"
-                loading="lazy"
-                src="./assets/projetos/6-sm.webp"
-                width="480"
-              />
-            </div>
-            <div class="proj-info">
-              <h3>Social Media</h3>
-              <p class="mono">POSTS · CARROSSÉIS · STORIES</p>
-            </div>
-            <span aria-hidden="true" class="proj-arrow"
-              ><i aria-hidden="true" class="fa-solid fa-arrow-right"></i
-            ></span>
-          </a>
-          <a class="proj" href="./projetos/oab/">
-            <span class="proj-i mono">/05</span>
-            <div class="proj-thumb">
-              <img
-                alt="Aplicações da campanha OAB Pernambuco 2024"
-                decoding="async"
-                height="320"
-                loading="lazy"
-                src="./assets/projetos/4-sm.webp"
-                width="480"
-              />
-            </div>
-            <div class="proj-info">
-              <h3>Campanha OAB/PE</h3>
-              <p class="mono">CAMPANHA 360º · 2024</p>
-            </div>
-            <span aria-hidden="true" class="proj-arrow"
-              ><i aria-hidden="true" class="fa-solid fa-arrow-right"></i
-            ></span>
-          </a>
-          <a class="proj" href="./projetos/igaming/">
-            <span class="proj-i mono">/06</span>
-            <div class="proj-thumb">
-              <img
-                alt="Peças de CRM e gamificação para iGaming"
-                decoding="async"
-                height="320"
-                loading="lazy"
-                src="./assets/projetos/1-sm.webp"
-                width="480"
-              />
-            </div>
-            <div class="proj-info">
-              <h3>iGaming</h3>
-              <p class="mono">BANNERS · POP-UPS · CRM · GAMIFICAÇÃO</p>
-            </div>
-            <span aria-hidden="true" class="proj-arrow"
-              ><i aria-hidden="true" class="fa-solid fa-arrow-right"></i
-            ></span>
-          </a>
-        </div>
-        <div class="projects-more">
-          <a class="btn-sweep" href="./projetos/">
-            <span>Ver todos os projetos</span>
-            <span class="sweep-ic"
-              ><i aria-hidden="true" class="fa-solid fa-arrow-right"></i
-            ></span>
-          </a>
-        </div>
+      <!-- ============ MARCAS ============ -->
+      <section class="vt-sec" data-theme="light" id="marcas">
+        <div class="vt-cab"><h2>Marcas que saem da tela<span class="dot">.</span></h2><p>Logo, cores, tipografia e aplicações, da fachada ao uniforme.</p></div>
+        <ul class="vt-grade vt-misto">
+          {marcas.map((p) => (
+            <li class:list={{ 'vt-larga': p.larga }}><a href={`/projetos/identidade-visual/${p.id}/`}>
+              <span class="vt-tela">{p.larga
+                ? <img src={`/assets/home/marca-${p.id}-768.webp`} srcset={conjunto(`marca-${p.id}`, [480, 768, 1184])} sizes="(min-width: 1024px) 592px, 100vw" width="1184" height="740" alt={p.alt} loading="lazy" decoding="async" />
+                : <img src={`/assets/home/marca-${p.id}-em-pe-400.webp`} srcset={conjunto(`marca-${p.id}-em-pe`, [400, 800])} sizes="(min-width: 1024px) 280px, 50vw" width="800" height="1000" alt={p.alt} loading="lazy" decoding="async" />}</span>
+              <div class="vt-leg"><h3>{p.nome}</h3><span>{p.tipo}</span></div>
+            </a></li>
+          ))}
+        </ul>
+        <div class="vt-mais"><a class="vt-link" href="/projetos/identidade-visual/">Ver todas as marcas</a></div>
+      </section>
+      <!-- ============ IGAMING ============ -->
+      <section class="vt-sec vt-ig" data-theme="dark" id="igaming">
+        <div class="vt-cab"><h2>Personagens com vida própria<span class="dot">.</span></h2><p>Para iGaming, crio mascotes animados, banners, pop-ups, missões e programas de fidelidade.</p></div>
+        <a class="vt-ig-palco vt-grade" href="/projetos/igaming/" aria-label="Ver os projetos de iGaming">
+          {['raposa', 'sorte', 'tigre'].map((m) => (
+            <span class="vt-tela"><img src={`/assets/home/ig-${m}.webp`} width="640" height="800" alt="" loading="lazy" decoding="async" /><video src={`/assets/home/ig-${m}.mp4`} muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video></span>
+          ))}
+        </a>
+        <div class="vt-mais"><a class="vt-link" href="/projetos/igaming/">Ver os projetos de iGaming</a></div>
+      </section>
+      <!-- ============ OUTRAS FRENTES ============ -->
+      <section class="vt-sec" data-theme="dark" id="mais">
+        <div class="vt-cab"><h2>Email, redes e campanhas<span class="dot">.</span></h2><p>O que sua marca precisa depois que o site entra no ar.</p></div>
+        <ul class="vt-grade vt-3 vt-frentes">
+          {frentes.map((p) => (
+            <li><a href={p.href}><span class="vt-tela"><img src={p.img} width="480" height="320" alt="" loading="lazy" decoding="async" /></span><div class="vt-leg"><h3>{p.nome}</h3></div><p>{p.texto}</p></a></li>
+          ))}
+        </ul>
       </section>
       <!-- ============ SERVIÇOS (resumo) ============ -->
       <section class="services" data-theme="dark" id="servicos">
@@ -373,24 +288,43 @@ export const page = {
 </div>
         <p class="brief-cta">Na dúvida sobre o que pedir? Me conta a ideia e eu ajudo a escolher. <a class="brief-open" href="https://wa.me/5581988780144?text=Oi%20Jo%C3%A3o!" rel="noopener" target="_blank">Começar meu projeto</a></p>
         </section>
-      <!-- ============ COMO EU FAÇO · LIGHT ============ -->
-      <section class="services services--build" data-theme="light" id="como-faco">
-        <div class="services-build">
-          <h2 class="projects-title services-title">Como eu faço<span class="dot">.</span></h2>
-          <p class="services-lead">Escolho a ferramenta pelo que o projeto precisa, não o contrário. Estas são as que uso no dia a dia.</p>
-          <div class="build-groups">
-<div class="build-group"><h3>Design & identidade</h3><ul class="build-chips"><li>Figma</li><li>Photoshop</li><li>Illustrator</li><li>Identidade visual</li></ul></div>
-<div class="build-group"><h3>Desenvolvimento web</h3><ul class="build-chips"><li>HTML & CSS</li><li>JavaScript</li><li>Astro</li><li>GSAP</li><li>Three.js</li><li>Git & GitHub</li><li>Netlify</li></ul></div>
-<div class="build-group"><h3>Email & CRM</h3><ul class="build-chips"><li>Email HTML</li><li>Gmail e Outlook</li><li>Gamificação</li><li>Programas de fidelidade</li></ul></div>
-<div class="build-group"><h3>IA aplicada</h3><ul class="build-chips"><li>IA no desenvolvimento</li><li>Imagens e key visuals com IA</li></ul></div>
-</div>
-        <p class="brief-cta">Não precisa entender de ferramenta: essa parte fica comigo. <a class="brief-open" href="https://wa.me/5581988780144?text=Oi%20Jo%C3%A3o!" rel="noopener" target="_blank">Começar meu projeto</a></p>
-        </div>
-        <div class="projects-more">
-          <a class="btn-sweep" href="/criacao-de-sites/">
-            <span>Ver como funciona</span>
-            <span class="sweep-ic"><i aria-hidden="true" class="fa-solid fa-arrow-right"></i></span>
-          </a>
+      <!-- ============ COMO FUNCIONA ============ -->
+      <section class="vt-sec" data-theme="light" id="como-faco">
+        <div class="vt-cab"><h2>Da conversa ao site no ar<span class="dot">.</span></h2><p>Escopo, prazo e valor definidos antes de começar.</p></div>
+        <ol class="vt-passos">
+          <li><h3>Conversa</h3><p>Entendo o seu negócio, quem você quer alcançar e o que o site precisa resolver.</p></li>
+          <li><h3>Proposta</h3><p>Você recebe escopo, prazo e valor. Sem surpresa no meio do caminho.</p></li>
+          <li><h3>Design e código</h3><p>Desenho o layout, ajustamos juntos e eu desenvolvo, testando no celular e no computador.</p></li>
+          <li><h3>Site no ar</h3><p>Publico, conecto o domínio e deixo tudo pronto para o Google encontrar.</p></li>
+        </ol>
+        <div class="vt-mais"><a class="btn-sweep" href={ZAP} rel="noopener" target="_blank"><span>Contar minha ideia</span><span aria-hidden="true" class="sweep-ic"><Zap /></span></a><a class="vt-link" href="/criacao-de-sites/">Ver como funciona</a></div>
+      </section>
+      <!-- ============ SOBRE ============ -->
+      <section class="about" data-theme="dark" id="sobre">
+        <div class="sec-head mono"><span aria-hidden="true" class="sec-ic"><i class="fa-solid fa-user"></i></span><span>SOBRE</span></div>
+        <div class="about-grid">
+          <div class="about-copy">
+            <h2>
+              Do layout<br />ao código<span class="dot">.</span>
+            </h2>
+            <img alt="Foto de João Alberto" class="about-photo" decoding="async" height="976" loading="lazy" sizes="(min-width: 768px) 400px, 176px" src="/assets/img/joao-retrato-976.webp" srcset="/assets/img/joao-retrato-480.webp 480w, /assets/img/joao-retrato-976.webp 976w" width="976" />
+            <p>
+              Sou designer e desenvolvedor front-end, com mais de 5 anos de experiência: desenho a interface e
+              também coloco no ar. Mais recentemente, atuei num time de CRM,
+              criando banners, pop-ups, emails em HTML e a identidade visual de
+              missões, torneios e programas de fidelidade.
+            </p>
+            <p>
+              Antes, passei por agências como diretor de arte e diretor de
+              criação, liderando equipes em projetos de branding, identidade
+              visual e campanhas para diferentes segmentos.
+            </p>
+            <p>
+              Também crio ferramentas e produtos próprios, como o Kompres. No dia a dia
+              uso Figma, Photoshop, Illustrator, Astro, JavaScript e IA.
+            </p>
+          </div>
+          
         </div>
       </section>
       <!-- ============ DO BLOG · DARK ============ -->
@@ -404,7 +338,7 @@ export const page = {
             <p class="services-lead">O que aprendo nos projetos, escrito para quem cria: sites, front-end, design, email HTML e CRM.</p>
           </div>
         </div>
-        <ul class="home-blog-list"><li><a class="home-blog-card" href="/blog/botao-email-outlook-vml/"><span class="home-blog-cover"><img alt="" decoding="async" height="400" loading="lazy" src="https://joaoa.com.br/blog/_astro/botao-email-outlook-vml.D3sFkeNZ_Z1MS3rR.webp" width="640"/></span><span class="home-blog-meta mono">Email HTML · 3 min de leitura</span><strong><span>Botão de email que funciona no Outlook: o guia do VML</span></strong><time datetime="2026-09-29">29 set. 2026</time></a></li><li><a class="home-blog-card" href="/blog/email-modo-escuro/"><span class="home-blog-cover"><img alt="" decoding="async" height="400" loading="lazy" src="https://joaoa.com.br/blog/_astro/email-modo-escuro.CyrpmBpO_Z1wE1xL.webp" width="640"/></span><span class="home-blog-meta mono">Email HTML · 3 min de leitura</span><strong><span>Email no modo escuro: como evitar que sua campanha quebre</span></strong><time datetime="2026-09-29">29 set. 2026</time></a></li><li><a class="home-blog-card" href="/blog/ia-generativa-direcao-de-arte/"><span class="home-blog-cover"><img alt="" decoding="async" height="400" loading="lazy" src="https://joaoa.com.br/blog/_astro/ia-generativa-direcao-de-arte.x1-TSH0w_ZOfAsT.webp" width="640"/></span><span class="home-blog-meta mono">Design &amp; Marca · 3 min de leitura</span><strong><span>IA generativa na direção de arte: onde ajuda e onde atrapalha</span></strong><time datetime="2026-09-29">29 set. 2026</time></a></li></ul>
+        <ul class="home-blog-list"><li><a class="home-blog-card" href="/blog/pop-up-que-converte-sem-irritar/"><span class="home-blog-cover"><img alt="" decoding="async" height="400" loading="lazy" src="https://joaoa.com.br/blog/_astro/pop-up-que-converte-sem-irritar.DxTn6M07_1YVmVv.webp" width="640"/></span><span class="home-blog-meta mono">CRM &amp; Gamificação · 5 min de leitura</span><strong><span>Pop-up que converte sem irritar: quando, onde e como mostrar</span></strong><time datetime="2026-12-15">15 dez. 2026</time></a></li><li><a class="home-blog-card" href="/blog/banners-para-web-tamanhos-formatos-peso/"><span class="home-blog-cover"><img alt="" decoding="async" height="400" loading="lazy" src="https://joaoa.com.br/blog/_astro/banners-para-web-tamanhos-formatos-peso.NFDTNTnp_1cand4.webp" width="640"/></span><span class="home-blog-meta mono">Web &amp; Ferramentas · 7 min de leitura</span><strong><span>Como preparar banners para web: tamanhos, formatos e peso</span></strong><time datetime="2026-11-30">30 nov. 2026</time></a></li><li><a class="home-blog-card" href="/blog/identidade-visual-o-que-inclui/"><span class="home-blog-cover"><img alt="" decoding="async" height="400" loading="lazy" src="https://joaoa.com.br/blog/_astro/identidade-visual-o-que-inclui.DpMtXJkr_1e9CpA.webp" width="640"/></span><span class="home-blog-meta mono">Design &amp; Marca · 5 min de leitura</span><strong><span>Identidade visual completa: o que uma marca pequena realmente precisa</span></strong><time datetime="2026-11-10">10 nov. 2026</time></a></li></ul>
         <div class="projects-more">
           <a class="btn-sweep" href="/blog/">
             <span>Ver todos os posts</span>
@@ -493,6 +427,7 @@ export const page = {
     <script is:inline defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
     <script is:inline defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js"></script>
     <script is:inline src="/main.js" type="module"></script>
+    <script is:inline src="/assets/js/home-vitrine.js" defer></script>
   <script is:inline src="/assets/js/lang-menu.js" defer></script>
   <script is:inline src="/assets/js/brief.js" defer></script>
   <script is:inline src="/assets/js/services-list.js" defer></script>

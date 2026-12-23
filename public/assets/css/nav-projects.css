@@ -109,15 +109,30 @@
   text-decoration: none;
 }
 
-.proj-menu-card img {
+.proj-menu-img {
+  position: relative;
   display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 3 / 2;
-  border-radius: var(--radius-md);
-  object-fit: cover;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--radius-sm);
   background: var(--paper);
-  transition: transform var(--dur-base) var(--ease-out);
+  transition: filter var(--dur-base) var(--ease-out);
+}
+
+.proj-menu-img :is(img, video) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.proj-menu-img video {
+  opacity: 0;
+}
+
+.proj-menu-img video.tocou {
+  opacity: 1;
 }
 
 .proj-menu-card strong {
@@ -137,10 +152,6 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .proj-menu-card:hover img {
-    transform: translateY(-3px);
-  }
-
   .proj-menu-card:hover strong {
     text-decoration: underline;
     text-underline-offset: 3px;
@@ -171,7 +182,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .proj-menu,
-  .proj-menu-card img,
+  .proj-menu-img,
   .nav-proj > a::after {
     transition: none;
   }
@@ -216,12 +227,6 @@
   transition: background-color var(--dur-base) var(--ease-out);
 }
 
-.proj-menu-card img {
-  aspect-ratio: 16 / 10;
-  border-radius: var(--radius-sm);
-  transition: filter var(--dur-base) var(--ease-out);
-}
-
 .proj-menu-card strong {
   margin: var(--space-3) .15rem .15rem;
   font-size: var(--fs-small);
@@ -234,8 +239,7 @@
 
 /* hover: o card ganha um fundo suave, sem sublinhado nem movimento */
 @media (hover: hover) and (pointer: fine) {
-  .proj-menu-card:hover img {
-    transform: none;
+  .proj-menu-card:hover .proj-menu-img {
     filter: brightness(1.04);
   }
 

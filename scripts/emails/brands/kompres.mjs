@@ -51,7 +51,7 @@ function layout({ lang, art, artAlt, artBg, kicker, title, intro, content, cta, 
 </td></tr>
 <tr><td class="dm-card" style="background:${C.card};border-radius:20px;overflow:hidden;">
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
-    <tr><td style="background:${artBg};border-radius:20px 20px 0 0;"><img class="fluid" src="${assets}/${art}.png" width="600" height="320" alt="${esc(artAlt)}" style="width:100%;max-width:600px;height:auto;border-radius:20px 20px 0 0;"></td></tr>
+    <tr><td style="background:${artBg};border-radius:20px 20px 0 0;"><img class="fluid" src="${assets}/${art}.jpg" width="600" height="340" alt="${esc(artAlt)}" style="width:100%;max-width:600px;height:auto;border-radius:20px 20px 0 0;"></td></tr>
     <tr><td class="px" style="padding:36px 40px 8px;">
       <p class="dm-green" style="margin:0 0 12px;font-family:${MONO};font-size:12px;letter-spacing:2px;text-transform:uppercase;color:${C.green};">${esc(kicker)}</p>
       <h1 class="h1 dm-text" style="margin:0 0 16px;font-family:${HEAD};font-size:36px;line-height:42px;font-weight:800;letter-spacing:-0.5px;color:${C.ink};">${esc(title)}</h1>
@@ -125,7 +125,7 @@ export const emails = [
       pt: {
         subject: 'Novo no Kompres: remova o fundo de qualquer imagem',
         preheader: 'Com IA, direto no navegador, sem enviar a foto para nenhum servidor.',
-        artAlt: 'Antes e depois: um frasco de produto com fundo bege de um lado e com fundo transparente do outro.',
+        artAlt: 'Antes e depois: um tênis vermelho sobre a mesa de um lado e com fundo transparente do outro.',
         kicker: 'Nova ferramenta',
         title: 'Fundo removido em segundos.',
         intro: 'Foto de produto para a loja, foto de perfil, recorte para uma arte: agora o Kompres tira o fundo da imagem e entrega um **PNG transparente**, pronto para usar.',
@@ -140,7 +140,7 @@ export const emails = [
       en: {
         subject: 'New on Kompres: remove the background from any image',
         preheader: 'AI-powered, right in your browser. Your photo never leaves your device.',
-        artAlt: 'Before and after: a product bottle on a beige background on one side and on a transparent background on the other.',
+        artAlt: 'Before and after: red sneakers on a table on one side and on a transparent background on the other.',
         kicker: 'New tool',
         title: 'Background gone in seconds.',
         intro: 'Product shots for your store, a profile picture, a cut-out for a design: Kompres now removes the background and gives you a **transparent PNG**, ready to use.',
@@ -155,7 +155,7 @@ export const emails = [
     },
     render(lang, c, assets) {
       return layout({
-        lang, assets, art: 'remover-fundo', artAlt: c.artAlt, artBg: C.ink,
+        lang, assets, art: 'fundo-removido', artAlt: c.artAlt, artBg: C.ink,
         kicker: c.kicker, title: c.title, intro: c.intro,
         content: bullets(c.bullets),
         cta: { href: `${SITE}/remover-fundo/`, label: c.cta },
@@ -170,7 +170,7 @@ export const emails = [
       pt: {
         subject: 'Dica: imagens no peso exato que você precisa',
         preheader: 'Diga o limite (ex.: 200 KB) e o Kompres encontra a melhor qualidade que cabe nele.',
-        artAlt: 'Um arquivo de imagem de 2 MB virando um arquivo de 200 KB.',
+        artAlt: 'A mesma foto de um barco na praia em dois tamanhos: 2 MB e 200 KB.',
         kicker: 'Dica rápida',
         title: 'Defina o peso. O Kompres faz o resto.',
         intro: 'Muito site, email e plataforma de anúncio limita o tamanho dos arquivos. Em vez de testar qualidade por qualidade, informe o limite e o Kompres comprime cada imagem até caber.',
@@ -185,7 +185,7 @@ export const emails = [
       en: {
         subject: 'Tip: images at the exact file size you need',
         preheader: 'Set a limit (say, 200 KB) and Kompres finds the best quality that fits.',
-        artAlt: 'A 2 MB image file turning into a 200 KB file.',
+        artAlt: 'The same photo of a boat on the beach at two sizes: 2 MB and 200 KB.',
         kicker: 'Quick tip',
         title: 'Set the size. Kompres does the rest.',
         intro: 'Lots of websites, email tools and ad platforms cap file sizes. Instead of trying one quality setting after another, set the limit and Kompres compresses each image until it fits.',
@@ -200,7 +200,7 @@ export const emails = [
     },
     render(lang, c, assets) {
       return layout({
-        lang, assets, art: 'tamanho-alvo', artAlt: c.artAlt, artBg: C.lime,
+        lang, assets, art: 'peso-exato', artAlt: c.artAlt, artBg: C.lime,
         kicker: c.kicker, title: c.title, intro: c.intro,
         content: steps(c.steps),
         cta: { href: `${SITE}/`, label: c.cta },
@@ -215,7 +215,7 @@ export const emails = [
       pt: {
         subject: 'Tudo o que o Kompres faz com PDF',
         preheader: 'Comprimir, dividir, juntar imagens e mais, sem enviar o arquivo para lugar nenhum.',
-        artAlt: 'Várias páginas soltas e um documento PDF já organizado.',
+        artAlt: 'Três fotos soltas ao lado de um documento PDF já montado com elas.',
         kicker: 'Ferramentas de PDF',
         title: 'Seus PDFs, resolvidos no navegador.',
         intro: 'Contrato pesado demais para o email, uma página que precisa sair, fotos que viram um documento só: o Kompres resolve sem instalar nada e sem enviar o arquivo para servidor.',
@@ -231,7 +231,7 @@ export const emails = [
       en: {
         subject: 'Everything Kompres does with PDFs',
         preheader: 'Compress, split, merge images and more, without uploading your file anywhere.',
-        artAlt: 'Several loose pages and an organized PDF document.',
+        artAlt: 'Three loose photos next to a PDF document built with them.',
         kicker: 'PDF tools',
         title: 'Your PDFs, sorted in the browser.',
         intro: 'A contract too heavy to email, one page that has to go, photos that should be a single document: Kompres handles it with nothing to install and no upload to a server.',
@@ -251,7 +251,7 @@ export const emails = [
       <p class="dm-muted" style="margin:0;font-family:${TEXT};font-size:16px;line-height:24px;color:${C.muted};">${rich(c.more)}</p>
     </td></tr>`;
       return layout({
-        lang, assets, art: 'pdf', artAlt: c.artAlt, artBg: C.card,
+        lang, assets, art: 'fotos-em-pdf', artAlt: c.artAlt, artBg: C.ink,
         kicker: c.kicker, title: c.title, intro: c.intro,
         content: tiles(c.tiles.map((x) => ({ ...x, href: `${SITE}${x.path}` }))) + more,
         cta: { href: `${SITE}/pdf/`, label: c.cta },
@@ -269,6 +269,7 @@ export function build(email, lang, assets) {
     preheader: c.preheader,
     bg: C.paper,
     dark: DARK,
+    css: 'h1 { text-wrap: balance; } p { text-wrap: pretty; }',
     body: email.render(lang, c, assets),
   }).replace('</head>', `${FONTS}\n</head>`);
 }

@@ -1,6 +1,6 @@
 # João Alberto
 
-> Designer e desenvolvedor front-end em Recife (PE, Brasil). Cria sites, landing pages, interfaces e emails HTML do layout ao código, e atende empresas de todo o Brasil, com todo o processo online. Vem da direção de arte e do branding, então também cria a identidade visual junto com o site. English version: https://joaoa.com.br/en/
+> Designer e desenvolvedor front-end em Recife (PE, Brasil), com mais de 5 anos de experiência. Cria sites, landing pages, interfaces e emails HTML do layout ao código, e atende empresas de todo o Brasil, com todo o processo online. Vem da direção de arte e do branding, então também cria a identidade visual junto com o site. English version: https://joaoa.com.br/en/
 
 Contato: WhatsApp +55 81 98878-0144 · joaoams6@gmail.com · LinkedIn https://www.linkedin.com/in/joaoa210/ · GitHub https://github.com/joaoa21 · Behance https://www.behance.net/joaoa21 · Instagram https://www.instagram.com/joaoalbertoms2/
 
@@ -10,7 +10,7 @@ Contato: WhatsApp +55 81 98878-0144 · joaoams6@gmail.com · LinkedIn https://ww
 - [Criação de landing page](https://joaoa.com.br/criacao-de-landing-page/): páginas focadas em uma ação (vender, captar contatos, divulgar uma campanha), do design ao código.
 - [Criação de identidade visual](https://joaoa.com.br/identidade-visual/): logo e símbolo, cores, tipografia, papelaria, fachada, uniforme e redes sociais; também redesenho de marca.
 - [Criação de email HTML](https://joaoa.com.br/email-html/): emails responsivos, com modo escuro e compatíveis com Gmail e Outlook, para campanhas, CRM, transacionais e newsletters; design e HTML ou só o HTML.
-- [Artes para shows e festas](https://joaoa.com.br/artes-para-shows-e-festas/): peças para divulgar shows, festas, festivais e camarotes nas redes sociais (anúncio, atrações, lotes, contagem regressiva, pontos de venda), com exemplos de eventos em Recife e no litoral de Pernambuco.
+- [Artes para shows e festas](https://joaoa.com.br/artes-para-shows-e-festas/): peças para divulgar shows, festas, festivais e camarotes nas redes sociais (anúncio, atrações, lotes, contagem regressiva, pontos de venda, outdoor) e site do evento, como o da Mansão Moendo na Ladeira, com exemplos de eventos em Recife e no litoral de Pernambuco.
 - Todo site sai com a base de SEO pronta: títulos e descrições, mapa do site, desempenho otimizado e cadastro no Google Search Console.
 - Preço e prazo dependem do projeto: depois de uma conversa rápida, ele envia uma proposta com escopo, prazo e valor definidos antes de começar.
 - Dá para incluir um painel para o cliente editar textos e imagens, ou combinar as atualizações com ele.
@@ -20,6 +20,7 @@ Contato: WhatsApp +55 81 98878-0144 · joaoams6@gmail.com · LinkedIn https://ww
 - [Todos os projetos](https://joaoa.com.br/projetos/): design digital, sites, identidade visual, campanhas, CRM e gamificação.
 - [Sites](https://joaoa.com.br/projetos/sites/): sites e experiências digitais, do conceito e design à implementação.
 - [Mentor Money](https://joaoa.com.br/projetos/sites/mentor-money/): landing page de um assistente financeiro com IA no WhatsApp e no app, com cenas animadas pela rolagem, do design no Figma ao código e à publicação.
+- [Mansão Moendo na Ladeira](https://joaoa.com.br/projetos/sites/mansao-moendo/): site de um day use no Carnaval de Olinda, da programação ao ingresso, com cenas animadas pela rolagem.
 - [Allure](https://joaoa.com.br/projetos/sites/allure/): site institucional de limpeza com drone e conservação, com serviços em tela cheia que se substituem pela rolagem.
 - [Ide Sertão Café](https://joaoa.com.br/projetos/sites/ide-sertao/): landing page de um café missionário de Recife, com cenas pela rolagem e pedido montado direto no WhatsApp.
 - [Portal do Debate](https://joaoa.com.br/projetos/sites/portal-do-debate/): blog de jornalismo político de Pernambuco, em WordPress com tema próprio feito do zero, sem page builder.
@@ -27,9 +28,8 @@ Contato: WhatsApp +55 81 98878-0144 · joaoams6@gmail.com · LinkedIn https://ww
 - [Novo Save (site)](https://joaoa.com.br/projetos/sites/novo-save/): portal de games com cara de revista: manchete, últimas notícias, guias, reviews e uma página por jogo, com painel de publicação e busca.
 - [Clube de Ouro](https://joaoa.com.br/projetos/sites/clube-de-ouro/): programa de fidelidade com dez níveis, leaderboard e loja de recompensas, desenhado e programado do layout ao código.
 - [Kompres](https://joaoa.com.br/projetos/sites/kompres/): mais de 30 ferramentas de imagem e PDF que rodam no navegador: comprimir, converter, redimensionar, recortar, marca d'água, remover fundo e melhorar resolução com IA, juntar, dividir, organizar, comprimir e assinar PDFs.
-- [Email Design](https://joaoa.com.br/projetos/email-design/): emails HTML responsivos, com modo escuro e compatíveis com o Outlook: campanhas de CRM em produção e sequências para SaaS, e-commerce, finanças e seguros e newsletters. Versão em inglês: https://joaoa.com.br/en/projects/email-design/
+- [Email Design](https://joaoa.com.br/projetos/email-design/): emails HTML responsivos, com modo escuro e compatíveis com o Outlook: sequências para lojas, produtos digitais, serviços e eventos, newsletters e campanhas de CRM em produção. Versão em inglês: https://joaoa.com.br/en/projects/email-design/
 - [Identidade Visual](https://joaoa.com.br/projetos/identidade-visual/): identidades visuais do símbolo às aplicações (cores, tipografia, papelaria, fachada, uniforme e redes). Versão em inglês: https://joaoa.com.br/en/projects/brand-identity/
-- [MS Corretora](https://joaoa.com.br/projetos/identidade-visual/ms-corretora/): identidade visual (seguros). A MS Corretora atua há mais de 15 anos com seguros de vida, auto, residencial, moto, viagem e empresarial.
 - [Novo Save](https://joaoa.com.br/projetos/identidade-visual/novo-save/): identidade visual (mídia). O Novo Save é um portal independente de games: notícias selecionadas, guias que resolvem e recomendações honestas.
 - [Mind](https://joaoa.com.br/projetos/identidade-visual/mind/): identidade visual (infraestrutura). A Mind estrutura e otimiza negócios em infraestrutura, nos setores portuário, aeroportuário, rodoviário, de saneamento e de energia.
 - [Weld Inox](https://joaoa.com.br/projetos/identidade-visual/weld-inox/): identidade visual (indústria). A Weld Inox trabalha com soldas e abrasivos e é conduzida pela família do fundador. O novo símbolo parte da letra W da marca antiga, ganha pontas de eletrodo e um círculo que fala de continuidade.
@@ -39,8 +39,8 @@ Contato: WhatsApp +55 81 98878-0144 · joaoams6@gmail.com · LinkedIn https://ww
 - [Supermercado O Cestão](https://joaoa.com.br/projetos/identidade-visual/supermercado-cestao/): identidade visual (varejo). O Cestão é o supermercado do bairro, com oferta nova toda semana. A marca junta um C laranja e uma cesta de compras, e vira fachada, sacola, uniforme e uma campanha para cada dia.
 - [Venda Bar Arretado](https://joaoa.com.br/projetos/identidade-visual/venda-bar-arretado/): identidade visual (bar). A Venda é o bar de esquina com cara de bodega do sertão. A marca recorta o nome à mão, como letreiro pintado, e espalha sol, cacto, lua e beija-flor pelos cardápios e porta-copos.
 - [DuoPlay](https://joaoa.com.br/projetos/identidade-visual/duoplay/): identidade visual (streaming). A DuoPlay é um canal de lives e vídeos feito por uma dupla. O símbolo junta dois plays interligados, a parceria da dupla e o play dos jogos, das lives e dos vídeos.
-- [Social Media](https://joaoa.com.br/projetos/social-media/): design para redes sociais: posts, carrosséis, stories e campanhas para varejo, saúde, serviços, eventos e shows. Versão em inglês: https://joaoa.com.br/en/projects/social-media/
-- [Campanha OAB/PE](https://joaoa.com.br/projetos/oab/): identidade visual e comunicação 360º para campanha à presidência da OAB Pernambuco.
+- [Social Media](https://joaoa.com.br/projetos/social-media/): design para redes sociais: posts, carrosséis, stories e campanhas para varejo, saúde, serviços, eventos e shows. Inclui a campanha à presidência da OAB Pernambuco em 2024, com identidade, digital, impressos e site. Versão em inglês: https://joaoa.com.br/en/projects/social-media/
+- [Artes para shows e festas](https://joaoa.com.br/artes-para-shows-e-festas/): peças para divulgar shows, festas, festivais e camarotes em Recife e no litoral de Pernambuco. Versão em inglês: https://joaoa.com.br/en/event-artwork/
 - [Criativos para iGaming](https://joaoa.com.br/projetos/igaming/): mascotes para bets e cassinos, cards de jogos, banners, pop-ups interativos, gamificação, programa de fidelidade e emails de CRM.
 
 ## Blog
