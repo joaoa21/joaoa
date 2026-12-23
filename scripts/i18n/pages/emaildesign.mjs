@@ -35,7 +35,7 @@ export default {
   dict: {
     ...cards,
     'Email Design: emails HTML para CRM e marketing | João Alberto': 'Email Design: HTML emails for CRM and marketing | João Alberto',
-    'Portfólio de email design de João Alberto: emails HTML responsivos, com modo escuro e compatíveis com o Outlook, para CRM, lançamentos, transacionais e newsletters.': 'Email design portfolio by João Alberto: responsive HTML emails with dark mode and Outlook support, for CRM, launches, transactional emails and newsletters.',
+    'Portfólio de email design de João Alberto: emails HTML responsivos, com modo escuro e prontos para o Outlook, de CRM, lançamentos, transacionais e newsletters.': 'Email design portfolio by João Alberto: responsive HTML emails with dark mode and Outlook support, for CRM, launches, transactional emails and newsletters.',
     'Emails HTML de João Alberto no modo claro, no escuro e no celular': 'HTML emails by João Alberto in light mode, dark mode and on mobile',
     'Email Design': 'Email Design',
     'Emails HTML que funcionam do Gmail ao Outlook, no modo claro e no escuro. Sequências para lojas, produtos, serviços e eventos, e campanhas de CRM em produção.': 'HTML emails that work from Gmail to Outlook, in light and dark mode. Sequences for stores, products, services and events, plus CRM campaigns in production.',
@@ -64,7 +64,7 @@ export default {
   },
   jsonDict: {
     'Email Design | João Alberto': 'Email Design | João Alberto',
-    'Portfólio de email design de João Alberto: emails HTML responsivos, com modo escuro e compatíveis com o Outlook, para CRM, lançamentos, transacionais e newsletters.': 'Email design portfolio by João Alberto: responsive HTML emails with dark mode and Outlook support, for CRM, launches, transactional emails and newsletters.',
+    'Portfólio de email design de João Alberto: emails HTML responsivos, com modo escuro e prontos para o Outlook, de CRM, lançamentos, transacionais e newsletters.': 'Email design portfolio by João Alberto: responsive HTML emails with dark mode and Outlook support, for CRM, launches, transactional emails and newsletters.',
     'Email HTML': 'HTML email',
   },
 };

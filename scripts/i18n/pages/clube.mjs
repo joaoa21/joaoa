@@ -6,7 +6,7 @@ export default {
   keep: ['Clube de Ouro', 'Clube de', 'MS Corretora'],
   // dados estruturados (CreativeWork)
   jsonDict: {
-    'Clube de Ouro: programa de fidelidade com dez níveis, leaderboard e loja de recompensas para uma plataforma de iGaming, desenhado e programado do layout ao código.': 'Clube de Ouro: a loyalty program with ten levels, a leaderboard and a rewards store for an iGaming platform, designed and coded from layout to code.',
+    'Clube de Ouro: programa de fidelidade com dez níveis, leaderboard e loja de recompensas para uma plataforma de iGaming, do layout ao código.': 'Clube de Ouro: a loyalty program with ten levels, a leaderboard and a rewards store for an iGaming platform, designed and coded from layout to code.',
     'Produto digital': 'Digital product',
   },
   dict: {
@@ -58,7 +58,7 @@ export default {
     'Outro site, outra ideia.': 'Another website, another idea.',
     'Voltar aos sites': 'Back to websites',
     'Vamos criar seu próximo site': "Let's build your next website",
-    'Clube de Ouro: programa de fidelidade com dez níveis, leaderboard e loja de recompensas para uma plataforma de iGaming, desenhado e programado do layout ao código.': 'Clube de Ouro: a loyalty program with ten levels, a leaderboard and a rewards store for an iGaming platform, designed and coded from layout to code.',
+    'Clube de Ouro: programa de fidelidade com dez níveis, leaderboard e loja de recompensas para uma plataforma de iGaming, do layout ao código.': 'Clube de Ouro: a loyalty program with ten levels, a leaderboard and a rewards store for an iGaming platform, designed and coded from layout to code.',
     'Página inicial do Clube de Ouro, programa de fidelidade gamificado': 'Clube de Ouro home page, a gamified loyalty program',
     'Página inicial do Clube de Ouro: boas-vindas, nível atual do jogador e progresso': 'Clube de Ouro home page: welcome, the player’s current level and progress',
     'Navegação para a página anterior': 'Navigation to the previous page',

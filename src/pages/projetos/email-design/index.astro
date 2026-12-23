@@ -14,7 +14,7 @@ const emails = await emailSections();
 export const page = {
   updated: "2026-12-23",
   title: "Email Design: emails HTML para CRM e marketing | João Alberto",
-  description: "Portfólio de email design de João Alberto: emails HTML responsivos, com modo escuro e compatíveis com o Outlook, para CRM, lançamentos, transacionais e newsletters.",
+  description: "Portfólio de email design de João Alberto: emails HTML responsivos, com modo escuro e prontos para o Outlook, de CRM, lançamentos, transacionais e newsletters.",
   ogImage: "/assets/img/og-email-design.jpg?v=2026122302",
   ogImageAlt: "Emails HTML de João Alberto no modo claro, no escuro e no celular",
 };
@@ -43,26 +43,58 @@ export const page = {
 <Fragment slot="head">
 <link href="/assets/css/icons.css" rel="stylesheet"/>
 <link href="/assets/css/hub.css" rel="stylesheet"/>
-<script is:inline type="application/ld+json">{
+<script is:inline type="application/ld+json">
+{
   "@context": "https://schema.org",
-  "@type": "CollectionPage",
-  "name": "Email Design | João Alberto",
-  "description": "Portfólio de email design de João Alberto: emails HTML responsivos, com modo escuro e compatíveis com o Outlook, para CRM, lançamentos, transacionais e newsletters.",
-  "url": "https://joaoa.com.br/projetos/email-design/",
-  "inLanguage": "pt-BR",
-  "isPartOf": {
-    "@id": "https://joaoa.com.br/#website"
-  },
-  "author": {
-    "@id": "https://joaoa.com.br/#person"
-  },
-  "about": ["Email marketing", "Email HTML", "CRM"]
-}</script>
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "name": "Email Design | João Alberto",
+      "description": "Portfólio de email design de João Alberto: emails HTML responsivos, com modo escuro e prontos para o Outlook, de CRM, lançamentos, transacionais e newsletters.",
+      "url": "https://joaoa.com.br/projetos/email-design/",
+      "inLanguage": "pt-BR",
+      "isPartOf": {
+        "@id": "https://joaoa.com.br/#website"
+      },
+      "author": {
+        "@id": "https://joaoa.com.br/#person"
+      },
+      "about": [
+        "Email marketing",
+        "Email HTML",
+        "CRM"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Início",
+          "item": "https://joaoa.com.br/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Projetos",
+          "item": "https://joaoa.com.br/projetos/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Email Design",
+          "item": "https://joaoa.com.br/projetos/email-design/"
+        }
+      ]
+    }
+  ]
+}
+</script>
 <link href="/assets/css/igaming.css" rel="stylesheet"/>
 <link href="/assets/css/email-design.css" rel="stylesheet"/>
 <link rel="stylesheet" href="/assets/css/contact-socials.css"/>
 <MenuCss />
-<script is:inline type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Início", "item": "https://joaoa.com.br/"}, {"@type": "ListItem", "position": 2, "name": "Projetos", "item": "https://joaoa.com.br/projetos/"}, {"@type": "ListItem", "position": 3, "name": "Email Design", "item": "https://joaoa.com.br/projetos/email-design/"}]}</script>
 </Fragment>
 <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
 <!-- ============ HUD ============ -->

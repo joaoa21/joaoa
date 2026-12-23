@@ -42,7 +42,6 @@ const zap = `https://wa.me/5581988780144?text=${encodeURIComponent(mensagem).rep
 
 const { name, ...resto } = obra;
 const trabalho = {
-  '@context': 'https://schema.org',
   '@type': 'CreativeWork',
   name,
   mainEntityOfPage: url,
@@ -53,11 +52,11 @@ const trabalho = {
   inLanguage: 'pt-BR',
 };
 const trilha = {
-  '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
   itemListElement: [['Início', '/'], ['Projetos', '/projetos/'], [t.trilha, t.hub], [nome, path]]
     .map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: SITE + u })),
 };
+const schema = JSON.stringify({ '@context': 'https://schema.org', '@graph': [trabalho, trilha] }, null, 2);
 const css = ['case', 'portfolio', 'sites', video && 'case-video', 'case-vitrine'].filter(Boolean);
 ---
 <Base {...page}>
@@ -77,8 +76,7 @@ const css = ['case', 'portfolio', 'sites', video && 'case-video', 'case-vitrine'
 {css.map((c) => <link href={`/assets/css/${c}.css`} rel="stylesheet"/>)}
 <link rel="stylesheet" href="/assets/css/contact-socials.css"/>
 <MenuCss />
-<script is:inline type="application/ld+json" set:html={JSON.stringify(trabalho, null, 2)} />
-<script is:inline type="application/ld+json" set:html={JSON.stringify(trilha, null, 2)} />
+<script is:inline type="application/ld+json" set:html={schema} />
 </Fragment>
 <a class="skip-link" href="#conteudo">Ir para o conteúdo</a><Hud /><SiteNav current="projetos" /><main class={`case-shell ${t.classe}${tema ? ' ' + tema : ''}`} id="conteudo">
 <section class={`cx-abre ${abre.modo}`}>

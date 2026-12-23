@@ -37,75 +37,103 @@ export const page = {
 <link href="/assets/css/icons.css" rel="stylesheet"/>
 <link href="/assets/css/hub.css" rel="stylesheet"/>
 <link href="/assets/css/hub-vitrine.css" rel="stylesheet"/>
-<script is:inline type="application/ld+json">{
+<script is:inline type="application/ld+json">
+{
   "@context": "https://schema.org",
-  "@type": "CollectionPage",
-  "name": "Sites | João Alberto",
-  "url": "https://joaoa.com.br/projetos/sites/",
-  "isPartOf": {
-    "@id": "https://joaoa.com.br/#website"
-  },
-  "author": {
-    "@id": "https://joaoa.com.br/#person"
-  },
-  "mainEntity": {
-    "@type": "ItemList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Mentor Money",
-        "url": "https://joaoa.com.br/projetos/sites/mentor-money/"
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "name": "Sites | João Alberto",
+      "url": "https://joaoa.com.br/projetos/sites/",
+      "isPartOf": {
+        "@id": "https://joaoa.com.br/#website"
       },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Allure",
-        "url": "https://joaoa.com.br/projetos/sites/allure/"
+      "author": {
+        "@id": "https://joaoa.com.br/#person"
       },
-      {
-        "@type": "ListItem",
-        "position": 3,
-        "name": "Ide Sertão Café",
-        "url": "https://joaoa.com.br/projetos/sites/ide-sertao/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 4,
-        "name": "MS Corretora de Seguros",
-        "url": "https://joaoa.com.br/projetos/sites/ms-corretora/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 5,
-        "name": "Novo Save",
-        "url": "https://joaoa.com.br/projetos/sites/novo-save/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 6,
-        "name": "Kompres",
-        "url": "https://joaoa.com.br/projetos/sites/kompres/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 7,
-        "name": "Portal do Debate",
-        "url": "https://joaoa.com.br/projetos/sites/portal-do-debate/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 8,
-        "name": "Clube de Ouro",
-        "url": "https://joaoa.com.br/projetos/sites/clube-de-ouro/"
+      "mainEntity": {
+        "@type": "ItemList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Mentor Money",
+            "url": "https://joaoa.com.br/projetos/sites/mentor-money/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Allure",
+            "url": "https://joaoa.com.br/projetos/sites/allure/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Ide Sertão Café",
+            "url": "https://joaoa.com.br/projetos/sites/ide-sertao/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "name": "MS Corretora de Seguros",
+            "url": "https://joaoa.com.br/projetos/sites/ms-corretora/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 5,
+            "name": "Novo Save",
+            "url": "https://joaoa.com.br/projetos/sites/novo-save/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 6,
+            "name": "Kompres",
+            "url": "https://joaoa.com.br/projetos/sites/kompres/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 7,
+            "name": "Portal do Debate",
+            "url": "https://joaoa.com.br/projetos/sites/portal-do-debate/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 8,
+            "name": "Clube de Ouro",
+            "url": "https://joaoa.com.br/projetos/sites/clube-de-ouro/"
+          }
+        ]
       }
-    ]
-  }
-}</script>
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Início",
+          "item": "https://joaoa.com.br/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Projetos",
+          "item": "https://joaoa.com.br/projetos/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Sites",
+          "item": "https://joaoa.com.br/projetos/sites/"
+        }
+      ]
+    }
+  ]
+}
+</script>
 <link href="/assets/css/sites.css" rel="stylesheet"/>
 <link rel="stylesheet" href="/assets/css/contact-socials.css"/>
 <MenuCss />
-<script is:inline type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Início", "item": "https://joaoa.com.br/"}, {"@type": "ListItem", "position": 2, "name": "Projetos", "item": "https://joaoa.com.br/projetos/"}, {"@type": "ListItem", "position": 3, "name": "Sites", "item": "https://joaoa.com.br/projetos/sites/"}]}</script>
 </Fragment>
 <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
 <!-- ============ NAVBAR ============ -->
