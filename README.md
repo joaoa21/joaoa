@@ -8,7 +8,6 @@ Meu site pessoal: portfólio, cases, currículo e página de links, desenhado e 
 
 ## Destaques
 
-- **Nuvem de pontos leve:** uma imagem WebP girando só com CSS (`assets/img/nuvem.webp` e `nuvem-sm.webp`), sem 3D e sem depender de aceleração de vídeo.
 - **Animações com GSAP** (ScrollTrigger e SplitText) e rolagem suave com Lenis, respeitando "reduzir movimento" do sistema e com *fallback* caso o script não carregue.
 - **Performance:** Lighthouse **100 no desktop**. A entrada da home é feita em CSS (não espera o JavaScript), as fontes são hospedadas no próprio site, os ícones são SVG no lugar de uma fonte de ícones e as galerias carregam miniaturas, baixando o original só ao ampliar.
 - **Acessibilidade:** Lighthouse **100**. Link para pular ao conteúdo, galeria em `<dialog>` acessível, textos animados que continuam legíveis para leitores de tela e navegação por teclado.
@@ -26,6 +25,7 @@ Astro · HTML · CSS · JavaScript (ES modules) · GSAP · Lenis · Netlify
 
 - `src/pages/`: uma página `.astro` por endereço, em português (`src/pages/projetos/sites/kompres/index.astro` vira `/projetos/sites/kompres/`).
 - `src/layouts/Base.astro`: o `<head>` de todas as páginas (título, descrição, endereço canônico, idiomas, Open Graph, fontes, ícones e estatísticas). Cada página passa só os seus dados; estilos e dados estruturados próprios entram pelo slot `head`.
+- `src/layouts/Case.astro` e `Service.astro`: modelos dos cases e das páginas de serviço.
 - `src/components/`: menu (`SiteNav`), cantos da tela (`Hud`), redes sociais (`Socials`) e rodapé (`SiteFooter`).
 - `public/`: tudo o que é servido como está: estilos, scripts, imagens, fontes, emails em HTML, demos (Clube de Ouro, pop-up), `_headers`, `_redirects`, `robots.txt` e `llms.txt`.
 - `integrations/english.mjs`: gera a versão em inglês no fim do build (veja abaixo).
@@ -41,7 +41,7 @@ Astro · HTML · CSS · JavaScript (ES modules) · GSAP · Lenis · Netlify
 | `/projetos/igaming/` | `projetos/igaming/` | Peças de CRM e gamificação, emails em HTML e o Clube de Ouro |
 | `/projetos/oab/` | `projetos/oab/` | Case da campanha OAB/PE 2024 |
 | `/projetos/sites/` | `projetos/sites/` | Índice e cases da MS Corretora, da Propostaria, do Clube de Ouro, do Kompres e do Email Generator; as telas de cada site ficam em `assets/projetos/sites/<site>/` (`cover.webp` é a capa composta, `hero.webp` a tela inicial) |
-| `/projetos/identidade-visual/` | `projetos/identidade-visual/` | Página "em obras" (`noindex`) até os cases ficarem prontos |
+| `/projetos/identidade-visual/` | `projetos/identidade-visual/` | Hub e cases de marca |
 | `/links/` | `links/` | Página de links para a bio (`noindex`) |
 | `/cv/` | `cv/` | Currículo, com versão ATS para impressão/PDF em uma página (`noindex, nofollow`) |
 | 404 / 403 | `404.html`, `403.html`, `error.*` | Páginas de erro com a TV animada |
@@ -55,12 +55,12 @@ Os caminhos de estilos, scripts e imagens abaixo ficam dentro de `public/`.
   - `case.css`: cases e galerias.
   - `portfolio.css`: visualizador de peças.
   - `contact-socials.css`: bloco de redes sociais.
-  - `igaming.css`, `sites.css` e `obras.css`: estilos das páginas específicas.
+  - `igaming-lp.css`, `igaming.css` e `sites.css`: estilos das páginas específicas.
   - `mobile-home.css`: ajustes da home no celular.
 - **Scripts** em `assets/js/`:
   - `hub.js`: navegação, Lenis e animações do hub.
   - `case.js`: animações dos cases (OAB e sites).
-  - `igaming-motion.js` e `club-preview.js`: página de iGaming e modal do Clube de Ouro.
+  - `igaming-motion.js`: movimento das peças de iGaming.
   - `gallery.js`: ampliação das peças num `<dialog>` acessível.
   - `nav.js`: menu.
 - **Imagens**: cada projeto guarda os originais em `assets/` e as miniaturas em `assets/thumbs/`. As galerias carregam as miniaturas, e o original só baixa quando a peça é ampliada.

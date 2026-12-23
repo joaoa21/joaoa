@@ -46,7 +46,7 @@ spacing:
   stack: 16px
   group: "24 -> 32px"
   block: "40 -> 64px"
-  section: "80 -> 144px"
+  section: "64 -> 96px"
   section-sm: "48 -> 80px"
   page-top: 144px
   gutter: "24 -> 64px"
@@ -116,9 +116,10 @@ Um grid só, igual em todas as páginas: 1216px de conteúdo, 12 colunas de 72px
 
 Fora do grid, de propósito:
 - fundos, faixas de cor e o que rola de ponta a ponta (parede do Social Media, carrosséis);
-- pranchas de identidade visual (`.bc-boards`): dentro do container, sem vão entre elas e de ponta a ponta no celular;
+- pranchas dos cases de marca (`.cx--junto`): dentro do container e sem vão entre elas;
 - o menu depois de rolar, que vira uma cápsula no centro (no topo da página ele começa e termina no grid), e os rótulos fixos dos cantos da tela;
-- currículo e página de links, que são uma coluna central, e as páginas de erro, que são ilustração;
+- currículo, que é uma coluna central, e as páginas de erro, que são ilustração;
+- página de links: no computador, painel fixo à esquerda e só o lado direito rola; no celular, uma coluna;
 - o que está dentro de um card, janela ou mockup.
 
 `npm run check` acusa container antigo, fração quebrada (`1.25fr`) e largura solta. Exceção de verdade leva o comentário `/* fora do grid: motivo */` na mesma linha.
@@ -144,6 +145,23 @@ Fora do grid, de propósito:
 - `.pcard`: card de projeto com prévia, título, descrição e link.
 - `.brief-field` e `.brief-option`: campos e opções do formulário de briefing, em superfície branca.
 - `SiteNav`, `SiteFooter` e `Hud`: componentes Astro em `src/components/`.
+
+### Peças prontas: reaproveitar antes de criar
+
+| Peça | Onde fica | Para quê |
+| --- | --- | --- |
+| `Base` | `src/layouts/Base.astro` | `<head>` de todas as páginas |
+| `Case` | `src/layouts/Case.astro` | todo case de site e de marca |
+| `Service` | `src/layouts/Service.astro` | páginas de serviço |
+| `SiteNav`, `SiteFooter`, `Hud`, `Socials`, `Zap` | `src/components/` | menu, rodapé, cantos, redes e botão do WhatsApp |
+| `MenuCss`, `MotionLibs` | `src/components/` | estilos do menu e bibliotecas de animação |
+| `.hv-*` | `hub-vitrine.css` | abertura e grade das páginas de projetos |
+| `.vt-*` | `home-vitrine.css` | seções de vitrine da home |
+| `.cx-*` | `case-vitrine.css` | aberturas e blocos dos cases |
+
+Case novo: copiar um case do mesmo tipo em `src/pages/projetos/`, trocar os dados passados ao `Case` (lista no topo do arquivo) e montar o conteúdo só com blocos `.cx-*`. Depois, pôr o card no hub, a tradução em `scripts/i18n/pages/` e rodar `node scripts/check-site.mjs`.
+
+Grade de cards nunca termina com um card sozinho e vazio ao lado, em nenhuma largura.
 
 ## Exceções
 
