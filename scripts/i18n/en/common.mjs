@@ -1,6 +1,9 @@
 // Textos que se repetem em várias páginas (português → inglês) e o que muda no gerador para este idioma.
 export { KEEP } from '../keep.mjs';
 
+/* Outros atributos com texto a traduzir (botão de pausar as animações das vitrines). */
+export const ATRIBUTOS = ['data-pausar', 'data-continuar'];
+
 export const COMMON = {
   // cenas de aplicação das marcas
   "Nas cenas de aplicação, os ambientes e as pessoas foram gerados com inteligência artificial para mostrar a marca em uso.": "In the application scenes, the settings and people were generated with artificial intelligence to show the brand in use.",

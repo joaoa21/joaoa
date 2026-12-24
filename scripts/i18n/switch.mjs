@@ -5,7 +5,7 @@
 const IDIOMAS = {
   pt: { code: 'PT', name: 'Português', flag: 'br', hreflang: 'pt-BR', label: 'PT, idioma: Português' },
   en: { code: 'EN', name: 'English', flag: 'us', hreflang: 'en', label: 'EN, language: English' },
-  es: { code: 'ES', name: 'Español', flag: 'latam', hreflang: 'es', label: 'ES, idioma: Español' },
+  es: { code: 'ES', name: 'Español', flag: 'es', hreflang: 'es', label: 'ES, idioma: Español' },
 };
 
 export function switchMarkup(current, urls, extraClass = '') {
