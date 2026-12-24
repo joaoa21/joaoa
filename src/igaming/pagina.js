@@ -35,7 +35,7 @@ export const pagina = () => {
   <div class="fila" data-v="-1" style="--al:clamp(104px,12.4vw,184px)">${jdo.slice(0, 12).map(ban).join('')}</div>
   <div class="fila" data-v="1" style="--al:clamp(150px,17vw,250px)">${CASA2.slice(9).map(ban).join('')}</div>
   <div class="fila" data-v="-1" style="--al:clamp(104px,12.4vw,184px)">${jdo.slice(12).map(ban).join('')}</div>
-  <div class="w" style="margin-top:32px"><div class="sub" style="margin:0"><button class="mais" aria-expanded="false" data-todos><span>Ver os ${NBAN} banners</span><span class="sw" aria-hidden="true">${ic('mais')}</span></button><div class="setas passa-b"></div></div><div class="todos"><div><div class="cols"></div></div></div></div>
+  <div class="w" style="margin-top:32px"><div class="sub" style="margin:0"><button class="mais" aria-expanded="false" data-todos><span>Ver os ${NBAN} banners</span><span class="sw" aria-hidden="true">${ic('mais')}</span></button><div class="setas passa-b"></div></div><div class="todos"><div><div class="parede"></div></div></div></div>
  </section>
 
  <section id="popups" class="preto s" data-theme="dark">${cab('Pop-ups para cassino&nbsp;online', 'Sete pop-ups interativos com peças das campanhas, para o jogador participar em vez de só fechar.')}<div class="w pu"><div class="pu-l"><ul></ul></div><div class="casa"><div class="casa-f" aria-hidden="true"></div><div class="vaga" style="display:contents"></div></div></div>

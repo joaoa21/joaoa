@@ -1,5 +1,5 @@
 // Comportamento da página de iGaming: carrosséis, pop-ups, minijogos e mascotes.
-import { B, im, ex, ic, est, pega, GAM, CASA2, jdo, ban, banX, NBAN, POPN, MASC, CLB, LADOS, LP } from './pecas.js';
+import { B, im, ex, ic, est, pega, GAM, CASA2, jdo, ban, banX, NBAN, POPN, MASC, CLB, LADOS, LP, X } from './pecas.js';
 
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -176,8 +176,15 @@ auto(cl, $('.passa-c'), () => tela(ci + 1), 3200, undefined, false);
 $('.clb-b .seg').addEventListener('click', (e) => { const b = e.target.closest('[data-c]'); if (b) tela(+b.dataset.c); });
 const levanta = () => { const b = clp.getBoundingClientRect(); clp.style.setProperty('--s', RM ? 1 : Math.min(1, Math.max(0, (innerHeight - b.top) / (innerHeight * .72))).toFixed(3)); };
 addEventListener('scroll', levanta, { passive: true }); addEventListener('resize', levanta); levanta();
-// todos os banners
-$('[data-todos]').addEventListener('click', (e) => { const b = e.currentTarget, t = $('.todos'), c = $('.cols', t); if (!c.childElementCount) c.insertAdjacentHTML('beforeend', [...CASA2, ...jdo].map(ban).join('') + banX.join('')); const a = t.classList.toggle('ab'), uf = filas[filas.length - 1]; if (!a && uf.getBoundingClientRect().bottom < 0) uf.scrollIntoView({ block: 'center', behavior: 'instant' }); b.setAttribute('aria-expanded', a); b.firstChild.textContent = a ? 'Recolher' : `Ver os ${NBAN} banners`; });
+// todos os banners: cada linha junta peças do mesmo formato (3 médias, 2 largas ou 4 altas), que ficam quase da mesma altura
+const parede = () => {
+  const largo = X.banners.map(([, w, h]) => w / h > 3.5), f = (n, l) => l.map((b) => b.replace('<button', `<button class="fmt${n}"`));
+  const fila = { 3: f(3, CASA2.map(ban)), 2: f(2, [...jdo.map(ban), ...banX.filter((_, i) => largo[i])]), 4: f(4, banX.filter((_, i) => !largo[i])) };
+  const ritmo = [[3, 6], [2, 6], [4, 4], [2, 4]]; let r = '';
+  for (let i = 0; fila[3].length + fila[2].length + fila[4].length; i++) { const [n, q] = ritmo[i % 4]; r += fila[n].splice(0, q).join(''); }
+  return r;
+};
+$('[data-todos]').addEventListener('click', (e) => { const b = e.currentTarget, t = $('.todos'), c = $('.parede', t); if (!c.childElementCount) c.innerHTML = parede(); const a = t.classList.toggle('ab'), uf = filas[filas.length - 1]; if (!a && uf.getBoundingClientRect().bottom < 0) uf.scrollIntoView({ block: 'center', behavior: 'instant' }); b.setAttribute('aria-expanded', a); b.firstChild.textContent = a ? 'Recolher' : `Ver os ${NBAN} banners`; });
 // lupa
 const lu = $('.lupa'); let grupo = [], gi = 0; $('.lupa-x').innerHTML = ic('x'); $$('.lupa-n').forEach((b) => { b.innerHTML = ic(b.dataset.d < 0 ? 'esq' : 'dir'); });
 const poe = () => { const i = $('img', grupo[gi]); $('.lupa-im').innerHTML = `<img src="${i.src}" alt="${i.alt}">`; };
