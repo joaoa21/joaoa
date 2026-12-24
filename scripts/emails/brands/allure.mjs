@@ -35,6 +35,15 @@ export const emails = [{
       tambem: 'We also do', cards: [['placas', 'Solar panels', 'Aerial cleaning of roofs and plants, with less contact on the modules.', 'A drone cleaning solar panels on a roof'], ['conservacao', 'Building care', 'Crews for daily cleaning, glass, post-construction and events.', 'The Allure crew cleaning a building lobby']],
       rodape: ['Allure · Drone cleaning and professional building care', 'You are receiving this email because you asked about our services.'],
     },
+    es: {
+      subject: 'Fachada limpia, sin andamios frente al edificio', preheader: 'Dron operado desde el suelo, en fachadas y estructuras de hasta 50 metros.',
+      alt: 'Dron lanzando un chorro de agua sobre la fachada de vidrio de un edificio alto.',
+      titulo: 'Lo tradicional complica. La tecnología simplifica.', texto: 'Andamios, trabajo con cuerdas y plazos largos exponen al equipo y alteran la rutina del edificio. Con el dron, Allure AirTech limpia fachadas y estructuras de hasta 50 metros con el operador en el suelo.', cta: 'Solicitar una evaluación',
+      altPiloto: 'Operador con casco blanco controlando el dron desde lo alto de un edificio.',
+      pontos: [['Menos riesgo', 'El profesional permanece en el suelo durante la operación.'], ['Sin andamios ni cuerdas', 'En las operaciones compatibles, menos estructura en la fachada.'], ['Más agilidad', 'Menos tiempo de operación que con los métodos tradicionales.']],
+      tambem: 'También hacemos', cards: [['placas', 'Paneles solares', 'Limpieza aérea de techos y plantas, con menos contacto sobre los módulos.', 'Dron limpiando paneles solares en un techo'], ['conservacao', 'Mantenimiento', 'Equipos para el día a día, vidrios, fin de obra y eventos.', 'Equipo de Allure limpiando el vestíbulo de un edificio']],
+      rodape: ['Allure · Limpieza con dron y mantenimiento profesional', 'Recibes este email porque pediste información sobre nuestros servicios.'],
+    },
   },
 }];
 

@@ -1,0 +1,25 @@
+export default {
+  pt: 'projetos/sites/index.html',
+  out: 'es/proyectos/sitios-web/index.html',
+  ptUrl: '/projetos/sites/',
+  url: '/es/proyectos/sitios-web/',
+  dict: {
+    'Sites e Experiências Web | João Alberto': 'Sitios y experiencias web | João Alberto',
+    'Sites institucionais, landing pages e ferramentas web, desenhados e programados por mim.': 'Sitios institucionales, landing pages y herramientas web, diseñados y programados por mí.',
+    'Quero um site': 'Quiero un sitio web',
+    'Site institucional de uma corretora de seguros: coberturas, seguradoras parceiras e cotação pelo WhatsApp.': 'Sitio institucional de una corredora de seguros: coberturas, aseguradoras asociadas y cotización por WhatsApp.',
+    'Landing page de um café missionário de Recife, com cenas pela rolagem e o pedido montado direto no WhatsApp.': 'Landing page de un café misionero de Recife, con escenas al hacer scroll y el pedido armado directo en WhatsApp.',
+    "Mais de 30 ferramentas de imagem e PDF no navegador: comprimir, recortar, marca d'água, remover fundo com IA e organizar PDFs.": 'Más de 30 herramientas de imagen y PDF en el navegador: comprimir, recortar, marca de agua, quitar el fondo con IA y organizar PDF.',
+    'Blog de jornalismo político de Pernambuco, em WordPress com tema próprio feito do zero, sem page builder.': 'Blog de periodismo político de Pernambuco, en WordPress con tema propio hecho desde cero, sin page builder.',
+    'Programa de fidelidade gamificado de uma plataforma de iGaming, com dez níveis, leaderboard e loja de recompensas.': 'Programa de fidelidad gamificado de una plataforma de iGaming, con diez niveles, leaderboard y tienda de recompensas.',
+    'Uma seleção de sites e experiências digitais desenvolvidos por João Alberto, do conceito e design à implementação.': 'Una selección de sitios web y experiencias digitales de João Alberto, del concepto y el diseño a la implementación.',
+    'MS Corretora e Mentor Money, sites desenvolvidos por João Alberto': 'MS Corretora y Mentor Money, sitios web desarrollados por João Alberto',
+    'Sites desenvolvidos por João Alberto': 'Sitios web desarrollados por João Alberto',
+    'Portal Novo Save num celular': 'Portal Novo Save en un celular',
+    'Kompres num notebook': 'Kompres en una laptop',
+    'Clube de Ouro num notebook': 'Clube de Ouro en una laptop',
+  },
+  jsonDict: {
+    'Sites | João Alberto': 'Sitios web | João Alberto',
+  },
+};

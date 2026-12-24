@@ -40,6 +40,12 @@ const T = {
     browser: 'View in browser',
     tagline: 'Image and PDF tools that run in your browser.',
   },
+  es: {
+    footer: 'Recibes este email porque te suscribiste a las novedades de Kompres.',
+    unsubscribe: 'Cancelar suscripción',
+    browser: 'Ver en el navegador',
+    tagline: 'Herramientas de imagen y PDF que funcionan en tu navegador.',
+  },
 };
 
 /** Moldura comum: logo, imagem de topo, conteúdo e rodapé. */
@@ -152,6 +158,21 @@ export const emails = [
         cta: 'Remove a background',
         note: '**Tip:** for product photos, a plain background and good lighting make the cut-out even sharper.',
       },
+      es: {
+        subject: 'Nuevo en Kompres: quita el fondo de cualquier imagen',
+        preheader: 'Con IA, directo en el navegador, sin enviar la foto a ningún servidor.',
+        artAlt: 'Antes y después: unos tenis rojos sobre la mesa de un lado y con fondo transparente del otro.',
+        kicker: 'Nueva herramienta',
+        title: 'Fondo eliminado en segundos.',
+        intro: 'Foto de producto para la tienda, foto de perfil, recorte para un diseño: ahora Kompres quita el fondo de la imagen y te entrega un **PNG transparente**, listo para usar.',
+        bullets: [
+          '**La IA funciona en tu navegador:** la foto no sale de tu computadora.',
+          'Recorte listo para el sitio, la tienda en línea o el post.',
+          'Gratis y sin registro.',
+        ],
+        cta: 'Quitar el fondo ahora',
+        note: '**Consejo:** en fotos de producto, un fondo liso y buena luz hacen el recorte aún más preciso.',
+      },
     },
     render(lang, c, assets) {
       return layout({
@@ -196,6 +217,21 @@ export const emails = [
         ],
         cta: 'Compress images',
         note: '**Rule of thumb:** for website banners, 200 KB is usually a good limit. For emails, aim for under 100 KB per image.',
+      },
+      es: {
+        subject: 'Consejo: imágenes con el peso exacto que necesitas',
+        preheader: 'Indica el límite (ej.: 200 KB) y Kompres encuentra la mejor calidad que cabe en él.',
+        artAlt: 'La misma foto de un barco en la playa en dos tamaños: 2 MB y 200 KB.',
+        kicker: 'Consejo rápido',
+        title: 'Define el peso. Kompres hace el resto.',
+        intro: 'Muchos sitios, emails y plataformas de anuncios limitan el tamaño de los archivos. En vez de probar una calidad tras otra, indica el límite y Kompres comprime cada imagen hasta que quepa.',
+        steps: [
+          'Arrastra las imágenes a Kompres. Pueden ser varias a la vez.',
+          'En **tamaño máximo por archivo** (Tamanho máximo por arquivo), escribe el límite. Por ejemplo: 200 KB.',
+          'Revisa el resultado y haz clic en **Descargar todas** (Baixar todas) para llevarte todo de una vez.',
+        ],
+        cta: 'Comprimir imágenes',
+        note: '**Referencia:** para banners de sitios web, 200 KB suele ser un buen límite. En emails, apunta a menos de 100 KB por imagen.',
       },
     },
     render(lang, c, assets) {
@@ -244,6 +280,22 @@ export const emails = [
         more: 'There is more: **sign, number, rotate and reorder pages** are all there too.',
         cta: 'See the PDF tools',
       },
+      es: {
+        subject: 'Todo lo que Kompres hace con PDF',
+        preheader: 'Comprimir, dividir, unir imágenes y más, sin enviar el archivo a ningún lado.',
+        artAlt: 'Tres fotos sueltas junto a un documento PDF ya armado con ellas.',
+        kicker: 'Herramientas de PDF',
+        title: 'Tus PDF, resueltos en el navegador.',
+        intro: 'Un contrato demasiado pesado para el email, una página que tiene que salir, fotos que se convierten en un solo documento: Kompres lo resuelve sin instalar nada y sin enviar el archivo a un servidor.',
+        tiles: [
+          { title: 'Comprimir PDF', text: 'Deja el archivo ligero para enviarlo por email.', path: '/pdf/comprimir/' },
+          { title: 'Dividir PDF', text: 'Separa las páginas en archivos distintos.', path: '/pdf/dividir/' },
+          { title: 'JPG a PDF', text: 'Une fotos en un solo documento.', path: '/pdf/jpg-para-pdf/' },
+          { title: 'PDF a JPG', text: 'Exporta cada página como imagen.', path: '/pdf/pdf-para-jpg/' },
+        ],
+        more: 'Y hay más: **firmar, numerar, girar y organizar páginas** también están ahí.',
+        cta: 'Ver las herramientas de PDF',
+      },
     },
     render(lang, c, assets) {
       const more = `
@@ -264,7 +316,7 @@ export const emails = [
 export function build(email, lang, assets) {
   const c = email.copy[lang];
   return documentHtml({
-    lang: lang === 'pt' ? 'pt-BR' : 'en',
+    lang: lang === 'pt' ? 'pt-BR' : lang,
     title: c.subject,
     preheader: c.preheader,
     bg: C.paper,

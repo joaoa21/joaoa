@@ -11,24 +11,33 @@
   const KEY = 'joaoa-cookies';
   // Texto curto de propósito: no celular ele precisa ocupar menos área que a frase do hero,
   // senão o aviso (que entra por JavaScript) vira o LCP e derruba a nota de desempenho.
-  const en = document.documentElement.lang === 'en';
-  const TEXT = en
-    ? {
-        label: 'Cookie preferences',
-        title: 'Your privacy',
-        body: 'I count visits without storing your IP. If you accept, your browser keeps an anonymous code that tells me when you return.',
-        accept: 'Accept',
-        decline: 'Decline',
-        prefs: 'Cookie preferences',
-      }
-    : {
-        label: 'Preferência de cookies',
-        title: 'Sua privacidade',
-        body: 'Conto as visitas sem guardar seu IP. Se aceitar, seu navegador guarda um código anônimo que me diz quando você volta.',
-        accept: 'Aceitar',
-        decline: 'Recusar',
-        prefs: 'Preferências de cookies',
-      };
+  const TEXTS = {
+    pt: {
+      label: 'Preferência de cookies',
+      title: 'Sua privacidade',
+      body: 'Conto as visitas sem guardar seu IP. Se aceitar, seu navegador guarda um código anônimo que me diz quando você volta.',
+      accept: 'Aceitar',
+      decline: 'Recusar',
+      prefs: 'Preferências de cookies',
+    },
+    en: {
+      label: 'Cookie preferences',
+      title: 'Your privacy',
+      body: 'I count visits without storing your IP. If you accept, your browser keeps an anonymous code that tells me when you return.',
+      accept: 'Accept',
+      decline: 'Decline',
+      prefs: 'Cookie preferences',
+    },
+    es: {
+      label: 'Preferencias de cookies',
+      title: 'Tu privacidad',
+      body: 'Cuento las visitas sin guardar tu IP. Si aceptas, tu navegador guarda un código anónimo que me dice cuándo vuelves.',
+      accept: 'Aceptar',
+      decline: 'Rechazar',
+      prefs: 'Preferencias de cookies',
+    },
+  };
+  const TEXT = TEXTS[document.documentElement.lang.slice(0, 2)] || TEXTS.pt;
 
   const read = () => {
     try {

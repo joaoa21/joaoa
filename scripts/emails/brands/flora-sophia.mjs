@@ -2,7 +2,7 @@
    Teste de design de email para a Blossom Ecom: um email promocional de early access VIP
    para o National CBD Day, com a escada de desconto 30/40/50% por valor do pedido.
    A copy veio pronta no briefing; a organização visual, as imagens e a hierarquia são minhas.
-   Só em inglês (o teste é internacional); a versão "pt" repete a mesma copy. */
+   Só em inglês (o teste é internacional); as versões "pt" e "es" repetem a mesma copy. */
 import { button, documentHtml, esc, rich } from '../lib.mjs';
 
 // Cores oficiais do tema da loja (variáveis --color-* e settings do Shopify em florasophiabotanicals.com):
@@ -254,7 +254,7 @@ export const emails = [
   {
     id: 'cbd-day',
     type: 'promo',
-    copy: { en: copy, pt: copy },
+    copy: { en: copy, pt: copy, es: copy },
     render: (lang, c, assets) => render(c, assets),
   },
 ];
@@ -264,7 +264,7 @@ export const emails = [
     Ele liga ou desliga o próprio @media (prefers-color-scheme: dark) do email, então mostra
     exatamente o que um cliente de email em modo escuro mostraria. Só aparece em http(s) com JS. */
 function themeSwitch(lang) {
-  const [light, dark, label] = lang === 'pt' ? ['Claro', 'Escuro', 'Tema do email'] : ['Light', 'Dark', 'Email theme'];
+  const [light, dark, label] = { pt: ['Claro', 'Escuro', 'Tema do email'], en: ['Light', 'Dark', 'Email theme'], es: ['Claro', 'Oscuro', 'Tema del email'] }[lang];
   return `<!--web-only-->
 <div id="theme-switch" role="group" aria-label="${label}" hidden><button type="button" data-mode="light">${light}</button><button type="button" data-mode="dark">${dark}</button></div>
 <style>

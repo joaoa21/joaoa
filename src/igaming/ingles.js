@@ -1,6 +1,7 @@
-// Versão em inglês da página de iGaming: usada no build (scripts/i18n/pages/igaming.mjs)
+// Versão em inglês da página de iGaming: usada no build (scripts/i18n/en/pages/igaming.mjs)
 // e no navegador, para o que o cliente.js monta. Texto novo em português entra aqui.
 import { ALT_EN } from './alt-ingles.js';
+import { tradutor } from './traduz.js';
 
 const MAPA = {
   // abertura e títulos
@@ -87,35 +88,25 @@ const MAPA = {
   'Convite VIP': 'VIP invite', 'Agora você é': 'You are now', 'Seu atendente já está à disposição': 'Your host is ready to help', 'Falar com atendente': 'Talk to my host', 'Ver benefícios': 'See benefits', 'Esconder benefícios': 'Hide benefits', 'Atendimento personalizado': 'Personal support', 'Missões exclusivas': 'Exclusive missions', 'Condições por nível': 'Perks by level', 'Chamando o atendente': 'Calling your host',
 };
 
-const REGRAS = [
-  [/^Ver os (\d+) banners$/, (_, n) => `See all ${n} banners`],
-  [/^Card do jogo (.+), (.+), para cassino online$/, (_, j, p) => `${en(j)} game card, ${p}, for online casinos`],
-  [/^Card de recomendado do jogo (.+)$/, (_, j) => `Recommended game card: ${en(j)}`],
-  [/^Card da categoria (.+)$/, (_, c) => `${en(c)} category card`],
-  [/^Pacote (.+)$/, (_, j) => (j.includes(':') ? null : `${j} pack`)],
-  [/^(\d+) giros, item da loja de recompensas$/, (_, n) => `${n} spins, rewards store item`],
-  [/^Emblema do nível (\d) de 5$/, (_, n) => `Level ${n} of 5 badge`],
-  [/^Clube de Ouro, tela (.+)$/, (_, t) => `Clube de Ouro, ${en(t)} screen`],
-  [/^Mascote no nível (.+) do programa de fidelidade$/, (_, n) => `Mascot at the ${en(n)} level of the loyalty program`],
-  [/^Mascote do (.+) em 3D$/, (_, t) => `${t} mascot in 3D`],
-  [/^Mascote do (.+)$/, (_, t) => `${t} mascot`],
-  [/^Ver (de|do|na) (.+)$/, (_, a, l) => `See the ${en(a + ' ' + l)}`],
-  [/^(?:(Raposa|Big|Rei), mascote|Mascote) da ([^,]+), (.+)$/, (_, n, c, l) => `${n ? en(n) + ', ' : ''}${c} mascot, ${en(l)}`],
-  [/^(Menos|Mais) um gol para (.+)$/, (_, m, t) => `One goal ${m === 'Mais' ? 'more' : 'less'} for ${t}`],
-  [/^Gols do (.+)$/, (_, t) => `${t} goals`],
-  [/^Você ganhou (\d+) giros!$/, (_, n) => `You won ${n} spins!`],
-  [/^Achou (\d+) giros!$/, (_, n) => `You found ${n} spins!`],
-  [/^Quero (\d+) giros$/, (_, n) => `Get ${n} spins`],
-  [/^Enviar palpite (.+)$/, (_, p) => `Send prediction ${p}`],
-  [/^Dia (\d)$/, (_, n) => `Day ${n}`],
-  // "tipo: nome" e "nome, casa"
-  [/^([^:]+): (.+)$/, (t, a, b) => (en(a) === a && en(b) === b ? null : `${en(a)}: ${en(b)}`)],
-  [/^(.+), (Joga Fácil|Big da Sorte|Jogo de Ouro|Jogo de Ouro\. Mascote da casa, com ajustes meus)$/, (_, n, c) => `${en(n)}, ${en(c)}`],
-];
-
-export function en(texto) {
-  const t = texto.replace(/&nbsp;|\s+/g, ' ').trim(), pronto = MAPA[t] ?? ALT_EN[t];
-  if (pronto !== undefined) return pronto;
-  for (const [r, f] of REGRAS) { const m = t.match(r), v = m && f(...m); if (v) return v; }
-  return texto;
-}
+export const en = tradutor({ ...ALT_EN, ...MAPA }, {
+  verBanners: (n) => `See all ${n} banners`,
+  cardJogo: (jogo, provedor) => `${en(jogo)} game card, ${provedor}, for online casinos`,
+  cardRecomendado: (jogo) => `Recommended game card: ${en(jogo)}`,
+  cardCategoria: (c) => `${en(c)} category card`,
+  pacote: (nome) => `${nome} pack`,
+  itemGiros: (n) => `${n} spins, rewards store item`,
+  emblema: (n) => `Level ${n} of 5 badge`,
+  telaClube: (tela) => `Clube de Ouro, ${en(tela)} screen`,
+  mascoteNivel: (n) => `Mascot at the ${en(n)} level of the loyalty program`,
+  mascote3d: (time) => `${time} mascot in 3D`,
+  mascoteTime: (time) => `${time} mascot`,
+  verLado: (lado) => `See the ${en(lado)}`,
+  mascoteLado: (nome, casa, lado) => `${nome ? en(nome) + ', ' : ''}${casa} mascot, ${en(lado)}`,
+  umGol: (qual, time) => `One goal ${qual === 'Mais' ? 'more' : 'less'} for ${time}`,
+  golsDo: (time) => `${time} goals`,
+  ganhou: (n) => `You won ${n} spins!`,
+  achou: (n) => `You found ${n} spins!`,
+  quero: (n) => `Get ${n} spins`,
+  palpite: (p) => `Send prediction ${p}`,
+  dia: (n) => `Day ${n}`,
+});

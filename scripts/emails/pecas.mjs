@@ -33,7 +33,7 @@ export const botao = (o) => button(o);
 
 /** Rodapé: assinatura da marca, motivo do envio e descadastro. */
 export function rodape(lang, { f, c, linhas, bg = '', cls = 'dm-muted' }) {
-  const t = lang === 'pt' ? ['Descadastrar', 'Ver no navegador'] : ['Unsubscribe', 'View in browser'];
+  const t = { pt: ['Descadastrar', 'Ver no navegador'], en: ['Unsubscribe', 'View in browser'], es: ['Cancelar suscripción', 'Ver en el navegador'] }[lang];
   const a = (x) => `<a class="${cls}" href="#" style="color:${c};text-decoration:underline;">${x}</a>`;
   return linha(
     linhas.map((x) => texto(x, { f, s: 12, lh: 18, c, mb: 6, cls })).join('')
@@ -43,6 +43,6 @@ export function rodape(lang, { f, c, linhas, bg = '', cls = 'dm-muted' }) {
 
 export function documento({ lang, copy, bg, dark = '', css = '', fontes, linhas }) {
   return documentHtml({
-    lang: lang === 'pt' ? 'pt-BR' : 'en', title: copy.subject, preheader: copy.preheader, bg, dark, css: `h1, h2 { text-wrap: balance; } p { text-wrap: pretty; } ${css}`, body: linhas.join('\n'),
+    lang: lang === 'pt' ? 'pt-BR' : lang, title: copy.subject, preheader: copy.preheader, bg, dark, css: `h1, h2 { text-wrap: balance; } p { text-wrap: pretty; } ${css}`, body: linhas.join('\n'),
   }).replace('</head>', `<link href="https://fonts.googleapis.com/css2?${fontes}&display=swap" rel="stylesheet">\n</head>`);
 }

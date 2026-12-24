@@ -24,6 +24,7 @@ const ESCURO = `
 const RODAPE = {
   pt: ['Ide Sertão Café · Recife, PE · Enviamos para todo o Brasil', 'Você recebeu este email porque pediu ou se cadastrou no site.'],
   en: ['Ide Sertão Café · Recife, Brazil · Shipping nationwide', 'You are receiving this email because you ordered or signed up on our site.'],
+  es: ['Ide Sertão Café · Recife, Brasil · Enviamos a todo Brasil', 'Recibes este email porque hiciste un pedido o te registraste en el sitio.'],
 };
 
 const logoClaro = (a) => linha(`<a href="${SITE}">${icone({ src: `${a}/logo-claro.png`, w: 88, h: 92, alt: 'Ide Sertão Café', centro: true })}</a>`, { pad: '12px 0 28px', align: 'center' });
@@ -50,6 +51,13 @@ export const emails = [
         titulo: 'Honest coffee, the way you serve someone you love.', texto: 'Ide Sertão Café was born in Recife to turn an everyday gesture into support for those who bring care and hope to places few people reach.', cta: 'Get my coffee',
         fatos: [['100% arabica', 'Only arabica beans, never blended.'], ['Medium roast', 'A balance of sweetness and body.'], ['Bean or ground', 'In 250 g or 500 g bags.']],
         missaoAlt: 'Engraving of a small church in the Brazilian backlands, with a cactus beside it and birds in flight.', missaoTitulo: 'From the backlands to the ends of the earth.', missaoTexto: 'Part of every bag sold supports missionary and social projects. It starts close by, in the Brazilian Northeast, and goes wherever the call leads.',
+      },
+      es: {
+        subject: 'Un hábito diario. Un propósito eterno.', preheader: 'Café 100% arábica, tueste medio, en grano o molido. Parte de cada paquete apoya proyectos misioneros.',
+        alt: 'Paquete de Ide Sertão Café sobre una mesa de madera, junto a una taza humeante y granos esparcidos.',
+        titulo: 'Un café honesto, como se le sirve a quien amas.', texto: 'Ide Sertão Café nació en Recife para convertir un gesto de todos los días en apoyo a quienes llevan cuidado y esperanza adonde casi nadie llega.', cta: 'Quiero mi café',
+        fatos: [['100% arábica', 'Solo granos de la especie arábica, sin mezclas.'], ['Tueste medio', 'Equilibrio entre dulzor y cuerpo.'], ['Grano o molido', 'En paquetes de 250 g o 500 g.']],
+        missaoAlt: 'Grabado de una iglesia en el sertão, con un cactus al lado y aves en vuelo.', missaoTitulo: 'Del sertão hasta los confines de la tierra.', missaoTexto: 'Parte de cada paquete vendido apoya proyectos misioneros y sociales. Empieza cerca, en el Nordeste de Brasil, y sigue adonde lleve el llamado.',
       },
     },
     bg: C.fundo, escuro: '',
@@ -80,6 +88,14 @@ export const emails = [
         item: 'Ide Sertão Café', detalhe: 'Ground · 250 g · 1 bag', cta: 'Finish my order',
         trocar: 'Changed your mind? You can still switch', opcoes: [['Grind', 'Whole bean or ground'], ['Size', '250 g or 500 g']],
         nota: 'We ship across Brazil, with the cost shown before you pay. Questions? Just reply to this email.',
+      },
+      es: {
+        subject: 'Marina, tu café sigue apartado', preheader: 'Un paquete de 250 g, molido. Solo falta confirmar la dirección.',
+        alt: 'Paquete de Ide Sertão Café entre ramas de café con frutos rojos y granos en el aire.',
+        titulo: 'El agua ya hirvió. Solo falta el café.', texto: 'Marina, armaste tu pedido y saliste antes de terminar. Dejamos todo tal como estaba.',
+        item: 'Ide Sertão Café', detalhe: 'Molido · 250 g · 1 paquete', cta: 'Terminar mi pedido',
+        trocar: '¿Cambiaste de idea? Todavía puedes modificarlo', opcoes: [['Molienda', 'En grano o molido'], ['Tamaño', '250 g o 500 g']],
+        nota: 'Enviamos a todo Brasil y ves el costo del envío antes de pagar. ¿Dudas? Solo responde este email.',
       },
     },
     bg: C.papel2, escuro: ESCURO,
@@ -114,6 +130,14 @@ export const emails = [
         etapas: ['Order placed', 'Packed', 'On its way', 'At your table'],
         linhas: [['Order', '1,128'], ['Item', 'One 250 g bag, ground'], ['Delivery', 'Belo Horizonte, Brazil']],
         missaoAlt: 'Engraving of a small church in the Brazilian backlands, with a cactus beside it and birds in flight.', missaoTitulo: 'Your bag stops there. The mission goes on.', missaoTexto: 'Part of this purchase supports missionary and social projects, from the Brazilian Northeast to the ends of the earth. Thank you for being part of it.',
+      },
+      es: {
+        subject: 'Tu café salió de Recife', preheader: 'El pedido 1.128 está en camino. Sigue la entrega.',
+        alt: 'Paquete de Ide Sertão Café dentro de una caja de cartón abierta, junto a granos y una rama de café.',
+        titulo: 'Tu café salió de Recife.', texto: 'Marina, empacamos tu pedido hoy temprano y ya está en la ruta.', cta: 'Seguir la entrega',
+        etapas: ['Pedido hecho', 'Empacado', 'En camino', 'En tu mesa'],
+        linhas: [['Pedido', '1.128'], ['Artículo', '1 paquete de 250 g, molido'], ['Entrega', 'Belo Horizonte, Brasil']],
+        missaoAlt: 'Grabado de una iglesia en el sertão, con un cactus al lado y aves en vuelo.', missaoTitulo: 'Tu paquete llega ahí. La misión sigue.', missaoTexto: 'Parte de esta compra apoya proyectos misioneros y sociales, del Nordeste de Brasil hasta los confines de la tierra. Gracias por ser parte.',
       },
     },
     bg: C.papel2, escuro: ESCURO,

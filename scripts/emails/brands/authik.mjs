@@ -15,6 +15,7 @@ export const build = brandBuilder(() => ({
   footer: {
     pt: { tagline: 'E-mail automático do Trackik, enviado pelo Authik.', reason: 'Você recebeu este e-mail porque ele está ligado a uma conta no Trackik.' },
     en: { tagline: 'An automated Trackik email, sent by Authik.', reason: 'You received this email because it is linked to a Trackik account.' },
+    es: { tagline: 'Email automático de Trackik, enviado por Authik.', reason: 'Recibes este email porque está vinculado a una cuenta en Trackik.' },
   },
 }));
 
@@ -40,6 +41,15 @@ export const emails = [
         cta: 'Confirm email',
         fallback: "If the button doesn't work, copy and paste this address into your browser: https://app.trackik.com.br/verificar-email?token=…",
         note: "Didn't sign up for Trackik? You can ignore this email. Without confirmation, no account is activated.",
+      },
+      es: {
+        subject: 'Confirma tu email en Trackik',
+        preheader: 'Falta solo un clic para activar tu cuenta.',
+        title: 'Confirma tu email', alt: 'Ícono de sobre',
+        intro: 'Hola, Ana. Falta solo un paso para activar tu cuenta en **Trackik**: confirma que este email es tuyo.',
+        cta: 'Confirmar email',
+        fallback: 'Si el botón no funciona, copia y pega esta dirección en el navegador: https://app.trackik.com.br/verificar-email?token=…',
+        note: '¿No creaste una cuenta en Trackik? Puedes ignorar este email. Sin la confirmación, no se activa ninguna cuenta.',
       },
     },
     rows: (k, c, lang) => [
@@ -73,6 +83,15 @@ export const emails = [
         rows: [['Account', 'ana@example.com'], ['When', 'Oct 27, 2026, 2:32 PM']],
         text: 'Was it you? Then there is nothing else to do.',
         cta: "It wasn't me: reset password",
+      },
+      es: {
+        subject: 'La contraseña de tu cuenta en Trackik fue cambiada',
+        preheader: 'Si fuiste tú, todo está bien. Si no, protege tu cuenta ahora.',
+        title: 'Tu contraseña fue cambiada', alt: 'Ícono de candado',
+        intro: 'La contraseña de tu cuenta en **Trackik** se acaba de cambiar. Por seguridad, cerramos las sesiones abiertas en otros dispositivos.',
+        rows: [['Cuenta', 'ana@ejemplo.com'], ['Cuándo', '27 oct. 2026, 14:32']],
+        text: '¿Fuiste tú? Entonces no tienes que hacer nada.',
+        cta: 'No fui yo: restablecer contraseña',
       },
     },
     rows: (k, c, lang) => [

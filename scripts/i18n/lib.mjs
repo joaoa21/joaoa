@@ -1,4 +1,4 @@
-// Ferramentas para gerar as páginas em inglês a partir das páginas em português.
+// Ferramentas para gerar as páginas em inglês e espanhol a partir das páginas em português.
 const norm = (s) => s.replace(/\s+/g, ' ').trim();
 const hasLetters = (s) => /[A-Za-zÀ-ÿ]/.test(s);
 const TRANSLATABLE_ATTRS = ['alt', 'aria-label', 'title', 'placeholder', 'data-label', 'data-caption', 'data-text'];
@@ -30,8 +30,9 @@ export function segments(html) {
   return out;
 }
 
-/* Aplica um dicionário { português: inglês } aos trechos, preservando espaços e tags. */
-export function translate(html, dict) {
+/* Aplica um dicionário { português: tradução } aos trechos, preservando espaços e tags.
+   `atributos`: outros atributos com texto, além dos de sempre. */
+export function translate(html, dict, atributos = []) {
   const map = new Map(Object.entries(dict).map(([k, v]) => [norm(k), v]));
   const missing = new Set();
   const swap = (raw) => {
@@ -51,7 +52,7 @@ export function translate(html, dict) {
   out = out.replace(/>([^<>]+)</g, (m, txt) => '>' + swap(txt) + '<');
   out = out.replace(/<[a-zA-Z][^>]*>/g, (tag) => {
     let t = tag;
-    for (const attr of TRANSLATABLE_ATTRS) {
+    for (const attr of [...TRANSLATABLE_ATTRS, ...atributos]) {
       t = t.replace(new RegExp(`(\\s${attr}=")([^"]*)(")`), (all, a, v, b) => a + swap(v) + b);
     }
     if (/^<meta/i.test(t)) {
@@ -64,7 +65,7 @@ export function translate(html, dict) {
   return { html: out, missing: [...missing] };
 }
 
-/* Troca caminhos relativos por absolutos (a página em inglês fica em outra pasta). */
+/* Troca caminhos relativos por absolutos (a página traduzida fica em outra pasta). */
 export function absolutize(html, ptUrl) {
   const base = new URL(ptUrl, 'https://joaoa.com.br');
   return html.replace(/(\s(?:src|href|data-full|data-src|poster|srcset)=")([^"]+)(")/g, (all, a, v, b) => {
@@ -74,7 +75,7 @@ export function absolutize(html, ptUrl) {
   });
 }
 
-/* Troca links internos portugueses pelos equivalentes em inglês. */
+/* Troca links internos portugueses pelos equivalentes do idioma. */
 export function relink(html, urlMap) {
   const entries = Object.entries(urlMap).sort((x, y) => y[0].length - x[0].length);
   return html.replace(/(\shref=")([^"]+)(")/g, (all, a, v, b) => {

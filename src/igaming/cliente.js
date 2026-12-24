@@ -4,10 +4,12 @@ import { B, im, ex, ic, est, pega, GAM, CASA2, jdo, ban, banX, NBAN, POPN, MASC,
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
-// na versão em inglês, tudo o que este script monta passa pelo dicionário antes de aparecer
+// em inglês e espanhol, tudo o que este script monta passa pelo dicionário antes de aparecer
 let T = (t) => t;
-if (document.documentElement.lang === 'en') {
-  T = (await import('./ingles.js')).en;
+const TRADUTORES = { en: () => import('./ingles.js').then((m) => m.en), es: () => import('./espanhol.js').then((m) => m.es) };
+const traduz = TRADUTORES[document.documentElement.lang];
+if (traduz) {
+  T = await traduz();
   const ATR = ['alt', 'aria-label'];
   const troca = (n) => {
     if (n.nodeType === 3) { const t = n.data.trim(), v = t && T(t); if (v && v !== t) n.data = n.data.replace(t, () => v); return; }

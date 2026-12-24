@@ -1,0 +1,28 @@
+/* Textos que ficam iguais em todos os idiomas (nomes, endereços): não são avisados como "sem tradução". */
+export const KEEP = [
+  'João Alberto',
+  'Ide Sertão Café',
+  'Portal do Debate',
+  'Allure',
+  'O Cestão',
+  '© João Alberto · 2026',
+  'joaoams6@gmail.com',
+  'linkedin.com/in/joaoa210',
+  'joaoa.com.br',
+  'joaoa.com.br / 2026',
+  'kompres.com.br ↗',
+  'mscorretoraseguros.com.br ↗',
+  'novosave.com.br ↗',
+  'Clube de Ouro',
+  'Jogo de Ouro · iGaming · CRM',
+  // marcas, ferramentas, jogos, times e termos iguais em todos os idiomas
+  'LinkedIn', 'GitHub', 'Behance', 'iGaming', 'REC · PE / BR', 'Instagram', 'Email Design',
+  '8.05°S · 34.88°W', 'Novo Save', 'Kompres', 'Mentor Money', 'Mind', 'Weld Inox', 'MS Corretora',
+  'Luna Advocacia', 'DuoPlay', 'Albuquerque Advogados', 'Venda Bar Arretado', 'Venda', 'Bar', 'Widgets',
+  'Web Designer', 'Viking', 'Vasco', 'UniFBV', 'Trackik', 'Tiger', 'Three.js', 'Streaming', 'Sport', 'Slots',
+  'Santos', 'SIGNAL LOST', 'Photoshop', 'Pharaoh', 'Palmeiras', 'OAB/PE 2024', 'Netlify', 'Mouse',
+  'Marketing', 'Luna', 'Leaderboard', 'Landing pages', 'King', 'JavaScript', 'Jackpots', 'Internacional',
+  'Illustrator', 'HTML & CSS', 'Git & GitHub', 'GSAP', 'Fortune', 'Fluminense', 'Flora Sophia Botanicals',
+  'Flamengo', 'Figma', 'Email & CRM', 'Dragon', 'Descomplica', 'Cruzeiro', 'Crash', 'Cowboy', 'Corinthians',
+  'Bronze', 'Bar Arretado', 'Bahia', 'BLOG', 'Aviator', 'Authik', 'Astro', 'ACCESS DENIED',
+];

@@ -29,6 +29,15 @@ export const emails = [{
       obs: 'Same prices on all four days, in up to 12 installments on Sympla. The platform fee is shown at checkout.', casaAlt: 'Illustration of the blue mansion in Olinda, with a carnival flower behind it.', casa: 'The parade goes by below. You watch from above.', casaTexto: 'Balcony, two party areas, lounge and food court.',
       idade: 'No entry for people under 18. If you drink, don’t drive.', rodape: ['Mansão Moendo na Ladeira · by DeLux · Olinda, Brazil', 'You are receiving this email because you asked to hear about tickets.'],
     },
+    es: {
+      subject: '¿Subimos la ladera? Entradas a la venta', preheader: 'Fiesta de día en el Carnaval de Olinda, del 6 al 9 de febrero, de 9 a 17 h.',
+      alt: 'Estandarte de Mansão Moendo na Ladeira, del 6 al 9 de febrero, entre dos personajes tradicionales del carnaval.',
+      titulo: 'Vamos a subir la ladera.', texto: 'Cuatro días de carnaval en una casona entre la Rua 15 de Novembro y el Largo de São Bento. Puedes salir detrás de una comparsa y volver cuantas veces quieras.', cta: 'Asegurar mi entrada',
+      dias: [['6', 'sáb'], ['7', 'dom'], ['8', 'lun'], ['9', 'mar']], hora: 'Febrero de 2027, de 9 a 17 h',
+      ingressos: 'Elige la tuya', tipos: [['Barra libre premium', 'Cerveza, whisky 12 años, gin y vodka importados y tragos Moendo', 'R$ 389'], ['Barra libre + comida', 'Todo lo de la barra libre, más la zona de comidas', 'R$ 489'], ['Entrada en pareja', 'Precio por persona, con barra libre premium', 'R$ 350']],
+      obs: 'Mismos precios los cuatro días, en hasta 12 cuotas en Sympla. El cargo de la plataforma aparece al pagar.', casaAlt: 'Ilustración de la casona azul de Olinda, con una flor de carnaval detrás.', casa: 'La comparsa pasa abajo. Tú la ves desde arriba.', casaTexto: 'Balcón, dos áreas de fiesta, lounge y zona de comidas.',
+      idade: 'Prohibida la entrada a menores de 18 años. Si bebes, no conduzcas.', rodape: ['Mansão Moendo na Ladeira · by DeLux · Olinda, Brasil', 'Recibes este email porque pediste novedades sobre las entradas.'],
+    },
   },
 }];
 

@@ -1,4 +1,6 @@
 ---
+import { versoes } from '../../../scripts/i18n/urls.mjs';
+import { switchMarkup } from '../../../scripts/i18n/switch.mjs';
 import MotionLibs from '../../components/MotionLibs.astro';
 import Base from '../../layouts/Base.astro';
 
@@ -26,7 +28,7 @@ export const page = {
 <nav aria-label="Ações do currículo" class="cv-toolbar">
 <a aria-label="João Alberto, página inicial" class="toolbar-brand" href="/">João Alberto</a>
 <div class="toolbar-actions">
-<!--lang--><details class="lang-menu"><summary aria-label="PT, idioma: Português"><span aria-hidden="true" class="flag flag-br"></span>PT</summary><ul class="lang-list"><li><a href="/cv/" hreflang="pt-BR" lang="pt-BR" aria-current="true"><span aria-hidden="true" class="flag flag-br"></span>Português</a></li><li><a href="/en/cv/" hreflang="en" lang="en"><span aria-hidden="true" class="flag flag-us"></span>English</a></li></ul></details><!--/lang-->
+<Fragment set:html={`<!--lang-->${switchMarkup('pt', versoes('/cv/'))}<!--/lang-->`} />
 <a class="toolbar-portfolio" href="/projetos/" rel="noopener" target="_blank">
 <span class="toolbar-portfolio-text">Portfólio</span>
 <span aria-hidden="true" class="toolbar-portfolio-icon">

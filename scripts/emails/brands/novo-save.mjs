@@ -17,6 +17,7 @@ export const build = brandBuilder(() => ({
   footer: {
     pt: { tagline: 'Notícias, guias e reviews de games, sem enrolação.', reason: 'Você recebeu este email porque assinou a newsletter do Novo Save.' },
     en: { tagline: 'Gaming news, guides and reviews, straight to the point.', reason: 'You are receiving this email because you subscribed to the Novo Save newsletter.' },
+    es: { tagline: 'Noticias, guías y reseñas de videojuegos, sin rodeos.', reason: 'Recibes este email porque te suscribiste a la newsletter de Novo Save.' },
   },
 }));
 
@@ -52,6 +53,20 @@ export const emails = [
           { eyebrow: 'Pick', title: 'Extraction shooters to play solo', text: 'From the most relaxed to the most punishing.', path: '/melhores-extraction-shooters-solo/' },
         ],
         cta: 'Read it all on Novo Save',
+      },
+      es: {
+        subject: 'Save de la semana: GTA 6, Enshrouded y dinero en GTA Online',
+        preheader: 'El tráiler de lanzamiento de GTA 6, Enshrouded sale del acceso anticipado y más.',
+        kicker: 'Press start · Save de la semana', title: 'Lo que pasó en los videojuegos.',
+        intro: 'Los cuatro posts que más valieron la lectura esta semana en Novo Save.',
+        alt: 'Un control de videojuegos en pixel art verde sobre fondo negro cuadriculado.',
+        tiles: [
+          { eyebrow: 'Noticia', title: 'GTA 6 tiene tráiler de lanzamiento', text: 'A 35 días del estreno, qué muestra el tráiler.', path: '/gta-6-trailer-lancamento/' },
+          { eyebrow: 'Noticia', title: 'Enshrouded deja el acceso anticipado', text: 'Versión 1.0 el 15 de octubre, también en PS5.', path: '/enshrouded-1-0-lancamento/' },
+          { eyebrow: 'Guía', title: 'GTA Online: dinero jugando solo', text: 'Las mejores formas de ganar sin grupo en 2026.', path: '/gta-online-dinheiro-solo/' },
+          { eyebrow: 'Recomendación', title: 'Extraction shooters para jugar solo', text: 'Del más tranquilo al más exigente.', path: '/melhores-extraction-shooters-solo/' },
+        ],
+        cta: 'Leer todo en Novo Save',
       },
     },
     rows: (k, c, lang) => [
@@ -94,6 +109,20 @@ export const emails = [
           '**Into simulation and tactical missions:** Gray Zone Warfare or Incursion Red River.',
         ],
         cta: 'Read the full pick',
+      },
+      es: {
+        subject: '¿Quieres jugar extraction shooters sin grupo? Empieza por aquí',
+        preheader: 'Tarkov en PvE, ARC Raiders, Escape from Duckov y más, del más tranquilo al más exigente.',
+        kicker: 'Recomendación', title: 'Entrar, saquear y salir con vida. En solitario.',
+        intro: 'Reunimos los extraction shooters que funcionan bien sin grupo y te decimos para quién es cada uno.',
+        alt: 'Mapa táctico con una ruta punteada hasta el punto de extracción.',
+        steps: [
+          '**Nunca jugaste el género:** Escape from Duckov.',
+          '**Quieres el desafío completo, sin otros jugadores:** Tarkov en PvE.',
+          '**Quieres jugar en línea sin ser el blanco todo el tiempo:** ARC Raiders.',
+          '**Te gustan la simulación y las misiones tácticas:** Gray Zone Warfare o Incursion Red River.',
+        ],
+        cta: 'Leer la recomendación completa',
       },
     },
     rows: (k, c, lang) => [

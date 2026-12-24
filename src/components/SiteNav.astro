@@ -1,14 +1,14 @@
 ---
 // Menu principal. Na home os links apontam para as seções da própria página.
-import { URLS } from '../../scripts/i18n/common.mjs';
+import { versoes } from '../../scripts/i18n/urls.mjs';
 import { switchMarkup } from '../../scripts/i18n/switch.mjs';
 import Zap from './Zap.astro';
 
 const { home = false, current, cta } = Astro.props;
 const base = home ? '' : '/';
 const path = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : Astro.url.pathname + '/';
-const enUrl = URLS[path];
-const lang = enUrl ? `<!--lang--><li class="nav-lang">${switchMarkup('pt', path, enUrl, '')}</li><!--/lang-->` : '';
+const urls = versoes(path);
+const lang = urls ? `<!--lang--><li class="nav-lang">${switchMarkup('pt', urls)}</li><!--/lang-->` : '';
 
 const categorias = [
   { href: '/projetos/igaming/', img: '/assets/projetos/menu-igaming.webp', video: '/assets/projetos/menu-igaming.mp4', nome: 'iGaming', texto: 'CRM, gamificação e campanhas' },

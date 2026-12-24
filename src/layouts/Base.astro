@@ -3,7 +3,7 @@
 // O que é só de uma página (estilos, dados estruturados) entra pelo slot "head";
 // o script que prepara as animações antes da primeira pintura, pelo slot "boot".
 import { SITE, SITE_NAME } from '../data/site.mjs';
-import { URLS } from '../../scripts/i18n/common.mjs';
+import { versoes, hreflangs } from '../../scripts/i18n/urls.mjs';
 
 const {
   title,
@@ -20,7 +20,7 @@ const {
   ogImageWidth = '1200',
   ogImageHeight = '630',
   themeColor = '#0f0f0f',
-  alternates = true,       // false: sem versão em inglês anunciada
+  alternates = true,       // false: sem versões em outros idiomas anunciadas
   icons = true,            // false: só o favicon.ico (páginas de erro)
   bodyClass,
   bodyAttrs = {},
@@ -28,7 +28,7 @@ const {
 
 const path = Astro.url.pathname.endsWith('/') || Astro.url.pathname.endsWith('.html') ? Astro.url.pathname : Astro.url.pathname + '/';
 const url = SITE + path;
-const enUrl = URLS[path];
+const urls = versoes(path);
 const image = ogImage.startsWith('http') ? ogImage : SITE + ogImage;
 ---
 <!doctype html>
@@ -40,8 +40,8 @@ const image = ogImage.startsWith('http') ? ogImage : SITE + ogImage;
 <title>{title}</title>
 {description && <meta content={description} name="description"/>}
 {canonical && <link href={url} rel="canonical"/>}
-{canonical && alternates && enUrl && (
-  <Fragment set:html={`<link rel="alternate" hreflang="pt-BR" href="${url}"/><link rel="alternate" hreflang="en" href="${SITE}${enUrl}"/><link rel="alternate" hreflang="x-default" href="${url}"/>`} />
+{canonical && alternates && urls && (
+  <Fragment set:html={hreflangs(urls, SITE)} />
 )}
 {robots && <meta content={robots} name="robots"/>}
 {og && (

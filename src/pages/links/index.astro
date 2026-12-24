@@ -1,5 +1,7 @@
 ---
 // Página da bio das redes: capa com um projeto, painéis dos trabalhos e atalhos.
+import { versoes } from '../../../scripts/i18n/urls.mjs';
+import { switchMarkup } from '../../../scripts/i18n/switch.mjs';
 import Base from '../../layouts/Base.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
 import Socials from '../../components/Socials.astro';
@@ -37,7 +39,7 @@ const atalhos = [
 <link href="/assets/css/links.css" rel="stylesheet"/>
 </Fragment>
 <a class="skip-link" href="#links">Pular para os links</a>
-<!--lang--><details class="lang-menu lang-switch"><summary aria-label="PT, idioma: Português"><span aria-hidden="true" class="flag flag-br"></span>PT</summary><ul class="lang-list"><li><a href="/links/" hreflang="pt-BR" lang="pt-BR" aria-current="true"><span aria-hidden="true" class="flag flag-br"></span>Português</a></li><li><a href="/en/links/" hreflang="en" lang="en"><span aria-hidden="true" class="flag flag-us"></span>English</a></li></ul></details><!--/lang-->
+<Fragment set:html={`<!--lang-->${switchMarkup('pt', versoes('/links/'), ' lang-switch')}<!--/lang-->`} />
 <main class="lk" id="conteudo">
 <header class="lk-capa">
 <img alt="Site do Mentor Money aberto num notebook" class="lk-fundo" decoding="async" fetchpriority="high" height="1200" sizes="(min-width: 1024px) 488px, 100vw" src="/assets/img/links-mentor-money-780.webp" srcset="/assets/img/links-mentor-money-780.webp 780w, /assets/img/links-mentor-money-1200.webp 1200w" width="1200"/>

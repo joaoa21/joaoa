@@ -1,6 +1,6 @@
 // Monta os cards da página "Email Design" em português. Quem usa é a própria página
-// (src/pages/projetos/email-design/index.astro), a cada build. A página em inglês sai do
-// gerador (dicionário em scripts/i18n/pages/emaildesign.mjs, montado com o mesmo catálogo).
+// (src/pages/projetos/email-design/index.astro), a cada build. As versões em inglês e
+// espanhol saem do gerador (dicionário em scripts/i18n/emaildesign.mjs, montado com o mesmo catálogo).
 import { catalog, cardText, TYPES } from './catalog.mjs';
 
 const text = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
@@ -17,7 +17,7 @@ function card(item, badge) {
   return `<article class="ed-card${item.lead ? ' ed-card--lead' : ''}" ${data.join(' ')}>
 <button class="ed-thumb" type="button" aria-label="${esc(t.open)}"><img alt="${esc(t.alt)}" decoding="async" loading="lazy" src="${img.light}" width="${img.w}" height="${img.h}"/>${item.lead ? extra(img) : ''}</button>
 <div class="ed-meta">
-<p class="ed-kicker mono"><span>${text(item.brand.pt)}</span><span>${text(t.type)}</span>${badge ? `<span class="ed-badge">${text(badge.pt)}</span>` : ''}</p>
+<p class="ed-kicker mono"><span>${text(item.brand)}</span><span>${text(t.type)}</span>${badge ? `<span class="ed-badge">${text(badge.pt)}</span>` : ''}</p>
 <h3 class="ed-subject">${text(item.subject.pt)}</h3>
 <a class="ed-html" href="${item.html}" rel="noopener" target="_blank">Ver o HTML <i aria-hidden="true" class="fa-solid fa-arrow-right"></i></a>
 </div>

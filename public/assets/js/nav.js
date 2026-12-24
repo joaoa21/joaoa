@@ -3,10 +3,11 @@
    Compartilhado pela home (main.js) e pelas páginas de projeto (hub.js).
    ============================================================ */
 
-/* Rótulos do botão do menu no idioma da página (português ou inglês). */
-const menuLabels = document.documentElement.lang.startsWith('en')
-  ? { open: 'Open menu', close: 'Close menu' }
-  : { open: 'Abrir menu', close: 'Fechar menu' };
+/* Rótulos do botão do menu no idioma da página . */
+const menuLabels = {
+  en: { open: 'Open menu', close: 'Close menu' },
+  es: { open: 'Abrir menú', close: 'Cerrar menú' },
+}[document.documentElement.lang.slice(0, 2)] || { open: 'Abrir menu', close: 'Fechar menu' };
 
 const focusableSelector = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
 

@@ -11,6 +11,7 @@ const SEP = 'style="border-collapse:separate;"';
 export const FOOTER = {
   pt: { unsubscribe: 'Descadastrar', browser: 'Ver no navegador' },
   en: { unsubscribe: 'Unsubscribe', browser: 'View in browser' },
+  es: { unsubscribe: 'Cancelar suscripción', browser: 'Ver en el navegador' },
 };
 
 export function createKit(theme) {
@@ -156,7 +157,7 @@ export function createKit(theme) {
     /** Documento final. */
     doc({ lang, subject, preheader, rows }) {
       return documentHtml({
-        lang: lang === 'pt' ? 'pt-BR' : 'en', title: subject, preheader, bg: c.bg, dark,
+        lang: lang === 'pt' ? 'pt-BR' : lang, title: subject, preheader, bg: c.bg, dark,
         css: theme.css ?? '', body: rows.join('\n'),
       }).replace('</head>', `${theme.fontsLink ?? ''}\n</head>`);
     },

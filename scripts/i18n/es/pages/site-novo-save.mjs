@@ -1,0 +1,27 @@
+export default {
+  pt: 'projetos/sites/novo-save/index.html',
+  out: 'es/proyectos/sitios-web/novo-save/index.html',
+  ptUrl: '/projetos/sites/novo-save/',
+  url: '/es/proyectos/sitios-web/novo-save/',
+  dict: {
+    'Novo Save | Sites | João Alberto': 'Novo Save | Sitios web | João Alberto',
+    'SITES / PORTAL DE GAMES': 'SITIOS WEB / PORTAL DE VIDEOJUEGOS',
+    'Uma revista de games que carrega rápido.': 'Una revista de videojuegos que carga rápido.',
+    'O Novo Save precisava parecer editorial, sem a poluição dos portais de games: capa com manchete, listas de últimas notícias, guias e uma página por jogo. Por trás, um painel para publicar, busca, RSS e páginas leves para o Google.': 'Novo Save tenía que verse editorial, sin el ruido de los portales de videojuegos: portada con titular, listas de últimas noticias, guías y una página por juego. Detrás, un panel para publicar, búsqueda, RSS y páginas ligeras para Google.',
+    'Cada matéria abre com a categoria em verde, título grande e imagem de capa. No topo ficam a linha fina, o autor, o tempo de leitura e os botões de compartilhamento, e as listas de continuação trazem tags de plataforma e tempo de leitura.': 'Cada nota abre con la categoría en verde, un título grande y una imagen de portada. Arriba quedan la bajada, el autor, el tiempo de lectura y los botones para compartir, y las listas de lecturas siguientes traen etiquetas de plataforma y tiempo de lectura.',
+    'Fiz a marca, o site e o painel de publicação, em Astro. A interface usa o verde Save sobre tons de tinta e papel, com Archivo nos títulos e Inter no texto.': 'Hice la marca, el sitio y el panel de publicación, en Astro. La interfaz usa el verde Save sobre tonos de tinta y papel, con Archivo en los títulos e Inter en el texto.',
+    'A criação da marca tem um case próprio:': 'La creación de la marca tiene su propio caso:',
+    'identidade visual do Novo Save': 'identidad visual de Novo Save',
+    'Notebook com a página inicial do Novo Save aberta': 'Laptop con la página de inicio de Novo Save abierta',
+    'Apresentação do site Novo Save': 'Presentación del sitio Novo Save',
+    'Página inicial do Novo Save inteira, dividida em colunas': 'Página de inicio de Novo Save completa, dividida en columnas',
+    'Leitura confortável, com o jogo sempre à vista': 'Lectura cómoda, con el juego siempre a la vista',
+    'Seções do site Novo Save lado a lado, em diagonal': 'Secciones del sitio Novo Save lado a lado, en diagonal',
+    'Uma página por notícia, pronta para compartilhar': 'Una página por noticia, lista para compartir',
+    'Celular com o site Novo Save aberto, em duas fotos': 'Celular con el sitio Novo Save abierto, en dos fotos',
+  },
+  jsonDict: {
+    'Portal de games com cara de revista: manchete, últimas notícias, guias, reviews e uma página por jogo, com painel de publicação e busca.': 'Portal de videojuegos con aire de revista: titular, últimas noticias, guías, reseñas y una página por juego, con panel de publicación y búsqueda.',
+    'Site Novo Save': 'Sitio Novo Save',
+  },
+};

@@ -21,6 +21,7 @@ const ESCURO = `
 const RODAPE = {
   pt: ['MS Corretora de Seguros · SUSEP 202093510 · Recife, PE', 'Você recebeu este email porque é cliente da MS.'],
   en: ['MS Insurance Brokers · SUSEP 202093510 · Recife, Brazil', 'You are receiving this email because you are an MS client.'],
+  es: ['MS Corretora de Seguros · SUSEP 202093510 · Recife, Brasil', 'Recibes este email porque eres cliente de MS.'],
 };
 const topo = (a, t) => linha(colunas([
   { w: '40%', fixa: true, valign: 'middle', html: `<a href="${SITE}">${icone({ src: `${a}/logo.png`, w: 98, h: 30, alt: 'MS Corretora de Seguros' })}</a>` },
@@ -46,6 +47,14 @@ export const emails = [
         dados: [['Vehicle', 'Onix Plus 2022'], ['Coverage', 'Comprehensive'], ['Expires', 'Jan 22, 2027']], cta: 'Get a renewal quote',
         confere: 'Worth checking before you renew', itens: [['Collision, fire and theft', 'The core of comprehensive cover.'], ['Third-party damage', 'Losses you may cause to other people.'], ['24-hour assistance', 'Towing, empty tank, tire change and locksmith.'], ['Courtesy car', 'While yours is in the repair shop.']],
         nota: 'New address, new garage or another driver? Tell us in the quote: it changes the offer.', vale: 'The contracted policy always prevails.',
+      },
+      es: {
+        subject: 'Carlos, tu seguro de auto vence en 30 días', preheader: 'Comparamos las propuestas de las aseguradoras y te mostramos qué cubre cada una, antes de que firmes.',
+        topo: 'Seguro de auto', alt: 'Pareja sentada en el maletero del auto a orillas de un lago, con los brazos abiertos.',
+        titulo: 'Tu seguro de auto vence en 30 días.', texto: 'Carlos, ya podemos comparar las propuestas de las aseguradoras y mostrarte qué cubre cada una. Así decides con calma, sin quedar un solo día sin cobertura.',
+        dados: [['Vehículo', 'Onix Plus 2022'], ['Cobertura', 'Todo riesgo'], ['Vencimiento', '22 ene. 2027']], cta: 'Cotizar la renovación',
+        confere: 'Vale la pena revisar antes de renovar', itens: [['Choque, incendio y robo', 'La base de la cobertura a todo riesgo.'], ['Daños a terceros', 'Perjuicios que causes a otras personas.'], ['Asistencia 24 horas', 'Grúa, falta de combustible, cambio de llanta y cerrajero.'], ['Auto de reemplazo', 'Mientras el tuyo está en el taller.']],
+        nota: '¿Cambiaste de dirección, de garaje o hay otro conductor? Cuéntalo en la cotización: eso cambia la propuesta.', vale: 'Rige lo que indique la póliza contratada.',
       },
     },
     linhas: (a, c, lang) => [
@@ -74,6 +83,13 @@ export const emails = [
         titulo: 'You now have a broker on your side.', texto: 'Thank you for trusting us. Questions, renewals or claims: talk to us first. Dealing with the insurer is our job.', cta: 'Save our contact',
         numeros: [['15+ years', 'in the market'], ['2,000+', 'clients'], ['All of Brazil', 'from Recife']],
         mais: 'What else we can protect', cards: [['auto', 'Car insurance', 'Theft, collision and third-party damage.', 'A couple in the trunk of their car by a lake'], ['casa', 'Home insurance', 'Fire, theft and electrical damage.', 'Father and daughter cuddling at home'], ['viagem', 'Travel insurance', 'Medical costs, luggage and cancellation.', 'A woman with a backpack and suitcase at an airport'], ['empresa', 'Business insurance', 'Premises, stock and equipment.', 'A shop owner smiling between clothing racks']],
+      },
+      es: {
+        subject: 'Ahora tienes una corredora de tu lado', preheader: 'Duda, renovación o siniestro: habla con nosotros, que de la aseguradora nos encargamos.',
+        topo: 'Bienvenida', alt: 'Pareja sonriéndose, con las llaves y las cajas de la mudanza.',
+        titulo: 'Ahora tienes una corredora de tu lado.', texto: 'Gracias por la confianza. Duda, renovación o siniestro: habla primero con nosotros. De la aseguradora nos encargamos.', cta: 'Guardar nuestro contacto',
+        numeros: [['+15 años', 'en el mercado'], ['+2 mil', 'clientes'], ['Todo Brasil', 'desde Recife']],
+        mais: 'Qué más podemos proteger', cards: [['auto', 'Seguro de auto', 'Robo, choque y daños a terceros.', 'Pareja en el maletero del auto a orillas de un lago'], ['casa', 'Seguro de hogar', 'Incendio, robo y daños eléctricos.', 'Padre e hija abrazados en casa'], ['viagem', 'Seguro de viaje', 'Gastos médicos, equipaje y cancelación.', 'Mujer con mochila y maleta en un aeropuerto'], ['empresa', 'Seguro de empresa', 'Local, inventario y equipos.', 'Dueña de una tienda sonriendo entre percheros de ropa']],
       },
     },
     linhas: (a, c, lang) => {

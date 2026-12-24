@@ -10,6 +10,7 @@ const C = { fundo: '#001a19', card: '#002e2c', bloco: '#0b403c', linha: '#1d5550
 const RODAPE = {
   pt: ['Mentor Money é um produto da ByMentor.', 'As informações não constituem aconselhamento financeiro profissional.'],
   en: ['Mentor Money is a ByMentor product.', 'This information is not professional financial advice.'],
+  es: ['Mentor Money es un producto de ByMentor.', 'La información no constituye asesoramiento financiero profesional.'],
 };
 const topo = (a) => linha(`<a href="${SITE}">${icone({ src: `${a}/logo.png`, w: 190, h: 26, alt: 'Mentor Money' })}</a>`, { pad: '12px 40px 28px', cls: 'px' });
 
@@ -38,6 +39,15 @@ export const emails = [
         jeitos: [['Text', '“Lunch, 42 reais”'], ['Voice', 'Speak and it transcribes'], ['Photo', 'Of a receipt or transfer']],
         nota: 'No bank account connection needed. You decide what to log.',
       },
+      es: {
+        subject: 'Envíale tu primer gasto a Mentor', preheader: 'Texto, audio o foto del comprobante. Él registra y organiza. Tus 7 días de Premium ya empezaron.',
+        alt: 'Dos pantallas de WhatsApp con Mentor Money: el resumen de la semana y el registro de un comprobante fotografiado.',
+        titulo: 'Habla con tu dinero como hablas con un amigo.', texto: 'Tus **7 días de Premium** ya están activos. Para empezar, envía un gasto de hoy por WhatsApp, con tus propias palabras.',
+        cta: 'Abrir la conversación', exemplo: 'Funciona así',
+        conversa: [['Pagué Netflix, 44,90', 1], ['Registrado: R$ 44,90 en Suscripciones', 0], ['¿Cuánto gasté en Suscripciones este mes?', 1], ['Gastaste R$ 195,90 en Suscripciones este mes.', 0]],
+        jeitos: [['Texto', '“Almuerzo, 42 reales”'], ['Audio', 'Habla y él transcribe'], ['Foto', 'Del recibo o la transferencia']],
+        nota: 'No hace falta conectar tu cuenta bancaria. Tú decides qué registrar.',
+      },
     },
     linhas: (a, c, lang) => [
       topo(a),
@@ -63,6 +73,12 @@ export const emails = [
         periodo: 'September 15 to 21', rotulo: 'Spent this week', valor: 'R$ 763.73', titulo: 'Food took almost half of your week.',
         cats: [['Food', 'R$ 351.30', 46, C.verde], ['Transport', 'R$ 252.03', 33, C.amarelo], ['Leisure', 'R$ 160.40', 21, C.coral]],
         orc: 'Subscriptions budget', orcTexto: 'You have used 65% of the limit you set for the month.', aviso: 'Tomorrow', avisoTexto: 'Your Netflix subscription is due. Want me to log it when you pay?', cta: 'See my week in the app',
+      },
+      es: {
+        subject: 'Tu semana en números: R$ 763,73', preheader: 'Alimentación fue la categoría más alta. Mira adónde fue el resto.',
+        periodo: '15 al 21 de septiembre', rotulo: 'Gastos de la semana', valor: 'R$ 763,73', titulo: 'Alimentación se llevó casi la mitad de tu semana.',
+        cats: [['Alimentación', 'R$ 351,30', 46, C.verde], ['Transporte', 'R$ 252,03', 33, C.amarelo], ['Ocio', 'R$ 160,40', 21, C.coral]],
+        orc: 'Presupuesto de Suscripciones', orcTexto: 'Ya usaste el 65% del límite que definiste para el mes.', aviso: 'Mañana', avisoTexto: 'Vence tu suscripción de Netflix. ¿Quieres que la registre cuando pagues?', cta: 'Ver la semana en la app',
       },
     },
     linhas: (a, c, lang) => {

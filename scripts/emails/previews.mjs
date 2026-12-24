@@ -2,7 +2,7 @@
 //   assets/email-design/previews/<marca>-<id>-<idioma>-{claro,escuro,celular}.webp
 // Monta cada email numa pasta temporária com as imagens lidas do disco (file://), então não
 // depende do site rodando nem dos HTMLs gerados (que apontam para joaoa.com.br).
-//   node scripts/emails/previews.mjs [marca ...]
+//   node scripts/emails/previews.mjs [--lang=es] [marca ...]
 import { spawn, execFileSync } from 'node:child_process';
 import fs from 'node:fs/promises';
 import os from 'node:os';
@@ -10,7 +10,9 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const only = process.argv.slice(2);
+const args = process.argv.slice(2);
+const only = args.filter((a) => !a.startsWith('--'));
+const LANGS = args.find((a) => a.startsWith('--lang='))?.slice(7).split(',') ?? ['pt', 'en', 'es'];
 const index = JSON.parse(await fs.readFile(path.join(ROOT, 'scripts/emails/index.json'), 'utf8'))
   .filter((e) => !only.length || only.includes(e.brand));
 const OUT = path.join(ROOT, 'public/assets/email-design/previews');
@@ -45,7 +47,8 @@ for (const email of index) {
   const mod = await moduleFor(email.brand);
   const def = mod.emails.find((e) => e.id === email.id);
   const assets = pathToFileURL(path.join(ROOT, 'public/assets/email-design', email.brand)).href;
-  for (const lang of ['pt', 'en']) {
+  for (const lang of LANGS) {
+    if (!def.copy[lang]) continue;
     const html = path.join(profile, `${email.brand}-${email.id}-${lang}.html`);
     await fs.writeFile(html, mod.build(def, lang, assets));
     for (const v of VARIANTS) {

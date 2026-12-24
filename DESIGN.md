@@ -159,7 +159,7 @@ Fora do grid, de propósito:
 | `.vt-*` | `home-vitrine.css` | seções de vitrine da home |
 | `.cx-*` | `case-vitrine.css` | aberturas e blocos dos cases |
 
-Case novo: copiar um case do mesmo tipo em `src/pages/projetos/`, trocar os dados passados ao `Case` (lista no topo do arquivo) e montar o conteúdo só com blocos `.cx-*`. Depois, pôr o card no hub, a tradução em `scripts/i18n/pages/` e rodar `node scripts/check-site.mjs`.
+Case novo: copiar um case do mesmo tipo em `src/pages/projetos/`, trocar os dados passados ao `Case` (lista no topo do arquivo) e montar o conteúdo só com blocos `.cx-*`. Depois, pôr o card no hub, as traduções em `scripts/i18n/en/pages/` e `es/pages/` e rodar `node scripts/check-site.mjs`.
 
 Grade de cards nunca termina com um card sozinho e vazio ao lado, em nenhuma largura.
 

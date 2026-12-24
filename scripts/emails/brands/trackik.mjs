@@ -16,6 +16,7 @@ export const build = brandBuilder(() => ({
   footer: {
     pt: { tagline: 'Analytics sem cookies e sem guardar IP.', reason: 'Você recebe este resumo porque tem um site no Trackik.' },
     en: { tagline: 'Analytics with no cookies and no stored IPs.', reason: 'You get this summary because you have a site on Trackik.' },
+    es: { tagline: 'Analítica sin cookies y sin guardar IP.', reason: 'Recibes este resumen porque tienes un sitio en Trackik.' },
   },
 }));
 
@@ -50,6 +51,19 @@ export const emails = [
         sources: [['Google', '48%'], ['Direct', '27%'], ['Instagram', '14%'], ['LinkedIn', '11%']],
         cta: 'Open the full dashboard',
       },
+      es: {
+        subject: 'Tu semana en Trackik: tusitio.com',
+        preheader: '1.284 visitantes, 12% más que la semana pasada. Mira qué impulsó el crecimiento.',
+        kicker: 'Resumen semanal · 20 al 26 oct.', title: 'Semana en alza.',
+        intro: '**tusitio.com** tuvo la mejor semana del mes. El sábado y el domingo concentraron las visitas.',
+        alt: 'Gráfico de barras de las visitas de la semana, con los dos últimos días más altos.',
+        stats: [{ label: 'Visitantes', value: '1.284', delta: '+12%' }, { label: 'Visitas', value: '1.937', delta: '+8%' }, { label: 'Clics', value: '4.560', delta: '+15%' }],
+        pagesTitle: 'Páginas más vistas',
+        pages: [['/', '612'], ['/diseno-web/', '341'], ['/blog/sitio-lento/', '208'], ['/proyectos/', '176']],
+        sourcesTitle: 'De dónde vinieron',
+        sources: [['Google', '48%'], ['Directo', '27%'], ['Instagram', '14%'], ['LinkedIn', '11%']],
+        cta: 'Ver el panel completo',
+      },
     },
     rows: (k, c, lang) => [
       k.header({ href: SITE }),
@@ -82,6 +96,15 @@ export const emails = [
         alt: 'A website page with heat spots over the main button and the cards.',
         bullets: ['**Nothing to set up:** clicks were already tracked automatically.', 'Find out whether your main button gets noticed.', 'Compare pages and spot what nobody uses.'],
         cta: 'Open the heatmap',
+      },
+      es: {
+        subject: 'Nuevo en Trackik: mira dónde hacen clic las personas',
+        preheader: 'El mapa de calor muestra los clics sobre tu página real.',
+        kicker: 'Novedad', title: 'Mapa de calor: los clics, sobre la página.',
+        intro: 'Ahora puedes ver **dónde** hacen clic las personas, no solo cuántas veces. Trackik abre tu página en el panel y pinta los puntos con más clics.',
+        alt: 'Una página web con manchas de calor sobre el botón principal y las tarjetas.',
+        bullets: ['**Nada que configurar:** los clics ya se registraban automáticamente.', 'Descubre si tu botón principal se está viendo.', 'Compara páginas y encuentra lo que nadie usa.'],
+        cta: 'Abrir el mapa de calor',
       },
     },
     rows: (k, c, lang) => [

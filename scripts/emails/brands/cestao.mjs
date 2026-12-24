@@ -29,6 +29,14 @@ export const emails = [{
       semanaTexto: 'Meat early in the week, fresh produce on Thursday and Friday, and the whole house at the weekend.',
       rodape: ['Supermercado O Cestão', 'You are receiving this email because you signed up for our offers.'],
     },
+    es: {
+      subject: 'Jueves y viernes de frutas y verduras: sandía a R$ 1,59 el kilo', preheader: 'Aguacate, papaya, maracuyá y más, a precio de folleto, el 7 y 8 de marzo.',
+      alt: 'Quinta e sexta do Hortifruti: ofertas de frutas y verduras de jueves y viernes en el Supermercado O Cestão.', titulo: 'Llegó fresco. Y más barato.', texto: 'Ofertas válidas el 7 y 8 de marzo, hasta agotar existencias.', de: 'antes', kg: 'kg',
+      itens: [['abacate', 'Aguacate', '6,99', '5', ',59'], ['mamao', 'Papaya', '3,39', '2', ',19'], ['maracuja', 'Maracuyá', '9,99', '7', ',99'], ['banana', 'Plátano macho', '8,39', '6', ',89'], ['melancia', 'Sandía', '2,29', '1', ',59'], ['melao', 'Melón', '2,99', '2', ',49']],
+      cta: 'Ver el folleto completo', semana: 'Hay ofertas toda la semana', dias: [['carne', 'Lunes y martes', 'de Carnes', 'Portada de la campaña de carnes de lunes y martes'], ['baratissimo', 'Fin de semana', 'baratísimo', 'Portada de la campaña de ofertas de fin de semana']],
+      semanaTexto: 'Carnes al comienzo de la semana, frutas y verduras el jueves y el viernes, y toda la casa el fin de semana.',
+      rodape: ['Supermercado O Cestão', 'Recibes este email porque te registraste para recibir nuestras ofertas.'],
+    },
   },
 }];
 

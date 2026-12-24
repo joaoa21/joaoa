@@ -1,11 +1,10 @@
 /* "Começar meu projeto": modal em três etapas que monta a mensagem e abre o WhatsApp.
    Os botões .brief-open são links para o WhatsApp; com JavaScript, abrem o modal.
-   Os textos vêm do próprio HTML (já traduzidos na versão em inglês). */
+   Os textos vêm do próprio HTML (já traduzidos nas versões em inglês e espanhol). */
 (() => {
   const dialog = document.getElementById('brief');
   if (!dialog || typeof dialog.showModal !== 'function') return;
 
-  const en = document.documentElement.lang === 'en';
   const PHONE = '5581988780144';
   const form = dialog.querySelector('form');
   const steps = [...dialog.querySelectorAll('.brief-step')];
@@ -18,9 +17,12 @@
   const done = dialog.querySelector('.brief-done');
   const doneLink = dialog.querySelector('.brief-done a');
   const foot = dialog.querySelector('.brief-foot');
-  const T = en
-    ? { next: 'Next', send: 'Send on WhatsApp', pick: 'Choose an option to continue.', name: 'Tell me your name to continue.' }
-    : { next: 'Próximo', send: 'Enviar pelo WhatsApp', pick: 'Escolha uma opção para continuar.', name: 'Diga o seu nome para continuar.' };
+  const TEXTS = {
+    pt: { next: 'Próximo', send: 'Enviar pelo WhatsApp', pick: 'Escolha uma opção para continuar.', name: 'Diga o seu nome para continuar.', hello: (who) => `Oi, João! Sou ${who} e quero começar um projeto.`, service: 'Serviço', goal: 'Objetivo', time: 'Prazo', details: 'Detalhes' },
+    en: { next: 'Next', send: 'Send on WhatsApp', pick: 'Choose an option to continue.', name: 'Tell me your name to continue.', hello: (who) => `Hi, João! I'm ${who} and I'd like to start a project.`, service: 'Service', goal: 'Main goal', time: 'Timeline', details: 'Details' },
+    es: { next: 'Siguiente', send: 'Enviar por WhatsApp', pick: 'Elige una opción para continuar.', name: 'Dime tu nombre para continuar.', hello: (who) => `¡Hola, João! Soy ${who} y quiero empezar un proyecto.`, service: 'Servicio', goal: 'Objetivo', time: 'Plazo', details: 'Detalles' },
+  };
+  const T = TEXTS[document.documentElement.lang.slice(0, 2)] || TEXTS.pt;
   let current = 0;
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -114,12 +116,11 @@
 
   function message() {
     const v = (name) => form.elements[name]?.value.trim() || '';
-    const lines = en
-      ? [`Hi, João! I'm ${v('nome')}${v('empresa') ? ` (${v('empresa')})` : ''} and I'd like to start a project.`, '', `• Service: ${checked('servico')}`]
-      : [`Oi, João! Sou ${v('nome')}${v('empresa') ? ` (${v('empresa')})` : ''} e quero começar um projeto.`, '', `• Serviço: ${checked('servico')}`];
-    if (v('objetivo')) lines.push(`${en ? '• Main goal' : '• Objetivo'}: ${v('objetivo')}`);
-    if (checked('prazo')) lines.push(`${en ? '• Timeline' : '• Prazo'}: ${checked('prazo')}`);
-    if (v('detalhes')) lines.push(`${en ? '• Details' : '• Detalhes'}: ${v('detalhes')}`);
+    const who = `${v('nome')}${v('empresa') ? ` (${v('empresa')})` : ''}`;
+    const lines = [T.hello(who), '', `• ${T.service}: ${checked('servico')}`];
+    if (v('objetivo')) lines.push(`• ${T.goal}: ${v('objetivo')}`);
+    if (checked('prazo')) lines.push(`• ${T.time}: ${checked('prazo')}`);
+    if (v('detalhes')) lines.push(`• ${T.details}: ${v('detalhes')}`);
     return lines.join('\n');
   }
 
