@@ -9,7 +9,7 @@ export default {
     'Falar do meu projeto': 'Hablar de mi proyecto',
     'Site institucional, landing page e ferramentas web, do layout ao código.': 'Sitio institucional, landing page y herramientas web, del layout al código.',
     'Branding e sistemas de marca para diferentes segmentos.': 'Branding y sistemas de marca para distintos sectores.',
-    'Emails HTML responsivos, com modo escuro, para CRM, lançamentos e transacionais.': 'Emails HTML responsivos, con modo oscuro, para CRM, lanzamientos y transaccionales.',
+    'Emails HTML responsivos, com modo escuro, para CRM, lançamentos e transacionais.': 'Emails HTML responsivos, con modo oscuro, para CRM, lanzamientos y transaccionales.',
     'Posts, carrosséis, stories e campanhas, como a da OAB/PE em 2024.': 'Posts, carruseles, stories y campañas, como la de OAB/PE en 2024.',
     'Artes para divulgar shows, festas, festivais e camarotes.': 'Piezas para promocionar conciertos, fiestas, festivales y palcos VIP.',
     'Banners, pop-ups, widgets, emails e gamificação para CRM.': 'Banners, pop-ups, widgets, emails y gamificación para CRM.',

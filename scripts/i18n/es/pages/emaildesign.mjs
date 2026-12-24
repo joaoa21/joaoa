@@ -22,7 +22,7 @@ export default {
     'HTML para email': 'HTML para email',
     'Layout em tabelas e estilos inline, pensado para Gmail, Apple Mail e Outlook.': 'Layout en tablas y estilos inline, pensado para Gmail, Apple Mail y Outlook.',
     'Outlook no Windows': 'Outlook en Windows',
-    'Botões em VML e ajustes condicionais para o Outlook desktop, que ignora boa parte do CSS.': 'Botones en VML y ajustes condicionales para Outlook de escritorio, que ignora buena parte del CSS.',
+    'Botões em VML e ajustes condicionais para o Outlook desktop, que ignora boa parte do CSS.': 'Botones en VML y ajustes condicionales para Outlook de escritorio, que ignora buena parte del CSS.',
     'Modo escuro': 'Modo oscuro',
     'Cores e logo próprios para o modo escuro, inclusive no Outlook.com e no app do Outlook.': 'Colores y logo propios para el modo oscuro, incluso en Outlook.com y en la app de Outlook.',
     'Responsivo': 'Responsivo',

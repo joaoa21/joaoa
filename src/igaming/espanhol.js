@@ -5,9 +5,9 @@ import { ALT_ES } from './alt-espanhol.js';
 import { tradutor } from './traduz.js';
 
 const MAPA = {
-  'para iGaming': 'para iGaming',
+  'para iGaming': 'para iGaming',
   'Criativos': 'Creativos',
-  'Mascotes, cards de jogos, banners, pop-ups e gamificação para bets e cassinos online': 'Mascotas, tarjetas de juegos, banners, pop-ups y gamificación para casinos online y casas de apuestas',
+  'Mascotes, cards de jogos, banners, pop-ups e gamificação para bets e cassinos online': 'Mascotas, tarjetas de juegos, banners, pop⁠-⁠ups y gamificación para casinos online y casas de apuestas',
   'Pedir uma peça': 'Pedir una pieza',
   'Cards de jogos para cassino online': 'Tarjetas de juegos para casino online',
   'Cenário próprio, personagem saindo da moldura e letreiro que se lê no celular, em três formatos de card.': 'Escenario propio, personaje que sale del marco y letras que se leen en el celular, en tres formatos para tragamonedas y juegos crash.',

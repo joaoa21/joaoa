@@ -82,7 +82,7 @@ export const GROUPS = [
     id: 'crm',
     pt: { title: 'CRM em produção', text: 'Campanhas da rotina de CRM de uma plataforma de entretenimento, disparadas para a base pelo Smartico: promoções, torneios, missões e o conteúdo do dia.' },
     en: { title: 'CRM in production', text: 'Campaigns from the CRM routine of an entertainment platform, sent to its user base through Smartico: promotions, tournaments, missions and the daily content.' },
-    es: { title: 'CRM en producción', text: 'Campañas de la rutina de CRM de una plataforma de entretenimiento, enviadas a su base de usuarios por Smartico: promociones, torneos, misiones y el contenido del día.' },
+    es: { title: 'CRM en producción', text: 'Campañas de la rutina de CRM de una plataforma de entretenimiento, enviadas a su base de usuarios por Smartico: promociones, torneos, misiones y el contenido del día.' },
     real: true,
   },
 ];
