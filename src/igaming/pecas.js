@@ -1,11 +1,12 @@
 // Peças da página de iGaming: listas, textos e montagem das imagens.
 import { M, X } from './medidas.js';
+import { srcset } from './tamanhos.js';
 import { ALT } from './alt.js';
 export { X, ALT };
 export const B = '/projetos/igaming/', LP = B + 'assets/lp/';
 // loading vem antes de src: na cópia dos carrosséis, a ordem contrária baixa tudo de uma vez
-export const im = (n, alt = '', x = '') => `<img ${/eager/.test(x) ? x.replace('eager', '') : 'loading="lazy" ' + x} src="${LP}${n}.webp" alt="${alt}" ${M[n] ? `width="${M[n][0]}" height="${M[n][1]}"` : ''} draggable="false">`;
-export const ex = (d, [f, w, h], alt = '') => `<img loading="lazy" src="${B}assets/${d}/${f}" alt="${alt}" width="${w}" height="${h}" draggable="false">`;
+export const im = (n, alt = '', x = '', s = '') => `<img ${/eager/.test(x) ? x.replace('eager', '') : 'loading="lazy" ' + x} ${/eager/.test(x) ? '' : srcset(`${LP}${n}.webp`, M[n]?.[0], s)}src="${LP}${n}.webp" alt="${alt}" ${M[n] ? `width="${M[n][0]}" height="${M[n][1]}"` : ''} draggable="false">`;
+export const ex = (d, [f, w, h], alt = '') => `<img loading="lazy" ${srcset(`${B}assets/${d}/${f}`, w)}src="${B}assets/${d}/${f}" alt="${alt}" width="${w}" height="${h}" draggable="false">`;
 export const P = { esq: '<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>', dir: '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>', x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>', mais: '<path d="M5 12h14"/><path d="M12 5v14"/>', pausa: '<path d="M9 5v14"/><path d="M15 5v14"/>', toca: '<path d="m7 4 13 8-13 8z"/>', ok: '<path d="M20 6 9 17l-5-5"/>', jogar: '<circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z"/>' };
 export const ic = (n) => `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]}</svg>`;
 export const setas = (q) => `<div class="setas" data-s="${q}"><button data-d="-1" aria-label="Anterior">${ic('esq')}</button><button data-d="1" aria-label="Próximo">${ic('dir')}</button></div>`;

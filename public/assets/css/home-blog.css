@@ -1,6 +1,6 @@
 /* ============================================================
    JOÃO ALBERTO · "DO BLOG" NA HOME
-   Três posts mais recentes (capa, tema, tempo de leitura, título e data).
+   Posts mais recentes (capa, tema, tempo de leitura, título e data).
    Os dados vêm de /blog/posts.json via assets/js/home-blog.js.
    ============================================================ */
 
@@ -117,15 +117,23 @@
   margin-top: var(--space-16);
 }
 
+/* computador: três posts numa linha; celular e tablet: quatro, em duas colunas */
+@media (min-width: 1024px) {
+  .home-blog-list > :nth-child(4) { display: none; }
+}
+
 @media (max-width: 1023px) {
   .home-blog-list {
-    grid-template-columns: 1fr;
-    gap: var(--space-8);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: var(--space-10);
   }
+}
 
-  .home-blog-cover {
-    aspect-ratio: 16 / 9;
-  }
+@media (max-width: 767px) {
+  .home-blog-list { gap: var(--space-8) var(--space-4); }
+  .home-blog-cover { margin-bottom: var(--space-3); border-radius: var(--radius-md); }
+  .home-blog-meta { letter-spacing: 0; text-transform: none; }
+  .home-blog-card strong { margin: var(--space-2) 0 var(--space-3); font-size: var(--fs-body); }
 }
 
 @media (prefers-reduced-motion: reduce) {

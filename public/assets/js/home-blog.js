@@ -1,4 +1,4 @@
-/* "Do blog" na home: lê /blog/posts.json (gerado pelo blog) e mostra os três posts mais recentes.
+/* "Do blog" na home: lê /blog/posts.json (gerado pelo blog) e mostra os quatro posts mais recentes (três no computador).
    O HTML já vem com os posts da última publicação do portfólio (o Google lê esses links);
    este script só troca pelos mais novos. Se o arquivo não carregar, fica o que veio no HTML. */
 (() => {
@@ -25,7 +25,7 @@
     .then((response) => (response.ok ? response.json() : Promise.reject(response.status)))
     .then(({ posts }) => {
       if (!Array.isArray(posts) || !posts.length) return;
-      const html = posts.slice(0, 3).map(card).join('');
+      const html = posts.slice(0, 4).map(card).join('');
       if (html !== list.innerHTML) list.innerHTML = html;
     })
     .catch(() => {});

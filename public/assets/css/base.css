@@ -33,7 +33,7 @@ button, [role="button"] { -webkit-user-select: none; user-select: none; }
 
 /* palavras longas não estouram nas telas mais estreitas */
 @media (max-width: 480px) {
-  p { hyphens: auto; }
+  p { overflow-wrap: break-word; }
 }
 
 /* ---------- imagens carregando (img-load.js) ---------- */

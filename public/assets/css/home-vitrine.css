@@ -11,7 +11,7 @@
 .vt-cena video{opacity:0}.vt-cena video.tocou{opacity:1}
 .vt-base{position:relative;z-index:4;display:grid;gap:var(--space-4);padding-bottom:calc(var(--space-5) + env(safe-area-inset-bottom));text-align:center}
 .vt-base h1{font-size:var(--fs-h1);font-weight:var(--fw-semibold);line-height:.98;letter-spacing:var(--ls-display)}
-.vt-base h1+p{margin-top:var(--space-4);font-size:var(--fs-lead);line-height:var(--lh-body);color:var(--fg);text-wrap:balance}
+.vt-base h1+p{margin-top:var(--space-4);font-size:var(--fs-lead);line-height:var(--lh-body);color:var(--fg);text-wrap:balance;hyphens:manual}
 .vt-lado{display:grid;gap:var(--space-6)}
 .vt-acoes{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:var(--space-3) var(--space-6)}
 /* botão do hero: versão compacta, com 44px de altura */
@@ -35,6 +35,13 @@
 .vt-pausa[aria-pressed=true] .p1,.vt-pausa[aria-pressed=false] .p2{display:none}
 .hud{transition:opacity var(--dur-base) var(--ease-out)}
 html.vt-topo .hud{opacity:0}
+/* celular e telas em pé: a peça está no meio do recorte quadrado, e o recorte fica no meio do espaço entre o menu e o título */
+@media(max-width:767px),(max-aspect-ratio:1/1){
+ .vt-cenas{--menu:80px;container-type:size}
+ .vt-cenas::after{top:74%}
+ .vt-cena{overflow:hidden}
+ .vt-cena :is(img,video){--lado:max(100cqw,100cqh + var(--menu),min(125cqw,(100cqh - var(--menu))*2));inset:auto;left:50%;top:calc((100cqh + var(--menu))/2);width:var(--lado);height:var(--lado);max-width:none;transform:translate(-50%,-50%)}
+}
 @media(max-width:767px){
  .vt-nomes :is(b,span){position:absolute;width:1px;height:1px;clip-path:inset(50%)}
  .vt-nomes i{margin:0}.vt-nomes button{display:grid;align-items:center}
@@ -55,7 +62,7 @@ html.vt-topo .hud{opacity:0}
 }
 /* o botão sobe ao lado do título: a altura da linha é a do texto */
 @media(min-width:1024px){.vt-lado{align-items:end}.vt-acoes{margin-top:calc(var(--space-4)*-1)}}
-@media(min-width:768px) and (max-width:1023px){.vt-lado{grid-template-columns:1fr;gap:var(--space-6)}.vt-acoes{justify-content:flex-start}}
+@media(min-width:768px) and (max-width:1023px){.vt-lado{grid-template-columns:1fr;gap:var(--space-6)}.vt-lado p{text-wrap:balance}.vt-acoes{justify-content:flex-start}}
 
 /* tela larga: o botão começa na coluna do último projeto e a coluna termina na borda da pausa */
 @media(min-width:1360px) and (min-aspect-ratio:1/1){.vt-lado{grid-template-columns:minmax(0,1fr) minmax(calc((100% - 44px - var(--space-4) - 3*var(--space-2))/4 + 44px + var(--space-4)),max-content)}.vt-acoes{flex-wrap:nowrap;justify-content:space-between;gap:var(--space-3)}}

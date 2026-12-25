@@ -61,6 +61,7 @@ Os caminhos de estilos, scripts e imagens abaixo ficam dentro de `public/`.
   - `hub.js`: navegação, Lenis e animações do hub.
   - `case.js`: animações dos cases (OAB e sites).
   - `igaming-motion.js`: movimento das peças de iGaming.
+  - Imagem nova ou trocada na página de iGaming: rodar `node scripts/igaming-tamanhos.mjs`, que gera as versões menores para celular e tablet.
   - `gallery.js`: ampliação das peças num `<dialog>` acessível.
   - `nav.js`: menu.
 - **Imagens**: cada projeto guarda os originais em `assets/` e as miniaturas em `assets/thumbs/`. As galerias carregam as miniaturas, e o original só baixa quando a peça é ampliada.
